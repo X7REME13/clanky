@@ -177,11 +177,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.5 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.6 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.5 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.6 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -1018,7 +1018,13 @@ public class BaritoneAiClient implements ClientModInitializer {
             } else if ("DORMIR".equals(ev.tag())) {
                 if (client.player != null) {
                     lastBedCheckpointZ = client.player.getBlockZ();
-                    DecisionLogger.log("CHECKPOINT", "Respawn guardado en cama (Z=" + lastBedCheckpointZ + ")");
+                    config.homeX = client.player.getBlockX();
+                    config.homeY = client.player.getBlockY();
+                    config.homeZ = client.player.getBlockZ();
+                    config.hasHome = true;
+                    saveConfig();
+                    DecisionLogger.log("CHECKPOINT", "Respawn y home actualizados a cama ("
+                            + config.homeX + "," + config.homeY + "," + config.homeZ + ")");
                 }
                 lastLifeTickMs = Math.max(0L, System.currentTimeMillis() - (config.lifeCycleSeconds * 500L));
             } else {
@@ -2078,7 +2084,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.5, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.6, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona
