@@ -177,11 +177,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.6 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.7 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.6 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.7 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -1558,7 +1558,7 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         if (decision.memoria != null && !decision.memoria.isBlank()) {
             String ml = decision.memoria.toLowerCase(Locale.ROOT);
-            boolean concrete = ml.matches(".*\\d+.*") || ml.contains("aldea") || ml.contains("cueva")
+            boolean concrete = ml.startsWith("leccion:") || ml.matches(".*\\d+.*") || ml.contains("aldea") || ml.contains("cueva")
                     || ml.contains("hierro") || ml.contains("diamante") || ml.contains("portal")
                     || ml.contains("cama") || ml.contains("bed") || ml.contains("cofre")
                     || ml.contains("waystone") || ml.contains("dungeon") || ml.contains("villager") || ml.contains(":");
@@ -2084,7 +2084,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.6, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.7, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona
@@ -2503,6 +2503,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             sb.append(" (ultima muerte en ").append(lastRecordedDeathSummary).append(")");
         }
         sb.append(". Aprendiste la leccion: NO vuelvas hacia esas coordenadas peligrosas. ");
+        sb.append("OBLIGATORIO en 'memoria': escribe 1 leccion concreta y corta empezando con 'leccion:' basada en como moriste (causa, bioma, equipo o error) para no repetirlo. ");
         sb.append("Elige alejarte en direccion opuesta o cambiar de actividad segura (ej. juntar madera/recursos en superficie lejos del peligro, o explore). ");
         sb.append(canSpeakPublic
                 ? "Si quieres, comenta brevemente y en tono natural lo que paso sin drama."
