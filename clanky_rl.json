@@ -2,45 +2,55 @@
   "targetX": 0,
   "targetZ": 3000,
   "bestDist": 1804.0809294485655,
-  "lastDist": 2944.055705994708,
-  "lastStrategy": "goto_move",
-  "totalSteps": 177,
-  "lastReward": 4.514512474778622,
+  "lastDist": 1848.790144932626,
+  "lastStrategy": "hunt_food",
+  "totalSteps": 233,
+  "lastReward": -2.2711584727611354,
   "stats": {
     "explore": {
-      "count": 70,
-      "totalReward": 55.50581366157324,
-      "avgReward": 0.792940195165332
+      "count": 71,
+      "totalReward": 66.31197109344625,
+      "avgReward": 0.9339714238513556
     },
     "hunt_food": {
-      "count": 55,
-      "totalReward": 103.7537787370569,
-      "avgReward": 1.886432340673762
+      "count": 61,
+      "totalReward": 266.15992319092805,
+      "avgReward": 4.363277429359476
     },
     "idle": {
-      "count": 6,
-      "totalReward": -366.6052131897723,
-      "avgReward": -61.10086886496205
+      "count": 11,
+      "totalReward": -516.2171956172288,
+      "avgReward": -46.928835965202616
     },
     "surface": {
-      "count": 2,
-      "totalReward": -12.864810996020879,
-      "avgReward": -6.432405498010439
+      "count": 6,
+      "totalReward": -6.7051227874822885,
+      "avgReward": -1.1175204645803813
     },
     "mine": {
-      "count": 7,
-      "totalReward": 2.5294084258371186,
-      "avgReward": 0.3613440608338741
+      "count": 12,
+      "totalReward": 8.46030192477474,
+      "avgReward": 0.705025160397895
     },
     "goto_move": {
-      "count": 36,
-      "totalReward": 245.1232626671823,
-      "avgReward": 6.8089795185328414
+      "count": 64,
+      "totalReward": 379.78328338079336,
+      "avgReward": 5.934113802824896
     },
     "mod_interact": {
       "count": 1,
       "totalReward": 3.3264714852849466,
       "avgReward": 3.3264714852849466
+    },
+    "sleep": {
+      "count": 2,
+      "totalReward": 11.27986735705872,
+      "avgReward": 5.63993367852936
+    },
+    "farm": {
+      "count": 5,
+      "totalReward": -7.329102757254443,
+      "avgReward": -1.4658205514508886
     }
   }
 }

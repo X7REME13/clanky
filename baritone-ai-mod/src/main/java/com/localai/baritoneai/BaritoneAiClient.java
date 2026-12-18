@@ -177,11 +177,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.4 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.5 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.4 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.5 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -489,17 +489,14 @@ public class BaritoneAiClient implements ClientModInitializer {
                                     }))))
                     .then(ClientCommandManager.literal("chest").executes(ctx -> {
                         MinecraftClient client = MinecraftClient.getInstance();
-                        if (client.player == null || !config.hasHome) {
-                            ctx.getSource().sendError(Text.literal("[BaritoneAI] Primero necesita tener una casa fijada (/ai sethome)."));
-                            return 0;
-                        }
-                        BlockPos hp = new BlockPos(config.homeX, config.homeY, config.homeZ);
+                        if (client.player == null) return 0;
+                        BlockPos hp = client.player.getBlockPos();
                         if (worldInteractor.startUseOwnChest(client, baritone, hp)) {
                             DecisionLogger.log("CONTROL", "/ai chest");
-                            ctx.getSource().sendFeedback(Text.literal("§a[BaritoneAI] Yendo a guardar items sobrantes en el cofre de casa."));
+                            ctx.getSource().sendFeedback(Text.literal("§a[BaritoneAI] Yendo a abrir cofre cercano."));
                             return 1;
                         }
-                        ctx.getSource().sendError(Text.literal("[BaritoneAI] No encontre cofre/barril cerca de casa."));
+                        ctx.getSource().sendError(Text.literal("[BaritoneAI] No encontre cofre/barril cerca."));
                         return 0;
                     }))
                     .then(ClientCommandManager.literal("grave").executes(ctx -> {
@@ -1730,8 +1727,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                 }
             }
             case "store_chest", "chest", "cofre" -> {
-                if (config.hasHome) {
-                    BlockPos hp = new BlockPos(config.homeX, config.homeY, config.homeZ);
+                if (client.player != null) {
+                    BlockPos hp = client.player.getBlockPos();
                     if (worldInteractor.startUseOwnChest(client, baritone, hp)) {
                         return "store_chest";
                     }
@@ -2081,7 +2078,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.4, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.5, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona

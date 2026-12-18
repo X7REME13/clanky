@@ -4,13 +4,13 @@
     "text": "Evitar zonas con hostiles cercanos si tengo poca vida",
     "category": "aprendido",
     "score": 72,
-    "uses": 327,
+    "uses": 378,
     "hasPos": true,
     "x": -6,
     "y": 37,
     "z": 2,
     "createdAtMs": 1797615677633,
-    "lastUsedMs": 1797622235281
+    "lastUsedMs": 1797623669180
   },
   {
     "id": 2,
@@ -43,13 +43,13 @@
     "text": "Hay troncos cerca para empezar a coger",
     "category": "aprendido",
     "score": 3,
-    "uses": 282,
+    "uses": 333,
     "hasPos": true,
     "x": -60,
     "y": 93,
     "z": -82,
     "createdAtMs": 1797616464044,
-    "lastUsedMs": 1797622235281
+    "lastUsedMs": 1797623669180
   },
   {
     "id": 5,
@@ -82,13 +82,13 @@
     "text": "Evitar zonas peligrosas donde morí",
     "category": "aprendido",
     "score": 7,
-    "uses": 271,
+    "uses": 322,
     "hasPos": true,
     "x": 85,
     "y": 98,
     "z": 7,
     "createdAtMs": 1797616682072,
-    "lastUsedMs": 1797622235281
+    "lastUsedMs": 1797623669180
   },
   {
     "id": 8,
@@ -121,26 +121,26 @@
     "text": "Aldea en x=0 z=3000 con comida y camas",
     "category": "aprendido",
     "score": 3,
-    "uses": 177,
+    "uses": 228,
     "hasPos": true,
     "x": 32,
     "y": 59,
     "z": 94,
     "createdAtMs": 1797618120496,
-    "lastUsedMs": 1797622235281
+    "lastUsedMs": 1797623669180
   },
   {
     "id": 11,
     "text": "Evitar zona peligrosa con hostiles",
     "category": "aprendido",
-    "score": 6,
-    "uses": 96,
+    "score": 8,
+    "uses": 147,
     "hasPos": true,
     "x": 27,
     "y": 61,
     "z": 115,
     "createdAtMs": 1797618127826,
-    "lastUsedMs": 1797622258390
+    "lastUsedMs": 1797623669180
   },
   {
     "id": 12,
@@ -336,5 +336,135 @@
     "z": 363,
     "createdAtMs": 1797622069587,
     "lastUsedMs": 1797622069587
+  },
+  {
+    "id": 27,
+    "text": "Madera cerca en acacia_log(45)",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 130,
+    "y": 106,
+    "z": 79,
+    "createdAtMs": 1797622484777,
+    "lastUsedMs": 1797622484777
+  },
+  {
+    "id": 28,
+    "text": "Cama segura en (129,106,79)",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 234,
+    "y": 94,
+    "z": 128,
+    "createdAtMs": 1797622645564,
+    "lastUsedMs": 1797622645564
+  },
+  {
+    "id": 29,
+    "text": "Aldea en (32,59,94) tiene comida y camas",
+    "category": "aprendido",
+    "score": 2,
+    "uses": 0,
+    "hasPos": true,
+    "x": 200,
+    "y": 108,
+    "z": 283,
+    "createdAtMs": 1797622717352,
+    "lastUsedMs": 1797623133474
+  },
+  {
+    "id": 30,
+    "text": "Setas cercanas en r20",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 118,
+    "y": 121,
+    "z": 56,
+    "createdAtMs": 1797622807454,
+    "lastUsedMs": 1797622807454
+  },
+  {
+    "id": 31,
+    "text": "Aldea en X=0,Z=3000 con camas",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 120,
+    "y": 102,
+    "z": 612,
+    "createdAtMs": 1797623109141,
+    "lastUsedMs": 1797623109141
+  },
+  {
+    "id": 32,
+    "text": "Aldea segura con cama a (32,59,94)",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 133,
+    "y": 133,
+    "z": 666,
+    "createdAtMs": 1797623182642,
+    "lastUsedMs": 1797623182642
+  },
+  {
+    "id": 33,
+    "text": "Cama cercana en (129,106,79)",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 129,
+    "y": 106,
+    "z": 78,
+    "createdAtMs": 1797623361408,
+    "lastUsedMs": 1797623361408
+  },
+  {
+    "id": 34,
+    "text": "Cama en (129,106,79) es segura para dormir",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 225,
+    "y": 92,
+    "z": 133,
+    "createdAtMs": 1797623414369,
+    "lastUsedMs": 1797623414369
+  },
+  {
+    "id": 35,
+    "text": "Recursos cerca: acacia_log(16)",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 355,
+    "y": 99,
+    "z": 140,
+    "createdAtMs": 1797623445395,
+    "lastUsedMs": 1797623445395
+  },
+  {
+    "id": 36,
+    "text": "Zona peligrosa cerca de 344,573",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 370,
+    "y": 122,
+    "z": 633,
+    "createdAtMs": 1797623694046,
+    "lastUsedMs": 1797623694046
   }
 ]

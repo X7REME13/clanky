@@ -223,15 +223,16 @@ public class WorldInteractor {
         return started;
     }
 
-    public boolean startUseOwnChest(MinecraftClient client, BaritoneBridge baritone, BlockPos homePos) {
-        if (client == null || client.player == null || client.world == null || homePos == null) return false;
+    public boolean startUseOwnChest(MinecraftClient client, BaritoneBridge baritone, BlockPos centerPos) {
+        if (client == null || client.player == null || client.world == null) return false;
+        BlockPos origin = (centerPos != null) ? centerPos : client.player.getBlockPos();
         BlockPos best = null;
         double bestDist = Double.MAX_VALUE;
         BlockPos.Mutable pos = new BlockPos.Mutable();
-        for (int dx = -12; dx <= 12; dx++) {
-            for (int dz = -12; dz <= 12; dz++) {
-                for (int dy = -3; dy <= 4; dy++) {
-                    pos.set(homePos.getX() + dx, homePos.getY() + dy, homePos.getZ() + dz);
+        for (int dx = -16; dx <= 16; dx++) {
+            for (int dz = -16; dz <= 16; dz++) {
+                for (int dy = -4; dy <= 4; dy++) {
+                    pos.set(origin.getX() + dx, origin.getY() + dy, origin.getZ() + dz);
                     Identifier bid = Registries.BLOCK.getId(client.world.getBlockState(pos).getBlock());
                     String p = bid.getPath();
                     if (p.equals("chest") || p.equals("barrel") || p.equals("trapped_chest")) {

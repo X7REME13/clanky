@@ -363,33 +363,9 @@ public class BaritoneBridge {
         }
     }
 
-    @SuppressWarnings("unchecked")
     private void applyProtectedBlocksToBaritone() {
-        try {
-            Class<?> apiClass = Class.forName("baritone.api.BaritoneAPI");
-            Object settings = apiClass.getMethod("getSettings").invoke(null);
-            if (settings == null) return;
-            Field disallowField = settings.getClass().getField("blocksToDisallowBreaking");
-            Object settingObj = disallowField.get(settings);
-            if (settingObj == null) return;
-            Field valueField = settingObj.getClass().getField("value");
-            List<Block> list = (List<Block>) valueField.get(settingObj);
-            if (list == null) return;
-            List<Block> updated = new ArrayList<>(list);
-            Set<Block> existing = new HashSet<>(updated);
-            int added = 0;
-            for (Block b : Registries.BLOCK) {
-                Identifier id = Registries.BLOCK.getId(b);
-                if (ModKnowledge.isDisallowBreakBlock(id) && existing.add(b)) {
-                    updated.add(b);
-                    added++;
-                }
-            }
-            valueField.set(settingObj, updated);
-            System.out.println("[BaritoneAI] Proteccion anti-grief de Baritone aplicada (" + added + " bloques vanilla/mods protegidos en blocksToDisallowBreaking).");
-        } catch (Throwable t) {
-            System.err.println("[BaritoneAI] No se pudo poblar blocksToDisallowBreaking: " + t.getMessage());
-        }
+        // Protecciones de rotura desactivadas a pedido del usuario (supervivencia libre).
+        System.out.println("[BaritoneAI] Protecciones anti-grief de Baritone desactivadas (modo supervivencia libre).");
     }
 
     @SuppressWarnings("unchecked")
