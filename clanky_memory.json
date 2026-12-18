@@ -3,27 +3,27 @@
     "id": 1,
     "text": "Evitar zonas con hostiles cercanos si tengo poca vida",
     "category": "aprendido",
-    "score": 56,
-    "uses": 160,
+    "score": 70,
+    "uses": 233,
     "hasPos": true,
     "x": -6,
     "y": 37,
     "z": 2,
     "createdAtMs": 1797615677633,
-    "lastUsedMs": 1797618336369
+    "lastUsedMs": 1797619824257
   },
   {
     "id": 2,
     "text": "Evitar zona (-64,56,-27) por ataque de esqueleto",
     "category": "aprendido",
     "score": 2,
-    "uses": 121,
+    "uses": 190,
     "hasPos": true,
     "x": -10,
     "y": 91,
     "z": -15,
     "createdAtMs": 1797616367393,
-    "lastUsedMs": 1797618336369
+    "lastUsedMs": 1797619766027
   },
   {
     "id": 3,
@@ -43,13 +43,13 @@
     "text": "Hay troncos cerca para empezar a coger",
     "category": "aprendido",
     "score": 3,
-    "uses": 115,
+    "uses": 188,
     "hasPos": true,
     "x": -60,
     "y": 93,
     "z": -82,
     "createdAtMs": 1797616464044,
-    "lastUsedMs": 1797618336369
+    "lastUsedMs": 1797619815980
   },
   {
     "id": 5,
@@ -82,13 +82,13 @@
     "text": "Evitar zonas peligrosas donde morí",
     "category": "aprendido",
     "score": 7,
-    "uses": 104,
+    "uses": 177,
     "hasPos": true,
     "x": 85,
     "y": 98,
     "z": 7,
     "createdAtMs": 1797616682072,
-    "lastUsedMs": 1797618336369
+    "lastUsedMs": 1797619815980
   },
   {
     "id": 8,
@@ -121,26 +121,26 @@
     "text": "Aldea en x=0 z=3000 con comida y camas",
     "category": "aprendido",
     "score": 3,
-    "uses": 10,
+    "uses": 83,
     "hasPos": true,
     "x": 32,
     "y": 59,
     "z": 94,
     "createdAtMs": 1797618120496,
-    "lastUsedMs": 1797618336369
+    "lastUsedMs": 1797619815980
   },
   {
     "id": 11,
     "text": "Evitar zona peligrosa con hostiles",
     "category": "aprendido",
-    "score": 1,
-    "uses": 1,
+    "score": 2,
+    "uses": 5,
     "hasPos": true,
     "x": 27,
     "y": 61,
     "z": 115,
     "createdAtMs": 1797618127826,
-    "lastUsedMs": 1797618130353
+    "lastUsedMs": 1797619815980
   },
   {
     "id": 12,
@@ -167,5 +167,109 @@
     "z": -262,
     "createdAtMs": 1797618348631,
     "lastUsedMs": 1797618348631
+  },
+  {
+    "id": 14,
+    "text": "Tengo hambre y no hay comida en inventario",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 5,
+    "y": 73,
+    "z": -279,
+    "createdAtMs": 1797618609531,
+    "lastUsedMs": 1797618609531
+  },
+  {
+    "id": 15,
+    "text": "Hostiles cerca cuando tengo poca vida",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 8,
+    "y": 69,
+    "z": -369,
+    "createdAtMs": 1797618630551,
+    "lastUsedMs": 1797618630551
+  },
+  {
+    "id": 16,
+    "text": "Evitar cuevas y zonas peligrosas",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": -93,
+    "y": 84,
+    "z": -510,
+    "createdAtMs": 1797618717570,
+    "lastUsedMs": 1797618717570
+  },
+  {
+    "id": 17,
+    "text": "Evitar zona (-301,-11,-645) por ataque de zombie",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": -2,
+    "y": 100,
+    "z": 2,
+    "createdAtMs": 1797618960204,
+    "lastUsedMs": 1797618960204
+  },
+  {
+    "id": 18,
+    "text": "Evitar zona (42,59,96) por ataque de esqueleto",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 5,
+    "y": 94,
+    "z": -3,
+    "createdAtMs": 1797619025028,
+    "lastUsedMs": 1797619025028
+  },
+  {
+    "id": 19,
+    "text": "Tengo troncos cerca para empezar",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": -145,
+    "y": 119,
+    "z": 140,
+    "createdAtMs": 1797619085175,
+    "lastUsedMs": 1797619085175
+  },
+  {
+    "id": 20,
+    "text": "Hay un creeper a 26m",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": -530,
+    "y": 71,
+    "z": 334,
+    "createdAtMs": 1797619251636,
+    "lastUsedMs": 1797619251636
+  },
+  {
+    "id": 21,
+    "text": "Evitar zona (-794,62,871) por ataque de esqueleto",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": 5,
+    "y": 101,
+    "z": 12,
+    "createdAtMs": 1797619773329,
+    "lastUsedMs": 1797619773329
   }
 ]

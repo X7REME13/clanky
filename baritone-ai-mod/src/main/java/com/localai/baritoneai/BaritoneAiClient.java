@@ -174,11 +174,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.1 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.2 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.1 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.2 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -1529,11 +1529,18 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
 
         if (decision.memoria != null && !decision.memoria.isBlank()) {
-            MemoryStore.MemoryEntry savedMem = memoryStore.addOrUpvote(
-                    decision.memoria, "aprendido", true,
-                    client.player.getBlockX(), client.player.getBlockY(), client.player.getBlockZ());
-            if (savedMem != null) {
-                DecisionLogger.log("MEMORIA", "#" + savedMem.id + " [+" + savedMem.score + "] " + savedMem.text);
+            String ml = decision.memoria.toLowerCase(Locale.ROOT);
+            boolean concrete = ml.matches(".*\\d+.*") || ml.contains("aldea") || ml.contains("cueva")
+                    || ml.contains("hierro") || ml.contains("diamante") || ml.contains("portal")
+                    || ml.contains("cama") || ml.contains("bed") || ml.contains("cofre")
+                    || ml.contains("waystone") || ml.contains("dungeon") || ml.contains("villager") || ml.contains(":");
+            if (concrete) {
+                MemoryStore.MemoryEntry savedMem = memoryStore.addOrUpvote(
+                        decision.memoria, "aprendido", true,
+                        client.player.getBlockX(), client.player.getBlockY(), client.player.getBlockZ());
+                if (savedMem != null) {
+                    DecisionLogger.log("MEMORIA", "#" + savedMem.id + " [+" + savedMem.score + "] " + savedMem.text);
+                }
             }
         }
         String executedBaritone = "";
@@ -2027,7 +2034,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.1, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.2, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona

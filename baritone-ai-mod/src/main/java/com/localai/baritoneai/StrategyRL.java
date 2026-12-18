@@ -120,12 +120,19 @@ public class StrategyRL {
 
     public synchronized String formatForPrompt(int px, int pz) {
         double dist = Math.hypot(px - state.targetX, pz - state.targetZ);
+        double dx = state.targetX - px;
+        double dz = state.targetZ - pz;
+        double step = Math.min(200.0, dist);
+        int wx = (dist > 1.0) ? px + (int) Math.round((dx / dist) * step) : state.targetX;
+        int wz = (dist > 1.0) ? pz + (int) Math.round((dz / dist) * step) : state.targetZ;
         StringBuilder sb = new StringBuilder();
         sb.append(String.format(Locale.US,
-                "- OBJETIVO FINAL RL: llegar a (X=%d, Z=%d) | dist=%dm | mejor=%dm | ultimo_reward=%.1f (%s)\n",
+                "- OBJETIVO FINAL RL: (X=%d, Z=%d) | dist=%dm | mejor=%dm | ultimo_reward=%.1f (%s)\n"
+                        + "- SIGUIENTE WAYPOINT RECOMENDADO (usa exactamente este comando para avanzar): goto %d %d\n",
                 state.targetX, state.targetZ, Math.round(dist),
                 state.bestDist == Double.MAX_VALUE ? Math.round(dist) : Math.round(state.bestDist),
-                state.lastReward, state.lastStrategy.isEmpty() ? "ninguna" : state.lastStrategy));
+                state.lastReward, state.lastStrategy.isEmpty() ? "ninguna" : state.lastStrategy,
+                wx, wz));
         if (!state.stats.isEmpty()) {
             List<Map.Entry<String, StratStats>> ranked = new ArrayList<>(state.stats.entrySet());
             ranked.sort((x, y) -> Double.compare(y.getValue().avgReward, x.getValue().avgReward));
