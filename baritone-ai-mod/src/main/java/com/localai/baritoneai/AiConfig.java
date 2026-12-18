@@ -27,22 +27,26 @@ public class AiConfig {
             "Asegurar comida, herramientas basicas de madera/piedra y reconocer recursos, bloques y fauna del entorno cercano sin arriesgar la vida.";
     public static final String DEFAULT_MEDIUM_TERM_GOAL =
             "Conseguir o construir tu propia casa segura lejos de construcciones ajenas, mejorar equipo/hierro y explorar estructuras, cultivos y mecanicas de los mods del servidor.";
+    public static final String DEFAULT_LONG_TERM_PLAN =
+            "1) Herramientas piedra + comida segura -> 2) Casa con techo, cama y horno -> 3) Hierro, escudo y armadura completa -> 4) Diamante y encantamientos -> 5) Estructuras y progresion de mods.";
 
     public String endpoint = "http://127.0.0.1:8081/v1/chat/completions";
-    public String model = "Qwen3.5-9B-Q4_K_M.gguf";
+    public String model = "Qwen3-14B-Q4_K_M.gguf";
     public String persona = "realista";
     public String customSystemPrompt = "";
     public String triggerWord = "clanky";
     public String listenMode = "trigger"; // trigger | all | off
     public boolean autoReact = true;
-    public int autoCooldownSeconds = 45;
+    public int autoCooldownSeconds = 10;
     public boolean sendToServerChat = true;
     public int chatCooldownSeconds = 5;
     public boolean autonomousLife = true;
     public String mainGoal = DEFAULT_MAIN_GOAL;
     public String shortTermGoal = DEFAULT_SHORT_TERM_GOAL;
     public String mediumTermGoal = DEFAULT_MEDIUM_TERM_GOAL;
-    public int lifeCycleSeconds = 35;
+    public String longTermPlan = DEFAULT_LONG_TERM_PLAN;
+    public int lifeCycleSeconds = 15;
+    public int walkingCycleSeconds = 30;
     public int autonomousChatCooldownSeconds = 180;
     public int maxHomeRadius = 120;
     public boolean hasHome = false;
@@ -52,6 +56,8 @@ public class AiConfig {
     public double temperature = 0.65;
     public int maxTokens = 260;
     public int timeoutSeconds = 20;
+    public boolean enableThinking = false;
+    public int reasoningBudget = 0;
 
     public static AiConfig load() {
         return loadFrom(CONFIG_PATH, true);
@@ -142,8 +148,15 @@ public class AiConfig {
         } else {
             mediumTermGoal = mediumTermGoal.trim();
         }
-        if (lifeCycleSeconds < 15) lifeCycleSeconds = 15;
+        if (longTermPlan == null || longTermPlan.isBlank()) {
+            longTermPlan = DEFAULT_LONG_TERM_PLAN;
+        } else {
+            longTermPlan = longTermPlan.trim();
+        }
+        if (lifeCycleSeconds < 5) lifeCycleSeconds = 5;
         if (lifeCycleSeconds > 600) lifeCycleSeconds = 600;
+        if (walkingCycleSeconds < 10) walkingCycleSeconds = 10;
+        if (walkingCycleSeconds > 300) walkingCycleSeconds = 300;
         if (autonomousChatCooldownSeconds < 30) autonomousChatCooldownSeconds = 30;
         if (autonomousChatCooldownSeconds > 1800) autonomousChatCooldownSeconds = 1800;
         if (maxHomeRadius < 30) maxHomeRadius = 30;

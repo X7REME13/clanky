@@ -1,0 +1,20 @@
+[
+  {
+    "x": -64,
+    "y": 57,
+    "z": -27,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797616358812,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  },
+  {
+    "x": -121,
+    "y": 30,
+    "z": -10,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797616618080,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  }
+]

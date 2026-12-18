@@ -358,7 +358,15 @@ public class SurvivalCrafter {
                 && logs > 0
                 && readyHouseBlocks < (HouseBuilder.TOTAL_SOLID_BLOCKS + 8);
 
-        if (!needAnyTool && !needHousePlanks) return;
+        boolean needFurnace = bestPick >= 1 && stoneMats >= 11 && countItem(player, Items.FURNACE) == 0;
+        boolean needShield = ironIngots >= 1 && planks >= 6 && countItem(player, Items.SHIELD) == 0;
+        boolean needIronHelm = ironIngots >= 5 && !hasAnyArmorInSlot(player, 3);
+        boolean needIronChest = ironIngots >= 8 && !hasAnyArmorInSlot(player, 2);
+        boolean needIronLegs = ironIngots >= 7 && !hasAnyArmorInSlot(player, 1);
+        boolean needIronBoots = ironIngots >= 4 && !hasAnyArmorInSlot(player, 0);
+        boolean needBed = planks >= 3 && countWool(player) >= 3 && !hasBed(player);
+        boolean needExtraCraft = needFurnace || needShield || needIronChest || needIronLegs || needIronHelm || needIronBoots || needBed;
+        if (!needAnyTool && !needHousePlanks && !needExtraCraft) return;
 
         // 1. Logs -> Planks (2x2 directo, en lote controlado)
         if (logs > 0 && ((needAnyTool && planks < 12) || (!needAnyTool && needHousePlanks))) {
@@ -381,7 +389,7 @@ public class SurvivalCrafter {
             }
         }
 
-        if (!needAnyTool) return;
+        if (!needAnyTool && !needExtraCraft) return;
 
         // 2. Planks -> Sticks (2x2 directo)
         if (sticks < 4 && planks >= 2) {
@@ -403,6 +411,13 @@ public class SurvivalCrafter {
         else if (needStoneAxe && stoneMats >= 3 && sticks >= 2) target3x3 = "stone_axe";
         else if (needWoodAxe && planks >= 3 && sticks >= 2) target3x3 = "wooden_axe";
 
+        if (target3x3 == null && needShield) target3x3 = "shield";
+        if (target3x3 == null && needIronChest) target3x3 = "iron_chestplate";
+        if (target3x3 == null && needIronLegs) target3x3 = "iron_leggings";
+        if (target3x3 == null && needIronHelm) target3x3 = "iron_helmet";
+        if (target3x3 == null && needIronBoots) target3x3 = "iron_boots";
+        if (target3x3 == null && needBed) target3x3 = "bed";
+        if (target3x3 == null && needFurnace) target3x3 = "furnace";
         if (target3x3 == null) return;
 
         BlockPos nearbyTable = findReachableCraftingTable(world, player);
@@ -575,8 +590,51 @@ public class SurvivalCrafter {
             case "wooden_axe" ->
                     placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isPlanksStack, new int[]{1, 2, 4})
                             && placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isStickStack, new int[]{5, 8});
+            case "furnace" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isStoneMaterialStack, new int[]{1, 2, 3, 4, 6, 7, 8, 9});
+            case "shield" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{2})
+                            && placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isPlanksStack, new int[]{1, 3, 4, 5, 6, 8});
+            case "iron_helmet" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{1, 2, 3, 4, 6});
+            case "iron_chestplate" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{1, 3, 4, 5, 6, 7, 8, 9});
+            case "iron_leggings" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{1, 2, 3, 4, 6, 7, 9});
+            case "iron_boots" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{4, 6, 7, 9});
+            case "bed" ->
+                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isWoolStack, new int[]{1, 2, 3})
+                            && placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isPlanksStack, new int[]{4, 5, 6});
             default -> false;
         };
+    }
+
+    private static boolean isWoolStack(ItemStack st) {
+        if (st == null || st.isEmpty()) return false;
+        return Registries.ITEM.getId(st.getItem()).getPath().endsWith("_wool");
+    }
+
+    private int countWool(ClientPlayerEntity p) {
+        int total = 0;
+        for (int i = 0; i < 36; i++) {
+            ItemStack st = p.getInventory().main.get(i);
+            if (isWoolStack(st)) total += st.getCount();
+        }
+        return total;
+    }
+
+    private boolean hasBed(ClientPlayerEntity p) {
+        for (int i = 0; i < 36; i++) {
+            ItemStack st = p.getInventory().main.get(i);
+            if (!st.isEmpty() && Registries.ITEM.getId(st.getItem()).getPath().endsWith("_bed")) return true;
+        }
+        return false;
+    }
+
+    private boolean hasAnyArmorInSlot(ClientPlayerEntity p, int armorSlot) {
+        if (!p.getInventory().armor.get(armorSlot).isEmpty()) return true;
+        return false;
     }
 
     private boolean placeItemsIntoGrid(MinecraftClient client, ClientPlayerEntity player, ScreenHandler sh,
@@ -768,16 +826,16 @@ public class SurvivalCrafter {
         Vec3d eye = p.getEyePos();
         BlockPos best = null;
         double bestScore = Double.MAX_VALUE;
-        for (int dx = -2; dx <= 2; dx++) {
-            for (int dz = -2; dz <= 2; dz++) {
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
                 if (dx == 0 && dz == 0) continue;
-                for (int dy = -2; dy <= 1; dy++) {
+                for (int dy = -2; dy <= 2; dy++) {
                     BlockPos ground = me.add(dx, dy, dz);
                     BlockPos above = ground.up();
                     if (above.equals(me) || above.equals(me.up())) continue;
                     Vec3d placeHit = Vec3d.ofCenter(ground).add(0.0, 0.5, 0.0);
                     double distSq = eye.squaredDistanceTo(placeHit);
-                    if (distSq > 16.0) continue;
+                    if (distSq > 18.0) continue;
                     BlockState gs = w.getBlockState(ground);
                     BlockState as = w.getBlockState(above);
                     if (!gs.isSolidBlock(w, ground) || !w.getFluidState(above).isEmpty()) continue;

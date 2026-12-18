@@ -60,7 +60,10 @@ public class BaritoneAiClient implements ClientModInitializer {
     private final SurvivalCrafter crafter = new SurvivalCrafter();
     private final HouseBuilder houseBuilder = new HouseBuilder();
     private final WorldInteractor worldInteractor = new WorldInteractor();
+    private final MemoryStore memoryStore = new MemoryStore();
     private final LlmClient llm = new LlmClient();
+    private static final Path GRAVES_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/clanky_graves.json");
+    private static final com.google.gson.Gson GRAVES_GSON = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
 
     private final Deque<String> recentChat = new ArrayDeque<>();
     private final Deque<String> lifeMemory = new ArrayDeque<>();
@@ -90,6 +93,10 @@ public class BaritoneAiClient implements ClientModInitializer {
     private float lastKnownHealth = -1.0f;
     private double lastWalkX = Double.NaN;
     private double lastWalkZ = Double.NaN;
+    private int sameCmdStrikes = 0;
+    private String lastIssuedBaritone = "";
+    private int lastIssuedX = 0;
+    private int lastIssuedZ = 0;
     private int offHeadingWalkTicks = 0;
 
     private String lastDeathCause = "";
@@ -154,6 +161,8 @@ public class BaritoneAiClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = AiConfig.load();
+        memoryStore.load();
+        loadGraves();
         lastConfigMtime = getConfigMtime();
         lastConfigCheckMs = System.currentTimeMillis();
 
@@ -163,11 +172,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.3.6 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.0 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.3.6 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.0 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -424,6 +433,69 @@ public class BaritoneAiClient implements ClientModInitializer {
                         ctx.getSource().sendFeedback(Text.literal("§a[BaritoneAI] Construccion solicitada (bloques listos="
                                 + ready + ", potenciales=" + pot + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + ")."));
                         return 1;
+                    }))
+                    .then(ClientCommandManager.literal("long")
+                            .then(ClientCommandManager.argument("plan", StringArgumentType.greedyString()).executes(ctx -> {
+                                String lp = StringArgumentType.getString(ctx, "plan").trim();
+                                config.longTermPlan = lp;
+                                saveConfig();
+                                DecisionLogger.log("CONTROL", "/ai long -> " + lp);
+                                ctx.getSource().sendFeedback(Text.literal("§b[BaritoneAI] Plan a largo plazo: §f" + lp));
+                                return 1;
+                            })))
+                    .then(ClientCommandManager.literal("mem")
+                            .executes(ctx -> {
+                                ctx.getSource().sendFeedback(Text.literal("§b[BaritoneAI] " + memoryStore.formatAllSummary()));
+                                return 1;
+                            })
+                            .then(ClientCommandManager.literal("up")
+                                    .then(ClientCommandManager.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
+                                        int id = IntegerArgumentType.getInteger(ctx, "id");
+                                        boolean ok = memoryStore.vote(id, 1);
+                                        ctx.getSource().sendFeedback(Text.literal(ok ? "§a[Mem] +1 a #" + id : "§c[Mem] No existe #" + id));
+                                        return ok ? 1 : 0;
+                                    })))
+                            .then(ClientCommandManager.literal("down")
+                                    .then(ClientCommandManager.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
+                                        int id = IntegerArgumentType.getInteger(ctx, "id");
+                                        boolean ok = memoryStore.vote(id, -1);
+                                        ctx.getSource().sendFeedback(Text.literal(ok ? "§e[Mem] -1 a #" + id : "§c[Mem] No existe #" + id));
+                                        return ok ? 1 : 0;
+                                    })))
+                            .then(ClientCommandManager.literal("del")
+                                    .then(ClientCommandManager.argument("id", IntegerArgumentType.integer(1)).executes(ctx -> {
+                                        int id = IntegerArgumentType.getInteger(ctx, "id");
+                                        boolean ok = memoryStore.delete(id);
+                                        ctx.getSource().sendFeedback(Text.literal(ok ? "§e[Mem] Eliminada #" + id : "§c[Mem] No existe #" + id));
+                                        return ok ? 1 : 0;
+                                    })))
+                            .then(ClientCommandManager.literal("add")
+                                    .then(ClientCommandManager.argument("texto", StringArgumentType.greedyString()).executes(ctx -> {
+                                        String txt = StringArgumentType.getString(ctx, "texto").trim();
+                                        MinecraftClient mc = MinecraftClient.getInstance();
+                                        boolean hp = mc.player != null;
+                                        MemoryStore.MemoryEntry me = memoryStore.addOrUpvote(txt, "manual", hp,
+                                                hp ? mc.player.getBlockX() : 0, hp ? mc.player.getBlockY() : 0, hp ? mc.player.getBlockZ() : 0);
+                                        if (me != null) {
+                                            ctx.getSource().sendFeedback(Text.literal("§a[Mem] Guardada #" + me.id + " (+" + me.score + "): " + me.text));
+                                            return 1;
+                                        }
+                                        return 0;
+                                    }))))
+                    .then(ClientCommandManager.literal("chest").executes(ctx -> {
+                        MinecraftClient client = MinecraftClient.getInstance();
+                        if (client.player == null || !config.hasHome) {
+                            ctx.getSource().sendError(Text.literal("[BaritoneAI] Primero necesita tener una casa fijada (/ai sethome)."));
+                            return 0;
+                        }
+                        BlockPos hp = new BlockPos(config.homeX, config.homeY, config.homeZ);
+                        if (worldInteractor.startUseOwnChest(client, baritone, hp)) {
+                            DecisionLogger.log("CONTROL", "/ai chest");
+                            ctx.getSource().sendFeedback(Text.literal("§a[BaritoneAI] Yendo a guardar items sobrantes en el cofre de casa."));
+                            return 1;
+                        }
+                        ctx.getSource().sendError(Text.literal("[BaritoneAI] No encontre cofre/barril cerca de casa."));
+                        return 0;
                     }))
                     .then(ClientCommandManager.literal("grave").executes(ctx -> {
                         MinecraftClient client = MinecraftClient.getInstance();
@@ -735,7 +807,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     && !houseBuilder.isBuilding(baritone) && !worldInteractor.isBusy()) {
                 boolean pathing = baritone.isPathing();
                 long intervalMs = pathing
-                        ? Math.max(config.lifeCycleSeconds * 3L, 95L) * 1000L
+                        ? config.walkingCycleSeconds * 1000L
                         : config.lifeCycleSeconds * 1000L;
 
                 String curDim = client.world.getRegistryKey().getValue().toString();
@@ -1117,6 +1189,17 @@ public class BaritoneAiClient implements ClientModInitializer {
             }
         }
 
+        if (after.equals("cofre") || after.equals("guarda cosas") || after.equals("guarda en cofre")) {
+            if (client.player != null && config.hasHome) {
+                BlockPos hp = new BlockPos(config.homeX, config.homeY, config.homeZ);
+                if (worldInteractor.startUseOwnChest(client, baritone, hp)) {
+                    DecisionLogger.log("CONTROL", senderName + " pidio guardar en cofre");
+                    sendChatSafe(client, "dale, voy a guardar lo que me sobra en el cofre de casa");
+                    return true;
+                }
+            }
+        }
+
         if (after.equals("tumba") || after.equals("recupera tumba") || after.equals("recupera tu tumba")
                 || after.equals("busca tu tumba") || after.equals("ve por tu tumba")) {
             if (client.player != null && client.world != null) {
@@ -1443,6 +1526,14 @@ public class BaritoneAiClient implements ClientModInitializer {
             }
         }
 
+        if (decision.memoria != null && !decision.memoria.isBlank()) {
+            MemoryStore.MemoryEntry savedMem = memoryStore.addOrUpvote(
+                    decision.memoria, "aprendido", true,
+                    client.player.getBlockX(), client.player.getBlockY(), client.player.getBlockZ());
+            if (savedMem != null) {
+                DecisionLogger.log("MEMORIA", "#" + savedMem.id + " [+" + savedMem.score + "] " + savedMem.text);
+            }
+        }
         String executedBaritone = "";
         boolean actionSucceeded = !executedAction.isEmpty() && !executedAction.startsWith("FAIL:");
         if (!actionSucceeded && !rawBaritone.isEmpty()) {
@@ -1450,6 +1541,26 @@ public class BaritoneAiClient implements ClientModInitializer {
             if (!safeCmd.isEmpty()) {
                 safeCmd = guardGotoAgainstDangerZones(client, safeCmd);
                 safeCmd = guardMineWithToolTier(client, safeCmd);
+                if (safeCmd.equalsIgnoreCase("surface") && client.world != null
+                        && (client.world.isSkyVisible(client.player.getBlockPos()) || client.player.getBlockY() >= 62)) {
+                    DecisionLogger.log("ANTI-BUCLE", "Bloqueado #surface en exterior/Y>=62 -> #explore");
+                    safeCmd = "explore";
+                }
+                int curX = client.player.getBlockX();
+                int curZ = client.player.getBlockZ();
+                if (safeCmd.equalsIgnoreCase(lastIssuedBaritone) && Math.hypot(curX - lastIssuedX, curZ - lastIssuedZ) < 4.0) {
+                    sameCmdStrikes++;
+                    if (sameCmdStrikes >= 3) {
+                        DecisionLogger.log("ANTI-BUCLE", "Comando repetido 3x sin moverse: #" + safeCmd + " -> #explore");
+                        safeCmd = "explore";
+                        sameCmdStrikes = 0;
+                    }
+                } else {
+                    sameCmdStrikes = 1;
+                }
+                lastIssuedBaritone = safeCmd;
+                lastIssuedX = curX;
+                lastIssuedZ = curZ;
             }
             if (!safeCmd.isEmpty()) {
                 boolean ok = baritone.executeSafe(safeCmd);
@@ -1560,6 +1671,14 @@ public class BaritoneAiClient implements ClientModInitializer {
                     }
                 }
             }
+            case "store_chest", "chest", "cofre" -> {
+                if (config.hasHome) {
+                    BlockPos hp = new BlockPos(config.homeX, config.homeY, config.homeZ);
+                    if (worldInteractor.startUseOwnChest(client, baritone, hp)) {
+                        return "store_chest";
+                    }
+                }
+            }
             case "buildhouse", "build_house" -> {
                 if (!config.hasHome) {
                     houseBuilder.requestBuildNow();
@@ -1664,7 +1783,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         boolean sky = w.isSkyVisible(p.getBlockPos());
         String biome = w.getBiome(p.getBlockPos()).getKey().map(k -> k.getValue().toString()).orElse("desconocido");
         sb.append("- Entorno: ").append(phase).append(" (").append(tod).append("t), clima ").append(weather)
-                .append(", ").append(sky ? "exterior" : "bajo techo").append(", bioma ").append(biome).append("\n");
+                .append(", ").append(sky ? "exterior" : (p.getBlockY() < 58 ? "bajo tierra" : "bajo arbol/techo")).append(", bioma ").append(biome).append("\n");
 
         if (config.hasHome) {
             double hDist = Math.hypot(p.getBlockX() - config.homeX, p.getBlockZ() - config.homeZ);
@@ -1706,12 +1825,12 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
         sb.append("\n");
 
-        sb.append("- Jugadores cercanos (<24b): ");
+        sb.append("- Jugadores cercanos (<64b): ");
         int pCount = 0;
         for (PlayerEntity other : w.getPlayers()) {
             if (other == p) continue;
             float d = other.distanceTo(p);
-            if (d <= 24.0f) {
+            if (d <= 64.0f && pCount < 8) {
                 if (pCount > 0) sb.append(", ");
                 sb.append(other.getName().getString()).append(" (").append(Math.round(d)).append("m)");
                 pCount++;
@@ -1720,12 +1839,12 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (pCount == 0) sb.append("ninguno");
         sb.append("\n");
 
-        sb.append("- Hostiles cercanos (<16b): ");
+        sb.append("- Hostiles cercanos (<40b): ");
         int mCount = 0;
         for (Entity e : w.getEntities()) {
             if (e instanceof HostileEntity) {
                 float d = e.distanceTo(p);
-                if (d <= 16.0f && mCount < 6) {
+                if (d <= 40.0f && mCount < 10) {
                     if (mCount > 0) sb.append(", ");
                     sb.append(ModKnowledge.formatEntityLabel(e)).append(" (").append(Math.round(d)).append("m)");
                     mCount++;
@@ -1735,24 +1854,25 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (mCount == 0) sb.append("ninguno");
         sb.append("\n");
 
-        sb.append("- NPCs/fauna/drops cercanos (<18b): ");
+        sb.append("- NPCs/fauna/drops cercanos (<36b): ");
         int aCount = 0;
         int itemDrops = 0;
         for (Entity e : w.getEntities()) {
             float d = e.distanceTo(p);
-            if (d <= 18.0f) {
-                if (ModKnowledge.isInspectableNpcOrEntity(e) && aCount < 7) {
-                    if (aCount > 0) sb.append(", ");
-                    sb.append(ModKnowledge.formatEntityLabel(e)).append(" (").append(Math.round(d)).append("m)");
-                    aCount++;
-                } else if (e instanceof ItemEntity) {
-                    itemDrops++;
-                }
+            if (d <= 36.0f && ModKnowledge.isInspectableNpcOrEntity(e) && aCount < 8) {
+                if (aCount > 0) sb.append(", ");
+                sb.append(ModKnowledge.formatEntityLabel(e)).append(" (").append(Math.round(d)).append("m)");
+                aCount++;
+            } else if (d <= 24.0f && e instanceof ItemEntity) {
+                itemDrops++;
             }
         }
         if (aCount == 0) sb.append("ninguno");
         if (itemDrops > 0) sb.append(" | drops en el suelo: ").append(itemDrops);
         sb.append("\n");
+
+        String memBlock = memoryStore.formatForPrompt(p.getBlockX(), p.getBlockZ(), 5);
+        if (!memBlock.isEmpty()) sb.append(memBlock);
 
         sb.append("- Recursos naturales cercanos (r20): ").append(scanNearbyResources(w, p.getBlockPos())).append("\n");
         sb.append("- Bloques interactivos/mods cercanos (r24): ").append(scanNearbyInteractiveBlocks(w, p.getBlockPos())).append("\n");
@@ -1902,7 +2022,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.3.6, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.0, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona
@@ -2108,12 +2228,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                     if (g.dimension.equals(dim) && Math.hypot(g.x - recoveringTarget.getX(), g.z - recoveringTarget.getZ()) <= 14.0) {
                         g.attempts++;
                         g.cooldownUntilMs = now + 5L * 60L * 1000L;
-                        if (g.attempts >= 2) {
-                            pendingGraves.remove(i);
-                            DecisionLogger.log("TUMBA", "Tumba en (" + g.x + "," + g.y + "," + g.z + ") abandonada tras 2 muertes intentando recuperarla");
-                        } else {
-                            DecisionLogger.log("TUMBA", "Muerte yendo a tumba (" + g.x + "," + g.y + "," + g.z + "); enfriamiento 5m");
-                        }
+                        saveGraves();
+                        DecisionLogger.log("TUMBA", "Muerte yendo a tumba persistente (" + g.x + "," + g.y + "," + g.z + "); enfriamiento 5m (intento " + g.attempts + ")");
                         break;
                     }
                 }
@@ -2133,17 +2249,39 @@ public class BaritoneAiClient implements ClientModInitializer {
                 }
             }
             pendingGraves.add(new GraveEntry(x, y, z, dim, now));
-            while (pendingGraves.size() > 3) {
-                pendingGraves.remove(0);
-            }
         }
-        System.out.println("[BaritoneAI] Tumba YIGD registrada en (" + x + "," + y + "," + z + ") dim=" + dim);
+        saveGraves();
+        System.out.println("[BaritoneAI] Tumba YIGD persistente registrada en (" + x + "," + y + "," + z + ") dim=" + dim);
         DecisionLogger.log("TUMBA", "Tumba detectada en (" + x + "," + y + "," + z + ") dim=" + dim);
     }
 
     private void pruneExpiredGraves(long now) {
+        // Las tumbas YIGD son persistentes: solo se eliminan al recuperarlas con click derecho.
+    }
+
+    private void loadGraves() {
         synchronized (pendingGraves) {
-            pendingGraves.removeIf(g -> (now - g.timestampMs) > GRAVE_EXPIRY_MS);
+            pendingGraves.clear();
+            if (!Files.exists(GRAVES_PATH)) return;
+            try (java.io.Reader r = Files.newBufferedReader(GRAVES_PATH, StandardCharsets.UTF_8)) {
+                java.lang.reflect.Type t = new com.google.gson.reflect.TypeToken<List<GraveEntry>>() {}.getType();
+                List<GraveEntry> loaded = GRAVES_GSON.fromJson(r, t);
+                if (loaded != null) pendingGraves.addAll(loaded);
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private void saveGraves() {
+        synchronized (pendingGraves) {
+            try {
+                Path parent = GRAVES_PATH.getParent();
+                if (parent != null) Files.createDirectories(parent);
+                try (java.io.Writer w = Files.newBufferedWriter(GRAVES_PATH, StandardCharsets.UTF_8)) {
+                    GRAVES_GSON.toJson(pendingGraves, w);
+                }
+            } catch (Exception ignored) {
+            }
         }
     }
 
@@ -2153,7 +2291,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             for (int i = pendingGraves.size() - 1; i >= 0; i--) {
                 GraveEntry g = pendingGraves.get(i);
                 if (!g.dimension.equals(dim)) continue;
-                if (!ignoreCooldown && (now < g.cooldownUntilMs || g.attempts >= 2)) continue;
+                if (!ignoreCooldown && now < g.cooldownUntilMs) continue;
                 return g;
             }
         }
@@ -2163,8 +2301,12 @@ public class BaritoneAiClient implements ClientModInitializer {
     private void removeGraveNear(String dim, BlockPos pos, double radius) {
         if (pos == null) return;
         synchronized (pendingGraves) {
-            pendingGraves.removeIf(g -> (dim.isEmpty() || g.dimension.equals(dim))
+            boolean removed = pendingGraves.removeIf(g -> (dim.isEmpty() || g.dimension.equals(dim))
                     && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= radius);
+            if (removed) {
+                saveGraves();
+                memoryStore.autoVoteRecent(1);
+            }
         }
     }
 

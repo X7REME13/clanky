@@ -20,6 +20,7 @@ import java.util.function.Consumer;
 public class LlmClient {
     public static class BotDecision {
         public String subgoal = "";
+        public String memoria = "";
         public String chat = "";
         public String baritone = "";
         public String action = "";
@@ -38,12 +39,26 @@ public class LlmClient {
     });
     private final AtomicBoolean busy = new AtomicBoolean(false);
     private final Deque<String> history = new ArrayDeque<>();
+    private volatile String persistentPlan = "";
+
+    private static String extractStringField(String raw, String field) {
+        try {
+            int s = raw.indexOf('{');
+            int e = raw.lastIndexOf('}');
+            if (s < 0 || e <= s) return "";
+            JsonObject o = JsonParser.parseString(raw.substring(s, e + 1)).getAsJsonObject();
+            return (o.has(field) && !o.get(field).isJsonNull()) ? o.get(field).getAsString().trim() : "";
+        } catch (Exception ex) {
+            return "";
+        }
+    }
 
     public boolean isBusy() {
         return busy.get();
     }
 
     public void clearHistory() {
+        persistentPlan = "";
         synchronized (history) {
             history.clear();
         }
@@ -80,7 +95,7 @@ public class LlmClient {
             payload.add("response_format", responseFormat);
 
             JsonObject chatKwargs = new JsonObject();
-            chatKwargs.addProperty("enable_thinking", false);
+            chatKwargs.addProperty("enable_thinking", config.enableThinking);
             payload.add("chat_template_kwargs", chatKwargs);
 
             JsonArray messages = new JsonArray();
@@ -99,6 +114,11 @@ public class LlmClient {
                     }
                     userContent.append("\n");
                 }
+            }
+            String curPlan = persistentPlan;
+            if (!curPlan.isEmpty()) {
+                userContent.append("TU PLAN MULTI-PASO ACTUAL (sigue el primer paso pendiente; solo reemplazalo en 'plan' si cambia la situacion): ")
+                        .append(curPlan).append("\n\n");
             }
             userContent.append(promptContext).append("\n\nPETICION ACTUAL:\n").append(userGoal);
 
@@ -133,6 +153,16 @@ public class LlmClient {
                     .get("content").getAsString();
 
             BotDecision parsed = parseDecisionJson(rawContent);
+            parsed.memoria = extractStringField(rawContent, "memoria");
+            String newPlan = extractStringField(rawContent, "plan");
+            if (!newPlan.isEmpty() && !newPlan.equals(persistentPlan)) {
+                persistentPlan = shortenNoEllipsis(newPlan, 200);
+                DecisionLogger.log("PLAN", persistentPlan);
+            }
+            String thought = extractStringField(rawContent, "pensamiento");
+            if (!thought.isEmpty()) {
+                DecisionLogger.log("PENSAMIENTO", shortenNoEllipsis(thought, 200));
+            }
             synchronized (history) {
                 String chatTag = parsed.chat.isEmpty() ? "(silencio)" : "(ya comentaste en chat; no repitas esa frase)";
                 history.addLast("Plan=\"" + shortenNoEllipsis(parsed.subgoal, 55)
@@ -160,6 +190,9 @@ public class LlmClient {
         if (config.mediumTermGoal != null && !config.mediumTermGoal.isBlank()) {
             goals.append("- OBJETIVO A MEDIANO PLAZO: ").append(config.mediumTermGoal).append("\n");
         }
+        if (config.longTermPlan != null && !config.longTermPlan.isBlank()) {
+            goals.append("- PLAN A LARGO PLAZO (BRUJULA FIJA — NO PIERDAS EL FOCO): ").append(config.longTermPlan).append("\n");
+        }
         goals.append("LIBERTAD DE INTERPRETACION: Tu meta suprema es SOBREVIVIR (no morir) y experimentar el juego con curiosidad y criterio propio. ")
                 .append("Usa los objetivos a corto y mediano plazo como guia flexible, interpretando el entorno, el inventario y los mods sin actuar como robot.\n");
 
@@ -172,7 +205,10 @@ public class LlmClient {
                 + goals + "\n"
                 + ModKnowledge.getModpackSummary() + "\n\n"
                 + "REGLAS DE CONTROL (OBLIGATORIO RESPONDER UNICAMENTE UN JSON VALIDO):\n"
-                + "{\"subgoal\": \"plan corto actual <=60 chars\", "
+                + "{\"pensamiento\": \"1 frase (<=25 palabras): que ves y que conviene hacer ahora\", "
+                + "\"plan\": \"plan de 3 pasos cortos '1) .. 2) .. 3) ..' (<=150 chars); dejalo vacio para mantener el plan actual\", "
+                + "\"subgoal\": \"plan corto actual <=60 chars\", "
+                + "\"memoria\": \"leccion o dato corto nuevo para recordar entre sesiones o vacio\", "
                 + "\"chat\": \"mensaje corto en español <=140 chars o vacio\", "
                 + "\"baritone\": \"comando baritone SIN # ni / o vacio\", "
                 + "\"action\": \"accion directa de mundo/mods o vacio\", "
@@ -191,6 +227,7 @@ public class LlmClient {
                 + "- hunt <animal> (cazar un animal pasivo cercano como pig/cow/sheep/chicken/duck/deer si necesitas comida)\n"
                 + "- sleep (dormir en una cama cercana de noche)\n"
                 + "- recover_grave (ir a recuperar tu propia tumba YIGD si moriste y es seguro volver)\n"
+                + "- store_chest (guardar items sobrantes en el cofre de tu propia casa)\n"
                 + "- buildhouse (iniciar construccion de tu casa 5x4x5 si tenes bloques suficientes y no tenes hogar)\n\n"
                 + "Reglas de convivencia y supervivencia:\n"
                 + "- NUNCA mines casas, cofres, barriles, hornos, camas, waystones, tablones, maquinas ni construcciones de jugadores: usa 'mine' SOLO en recursos naturales (troncos, menas, piedra, flores misticas, cultivos silvestres/maduros) y usa 'action: interact' para probar bloques interactivos.\n"

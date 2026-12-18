@@ -24,7 +24,7 @@ class BaritoneAiUnitTest {
         assertFalse(cfg.shortTermGoal.isBlank());
         assertFalse(cfg.mediumTermGoal.isBlank());
         assertFalse(cfg.hasHome);
-        assertEquals("Qwen3.5-9B-Q4_K_M.gguf", cfg.model);
+        assertEquals("Qwen3-14B-Q4_K_M.gguf", cfg.model);
         assertTrue(cfg.wantsHouseGoal());
 
         long mtimeBefore = Files.getLastModifiedTime(cfgPath).toMillis();

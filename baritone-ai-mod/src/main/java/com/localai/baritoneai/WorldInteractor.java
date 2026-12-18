@@ -61,7 +61,8 @@ public class WorldInteractor {
         HOLDING_ITEM_USE,
         OBSERVING_SCREEN,
         SLEEPING,
-        RECOVERING_GRAVE
+        RECOVERING_GRAVE,
+        USING_CHEST
     }
 
     private State state = State.IDLE;
@@ -96,7 +97,8 @@ public class WorldInteractor {
                 || state == State.HOLDING_ITEM_USE
                 || state == State.OBSERVING_SCREEN
                 || state == State.SLEEPING
-                || state == State.RECOVERING_GRAVE;
+                || state == State.RECOVERING_GRAVE
+                || state == State.USING_CHEST;
     }
 
     public boolean isRecoveringGrave() {
@@ -118,6 +120,7 @@ public class WorldInteractor {
             case OBSERVING_SCREEN -> "inspeccionando " + targetLabel;
             case SLEEPING -> "durmiendo en " + targetLabel;
             case RECOVERING_GRAVE -> "reclamando tumba en " + targetLabel;
+            case USING_CHEST -> "guardando items en cofre " + targetLabel;
             default -> "ninguna";
         };
     }
@@ -218,6 +221,60 @@ public class WorldInteractor {
             deadlineMs = System.currentTimeMillis() + 45000L;
         }
         return started;
+    }
+
+    public boolean startUseOwnChest(MinecraftClient client, BaritoneBridge baritone, BlockPos homePos) {
+        if (client == null || client.player == null || client.world == null || homePos == null) return false;
+        BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        BlockPos.Mutable pos = new BlockPos.Mutable();
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                for (int dy = -3; dy <= 4; dy++) {
+                    pos.set(homePos.getX() + dx, homePos.getY() + dy, homePos.getZ() + dz);
+                    Identifier bid = Registries.BLOCK.getId(client.world.getBlockState(pos).getBlock());
+                    String p = bid.getPath();
+                    if (p.equals("chest") || p.equals("barrel") || p.equals("trapped_chest")) {
+                        double d = pos.getSquaredDistance(client.player.getBlockPos());
+                        if (d < bestDist) {
+                            bestDist = d;
+                            best = pos.toImmutable();
+                        }
+                    }
+                }
+            }
+        }
+        if (best == null) return false;
+        return beginWalkToBlock(baritone, best, "cofre", "COFRE");
+    }
+
+    private static int depositSurplusIntoOpenChest(MinecraftClient client, ClientPlayerEntity player) {
+        var sh = player.currentScreenHandler;
+        if (sh == player.playerScreenHandler || !(sh instanceof net.minecraft.screen.GenericContainerScreenHandler)) {
+            return 0;
+        }
+        int containerSlots = sh.slots.size() - 36;
+        if (containerSlots <= 0) return 0;
+        int moved = 0;
+        for (int i = containerSlots; i < sh.slots.size(); i++) {
+            var st = sh.slots.get(i).getStack();
+            if (st.isEmpty()) continue;
+            if (st.isFood()) continue;
+            var it = st.getItem();
+            if (it instanceof net.minecraft.item.ToolItem || it instanceof net.minecraft.item.ArmorItem
+                    || it instanceof net.minecraft.item.ShieldItem) continue;
+            String p = Registries.ITEM.getId(it).getPath();
+            if (p.equals("crafting_table") || p.equals("furnace") || p.equals("torch")
+                    || p.equals("stick") || p.endsWith("_bed")) continue;
+            if (p.endsWith("_planks") && st.getCount() <= 16) continue;
+            if ((p.equals("cobblestone") || p.equals("cobbled_deepslate")) && st.getCount() <= 16) continue;
+            if (client.interactionManager != null) {
+                client.interactionManager.clickSlot(sh.syncId, i, 0,
+                        net.minecraft.screen.slot.SlotActionType.QUICK_MOVE, player);
+                moved++;
+            }
+        }
+        return moved;
     }
 
     private static boolean isYigdGraveState(BlockState st) {
@@ -473,6 +530,9 @@ public class WorldInteractor {
                     if (activeActionTag.equals("TUMBA")) {
                         state = State.RECOVERING_GRAVE;
                         observeTicks = 14;
+                    } else if (activeActionTag.equals("COFRE")) {
+                        state = State.USING_CHEST;
+                        observeTicks = 25;
                     } else if (activeActionTag.equals("DORMIR")) {
                         state = State.SLEEPING;
                         sleepWaitTicks = 20;
@@ -632,6 +692,22 @@ public class WorldInteractor {
                     String lbl = targetLabel;
                     reset(client);
                     return new InteractionEvent(EventType.COMPLETED, "DORMIR", "Toque la cama " + lbl + " (punto de respawn/dia).");
+                }
+            }
+            case USING_CHEST -> {
+                observeTicks--;
+                if (player.currentScreenHandler instanceof net.minecraft.screen.GenericContainerScreenHandler) {
+                    int moved = depositSurplusIntoOpenChest(client, player);
+                    closeCurrentScreenSafe(client);
+                    String lbl = targetLabel;
+                    reset(client);
+                    DecisionLogger.log("COFRE", "Guardados " + moved + " stacks en " + lbl);
+                    return new InteractionEvent(EventType.COMPLETED, "COFRE", "Guarde " + moved + " stacks sobrantes en mi cofre " + lbl + ".");
+                }
+                if (observeTicks <= 0) {
+                    String lbl = targetLabel;
+                    reset(client);
+                    return new InteractionEvent(EventType.FAILED, "COFRE", "No se abrio el cofre " + lbl + ".");
                 }
             }
             case RECOVERING_GRAVE -> {
