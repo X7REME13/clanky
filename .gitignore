@@ -1,0 +1,22 @@
+# Secretos y credenciales (NUNCA subir)
+.clanky_auth
+*.auth
+*.key
+*.pem
+
+# Instancia PrismLauncher, mods binarios y mundos/caches
+clanky-prism/
+*.jar
+
+# Builds y caches temporales de Gradle/Loom
+build/
+.gradle/
+baritone-ai-mod/build/
+baritone-ai-mod/.gradle/
+baritone-ai-mod/logs/
+
+# Logs y configuracion legacy
+*.log
+clanky_decisions.log
+baritone_ai_config.json
+hs_err_pid*.log
