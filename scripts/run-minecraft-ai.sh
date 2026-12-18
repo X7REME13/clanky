@@ -64,7 +64,7 @@ exec "$LLAMA_SERVER" \
     -lm none \
     -lzm off \
     --jinja \
-    --reasoning-budget 0 \
+    --reasoning-budget 512 \
     -t 4 \
     -tb 4 \
     --temp 0.75 \

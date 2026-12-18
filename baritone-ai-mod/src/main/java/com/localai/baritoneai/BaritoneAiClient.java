@@ -177,11 +177,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.3 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.4 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.3 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.4 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -1590,6 +1590,20 @@ public class BaritoneAiClient implements ClientModInitializer {
                     DecisionLogger.log("ANTI-BUCLE", "Bloqueado #surface en exterior/Y>=62 -> #explore");
                     safeCmd = "explore";
                 }
+                if (safeCmd.toLowerCase(Locale.ROOT).startsWith("goto ") && client.world != null) {
+                    String[] gp = safeCmd.trim().split("\\s+");
+                    if (gp.length >= 4) {
+                        try {
+                            BlockPos targetBp = new BlockPos(Integer.parseInt(gp[1]), Integer.parseInt(gp[2]), Integer.parseInt(gp[3]));
+                            String tb = Registries.BLOCK.getId(client.world.getBlockState(targetBp).getBlock()).getPath();
+                            if (tb.endsWith("_bed") && worldInteractor.startSleep(client, baritone, (x, z) -> false)) {
+                                DecisionLogger.log("CHECKPOINT", "Interceptado #goto a cama -> startSleep automatico");
+                                safeCmd = "";
+                            }
+                        } catch (NumberFormatException ignored) {
+                        }
+                    }
+                }
                 int curX = client.player.getBlockX();
                 int curZ = client.player.getBlockZ();
                 if (safeCmd.equalsIgnoreCase(lastIssuedBaritone) && Math.hypot(curX - lastIssuedX, curZ - lastIssuedZ) < 4.0) {
@@ -2067,7 +2081,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.3, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.4, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona

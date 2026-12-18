@@ -4,13 +4,13 @@
     "text": "Evitar zonas con hostiles cercanos si tengo poca vida",
     "category": "aprendido",
     "score": 72,
-    "uses": 293,
+    "uses": 327,
     "hasPos": true,
     "x": -6,
     "y": 37,
     "z": 2,
     "createdAtMs": 1797615677633,
-    "lastUsedMs": 1797620987717
+    "lastUsedMs": 1797622235281
   },
   {
     "id": 2,
@@ -43,13 +43,13 @@
     "text": "Hay troncos cerca para empezar a coger",
     "category": "aprendido",
     "score": 3,
-    "uses": 248,
+    "uses": 282,
     "hasPos": true,
     "x": -60,
     "y": 93,
     "z": -82,
     "createdAtMs": 1797616464044,
-    "lastUsedMs": 1797620987717
+    "lastUsedMs": 1797622235281
   },
   {
     "id": 5,
@@ -82,13 +82,13 @@
     "text": "Evitar zonas peligrosas donde morí",
     "category": "aprendido",
     "score": 7,
-    "uses": 237,
+    "uses": 271,
     "hasPos": true,
     "x": 85,
     "y": 98,
     "z": 7,
     "createdAtMs": 1797616682072,
-    "lastUsedMs": 1797620987717
+    "lastUsedMs": 1797622235281
   },
   {
     "id": 8,
@@ -121,26 +121,26 @@
     "text": "Aldea en x=0 z=3000 con comida y camas",
     "category": "aprendido",
     "score": 3,
-    "uses": 143,
+    "uses": 177,
     "hasPos": true,
     "x": 32,
     "y": 59,
     "z": 94,
     "createdAtMs": 1797618120496,
-    "lastUsedMs": 1797620987717
+    "lastUsedMs": 1797622235281
   },
   {
     "id": 11,
     "text": "Evitar zona peligrosa con hostiles",
     "category": "aprendido",
-    "score": 5,
-    "uses": 62,
+    "score": 6,
+    "uses": 96,
     "hasPos": true,
     "x": 27,
     "y": 61,
     "z": 115,
     "createdAtMs": 1797618127826,
-    "lastUsedMs": 1797620995561
+    "lastUsedMs": 1797622258390
   },
   {
     "id": 12,
@@ -297,5 +297,44 @@
     "z": 115,
     "createdAtMs": 1797620030409,
     "lastUsedMs": 1797620030409
+  },
+  {
+    "id": 24,
+    "text": "Cama segura en (-661,68,359)",
+    "category": "aprendido",
+    "score": 2,
+    "uses": 0,
+    "hasPos": true,
+    "x": -662,
+    "y": 68,
+    "z": 360,
+    "createdAtMs": 1797621713527,
+    "lastUsedMs": 1797621925180
+  },
+  {
+    "id": 25,
+    "text": "Cama segura en -665,68,367",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": -615,
+    "y": 65,
+    "z": 457,
+    "createdAtMs": 1797621876007,
+    "lastUsedMs": 1797621876007
+  },
+  {
+    "id": 26,
+    "text": "Priorizar comida cuando HP <6",
+    "category": "aprendido",
+    "score": 1,
+    "uses": 0,
+    "hasPos": true,
+    "x": -665,
+    "y": 68,
+    "z": 363,
+    "createdAtMs": 1797622069587,
+    "lastUsedMs": 1797622069587
   }
 ]

@@ -79,5 +79,14 @@
     "timestampMs": 1797620880353,
     "attempts": 0,
     "cooldownUntilMs": 0
+  },
+  {
+    "x": -609,
+    "y": 64,
+    "z": 414,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797622231282,
+    "attempts": 0,
+    "cooldownUntilMs": 0
   }
 ]
