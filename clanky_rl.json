@@ -1,36 +1,41 @@
 {
   "targetX": 0,
   "targetZ": 3000,
-  "bestDist": 2272.2405242403365,
-  "lastDist": 2936.1335119507085,
-  "lastStrategy": "explore",
-  "totalSteps": 73,
-  "lastReward": 0.5962981806083917,
+  "bestDist": 1804.0809294485655,
+  "lastDist": 2985.536467705595,
+  "lastStrategy": "hunt_food",
+  "totalSteps": 141,
+  "lastReward": 6.516469681009494,
   "stats": {
     "explore": {
-      "count": 49,
-      "totalReward": 74.7627597641859,
-      "avgReward": 1.5257706074323654
+      "count": 66,
+      "totalReward": 63.65843114405228,
+      "avgReward": 0.9645216840007921
     },
     "hunt_food": {
-      "count": 18,
-      "totalReward": 23.35856975774286,
-      "avgReward": 1.2976983198746033
+      "count": 48,
+      "totalReward": 100.14122466700452,
+      "avgReward": 2.0862755138959277
     },
     "idle": {
-      "count": 3,
-      "totalReward": -34.01075269973771,
-      "avgReward": -11.336917566579237
+      "count": 5,
+      "totalReward": -297.14821673959017,
+      "avgReward": -59.42964334791803
     },
     "surface": {
-      "count": 1,
-      "totalReward": -15.0,
-      "avgReward": -15.0
+      "count": 2,
+      "totalReward": -12.864810996020879,
+      "avgReward": -6.432405498010439
     },
     "mine": {
-      "count": 2,
-      "totalReward": -2.590979755475291,
-      "avgReward": -1.2954898777376456
+      "count": 5,
+      "totalReward": 5.753670623023663,
+      "avgReward": 1.1507341246047327
+    },
+    "goto_move": {
+      "count": 15,
+      "totalReward": 170.47215243351565,
+      "avgReward": 11.364810162234376
     }
   }
 }

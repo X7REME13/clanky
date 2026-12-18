@@ -208,7 +208,7 @@ public class WorldInteractor {
     public boolean startSleep(MinecraftClient client, BaritoneBridge baritone,
                               BiPredicate<Integer, Integer> isDangerXZ) {
         if (client == null || client.player == null || client.world == null) return false;
-        BlockPos bed = findNearestMatchingBlock(client.world, client.player, "_bed", 24, isDangerXZ);
+        BlockPos bed = findNearestMatchingBlock(client.world, client.player, "_bed", 48, isDangerXZ);
         if (bed == null) return false;
         Identifier bid = Registries.BLOCK.getId(client.world.getBlockState(bed).getBlock());
         return beginWalkToBlock(baritone, bed, ModKnowledge.formatBlockId(bid), "DORMIR");

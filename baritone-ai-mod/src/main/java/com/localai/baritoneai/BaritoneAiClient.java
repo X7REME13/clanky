@@ -98,6 +98,9 @@ public class BaritoneAiClient implements ClientModInitializer {
     private String lastIssuedBaritone = "";
     private int lastIssuedX = 0;
     private int lastIssuedZ = 0;
+    private int lastBedCheckpointZ = Integer.MIN_VALUE;
+    private long lastBedScanMs = 0L;
+    private boolean lastActionFailed = false;
     private int offHeadingWalkTicks = 0;
 
     private String lastDeathCause = "";
@@ -174,11 +177,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.2 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.3 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.2 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.3 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -668,6 +671,19 @@ public class BaritoneAiClient implements ClientModInitializer {
                 if (!crafter.isBusy() && !houseBuilding && !worldInteractor.isControllingLook()) {
                     updateForwardGaze(client);
                 }
+                if (config.autonomousLife && !authPending && !worldInteractor.isBusy() && !crafter.isBusy()
+                        && !houseBuilding && !reflexes.isBusyWithLook()
+                        && (System.currentTimeMillis() - lastBedScanMs) >= 4000L) {
+                    lastBedScanMs = System.currentTimeMillis();
+                    int curZ = client.player.getBlockZ();
+                    boolean needCheckpoint = (lastBedCheckpointZ == Integer.MIN_VALUE)
+                            || Math.abs(curZ - lastBedCheckpointZ) >= 100;
+                    String bedDim = client.world.getRegistryKey().getValue().toString();
+                    if (needCheckpoint && worldInteractor.startSleep(client, baritone,
+                            (x, z) -> isInsideDangerZone(bedDim, x, z))) {
+                        DecisionLogger.log("CHECKPOINT", "Auto-checkpoint: yendo a cama cercana en Z=" + curZ);
+                    }
+                }
             }
             if (!BOT_MODE && worldInteractor.isBusy() && !authPending) {
                 WorldInteractor.InteractionEvent interEv = worldInteractor.tick(client, baritone);
@@ -1002,6 +1018,12 @@ public class BaritoneAiClient implements ClientModInitializer {
                     lastRequestedGravePos = null;
                 }
                 lastLifeTickMs = 0L;
+            } else if ("DORMIR".equals(ev.tag())) {
+                if (client.player != null) {
+                    lastBedCheckpointZ = client.player.getBlockZ();
+                    DecisionLogger.log("CHECKPOINT", "Respawn guardado en cama (Z=" + lastBedCheckpointZ + ")");
+                }
+                lastLifeTickMs = Math.max(0L, System.currentTimeMillis() - (config.lifeCycleSeconds * 500L));
             } else {
                 lastLifeTickMs = Math.max(0L, System.currentTimeMillis() - (config.lifeCycleSeconds * 500L));
             }
@@ -1071,6 +1093,9 @@ public class BaritoneAiClient implements ClientModInitializer {
             sb.append("Nota hogar: estas a ").append(Math.round(homeDist))
                     .append("m de tu casa propia (").append(config.homeX).append(" ")
                     .append(config.homeY).append(" ").append(config.homeZ).append("). ");
+        }
+        if (lastBedCheckpointZ == Integer.MIN_VALUE || Math.abs(player.getBlockZ() - lastBedCheckpointZ) >= 250) {
+            sb.append("CHECKPOINT URGENTE: Llevas mucho avance sin guardar respawn en cama. Busca aldeas/casas con camas (*_bed) o caza ovejas para 3 de lana y usa action: 'sleep'. ");
         }
 
         if (player.getWorld() != null) {
@@ -1545,8 +1570,16 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
         String executedBaritone = "";
         String rlStrat = StrategyRL.classifyStrategy(rawBaritone, rawAction);
-        strategyRL.recordOutcome(client.player.getBlockX(), client.player.getBlockZ(), rlStrat, false);
+        if (!lastActionFailed) {
+            strategyRL.recordOutcome(client.player.getBlockX(), client.player.getBlockZ(), rlStrat, false);
+        } else {
+            DecisionLogger.log("RL", "strat=fail_prev reward=-1.50 (accion anterior fallo)");
+            lastActionFailed = false;
+        }
         boolean actionSucceeded = !executedAction.isEmpty() && !executedAction.startsWith("FAIL:");
+        if (executedAction.startsWith("FAIL:")) {
+            lastActionFailed = true;
+        }
         if (!actionSucceeded && !rawBaritone.isEmpty()) {
             String safeCmd = baritone.sanitizeCommand(rawBaritone);
             if (!safeCmd.isEmpty()) {
@@ -1836,12 +1869,12 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
         sb.append("\n");
 
-        sb.append("- Jugadores cercanos (<64b): ");
+        sb.append("- Jugadores cercanos (<96b): ");
         int pCount = 0;
         for (PlayerEntity other : w.getPlayers()) {
             if (other == p) continue;
             float d = other.distanceTo(p);
-            if (d <= 64.0f && pCount < 8) {
+            if (d <= 96.0f && pCount < 10) {
                 if (pCount > 0) sb.append(", ");
                 sb.append(other.getName().getString()).append(" (").append(Math.round(d)).append("m)");
                 pCount++;
@@ -1850,12 +1883,12 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (pCount == 0) sb.append("ninguno");
         sb.append("\n");
 
-        sb.append("- Hostiles cercanos (<40b): ");
+        sb.append("- Hostiles cercanos (<64b): ");
         int mCount = 0;
         for (Entity e : w.getEntities()) {
             if (e instanceof HostileEntity) {
                 float d = e.distanceTo(p);
-                if (d <= 40.0f && mCount < 10) {
+                if (d <= 64.0f && mCount < 12) {
                     if (mCount > 0) sb.append(", ");
                     sb.append(ModKnowledge.formatEntityLabel(e)).append(" (").append(Math.round(d)).append("m)");
                     mCount++;
@@ -1865,16 +1898,16 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (mCount == 0) sb.append("ninguno");
         sb.append("\n");
 
-        sb.append("- NPCs/fauna/drops cercanos (<36b): ");
+        sb.append("- NPCs/fauna/drops cercanos (<56b): ");
         int aCount = 0;
         int itemDrops = 0;
         for (Entity e : w.getEntities()) {
             float d = e.distanceTo(p);
-            if (d <= 36.0f && ModKnowledge.isInspectableNpcOrEntity(e) && aCount < 8) {
+            if (d <= 56.0f && ModKnowledge.isInspectableNpcOrEntity(e) && aCount < 10) {
                 if (aCount > 0) sb.append(", ");
                 sb.append(ModKnowledge.formatEntityLabel(e)).append(" (").append(Math.round(d)).append("m)");
                 aCount++;
-            } else if (d <= 24.0f && e instanceof ItemEntity) {
+            } else if (d <= 32.0f && e instanceof ItemEntity) {
                 itemDrops++;
             }
         }
@@ -2034,7 +2067,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.2, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.3, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona

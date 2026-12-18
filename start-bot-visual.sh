@@ -36,7 +36,7 @@ sed -i \
     -e 's/^overrideWidth:.*/overrideWidth:1280/' \
     -e 's/^overrideHeight:.*/overrideHeight:720/' \
     -e 's/^maxFps:.*/maxFps:60/' \
-    -e 's/^renderDistance:.*/renderDistance:8/' \
+    -e 's/^renderDistance:.*/renderDistance:10/' \
     -e 's/^graphicsMode:.*/graphicsMode:1/' \
     -e 's/^pauseOnLostFocus:.*/pauseOnLostFocus:false/' \
     "$OPTS"
