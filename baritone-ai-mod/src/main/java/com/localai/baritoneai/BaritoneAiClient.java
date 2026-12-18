@@ -61,6 +61,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private final HouseBuilder houseBuilder = new HouseBuilder();
     private final WorldInteractor worldInteractor = new WorldInteractor();
     private final MemoryStore memoryStore = new MemoryStore();
+    private final StrategyRL strategyRL = new StrategyRL();
     private final LlmClient llm = new LlmClient();
     private static final Path GRAVES_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/clanky_graves.json");
     private static final com.google.gson.Gson GRAVES_GSON = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
@@ -162,6 +163,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     public void onInitializeClient() {
         config = AiConfig.load();
         memoryStore.load();
+        strategyRL.load();
         loadGraves();
         lastConfigMtime = getConfigMtime();
         lastConfigCheckMs = System.currentTimeMillis();
@@ -172,11 +174,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.0 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.1 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.0 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.1 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -1535,6 +1537,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             }
         }
         String executedBaritone = "";
+        String rlStrat = StrategyRL.classifyStrategy(rawBaritone, rawAction);
+        strategyRL.recordOutcome(client.player.getBlockX(), client.player.getBlockZ(), rlStrat, false);
         boolean actionSucceeded = !executedAction.isEmpty() && !executedAction.startsWith("FAIL:");
         if (!actionSucceeded && !rawBaritone.isEmpty()) {
             String safeCmd = baritone.sanitizeCommand(rawBaritone);
@@ -1873,6 +1877,7 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         String memBlock = memoryStore.formatForPrompt(p.getBlockX(), p.getBlockZ(), 5);
         if (!memBlock.isEmpty()) sb.append(memBlock);
+        sb.append(strategyRL.formatForPrompt(p.getBlockX(), p.getBlockZ()));
 
         sb.append("- Recursos naturales cercanos (r20): ").append(scanNearbyResources(w, p.getBlockPos())).append("\n");
         sb.append("- Bloques interactivos/mods cercanos (r24): ").append(scanNearbyInteractiveBlocks(w, p.getBlockPos())).append("\n");
@@ -2022,7 +2027,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.0, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.1, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona
@@ -2215,6 +2220,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 + ") radio=" + updated.radius + "m causa=" + cause);
         DecisionLogger.log("MUERTE", "(" + updated.x + "," + updated.y + "," + updated.z
                 + ") radio=" + updated.radius + "m causa=" + cause);
+        strategyRL.recordOutcome(x, z, "idle", true);
 
         if (config.hasHome && Math.hypot(config.homeX - x, config.homeZ - z) < 28.0) {
             System.out.println("[BaritoneAI] Muerte cerca del hogar; hogar marcado temporalmente en zona peligrosa (no se borra).");
