@@ -177,11 +177,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.7 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v1.4.8 cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.7 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v1.4.8 modelo=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -673,8 +673,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                         && (System.currentTimeMillis() - lastBedScanMs) >= 4000L) {
                     lastBedScanMs = System.currentTimeMillis();
                     int curZ = client.player.getBlockZ();
-                    boolean needCheckpoint = (lastBedCheckpointZ == Integer.MIN_VALUE)
-                            || Math.abs(curZ - lastBedCheckpointZ) >= 100;
+                    boolean needCheckpoint = (client.player.getBlockY() >= 58)
+                            && ((lastBedCheckpointZ == Integer.MIN_VALUE) || Math.abs(curZ - lastBedCheckpointZ) >= 100);
                     String bedDim = client.world.getRegistryKey().getValue().toString();
                     if (needCheckpoint && worldInteractor.startSleep(client, baritone,
                             (x, z) -> isInsideDangerZone(bedDim, x, z))) {
@@ -2084,7 +2084,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.7, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.8, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona

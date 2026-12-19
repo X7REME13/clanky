@@ -106,7 +106,7 @@ public class SurvivalReflexes {
 
         // 2. Evitar creepers muy cerca (escape direccional opuesto real, no #invert sin objetivo)
         CreeperEntity closestCreeper = null;
-        float closestCreeperDist = 6.5f;
+        float closestCreeperDist = 9.0f;
         for (Entity e : world.getEntities()) {
             if (e instanceof CreeperEntity c && c.isAlive()) {
                 float d = c.distanceTo(player);
@@ -136,6 +136,21 @@ public class SurvivalReflexes {
             System.out.println("[BaritoneAI] Reflejo: Creeper cercano (" + String.format(java.util.Locale.US, "%.1f", closestCreeperDist)
                     + "m), escapando hacia (" + ex + ", " + ez + ").");
             DecisionLogger.log("REFLEJO", "Creeper cercano -> escape direccional a (" + ex + "," + ez + ")");
+        }
+
+        // 2b. Levantar escudo automatico si hay arquero (esqueleto/stray/pillager/illusioner) a <16b
+        boolean archerNear = false;
+        for (Entity e : world.getEntities()) {
+            if (e instanceof HostileEntity h && h.isAlive() && h.distanceTo(player) < 16.0f) {
+                String n = h.getType().getTranslationKey().toLowerCase();
+                if (n.contains("skeleton") || n.contains("stray") || n.contains("pillager") || n.contains("illusioner")) {
+                    archerNear = true;
+                    break;
+                }
+            }
+        }
+        if (archerNear && player.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD) && client.options != null) {
+            client.options.useKey.setPressed(true);
         }
 
         // 3. Autodefensa cuerpo a cuerpo contra hostiles pegados (no creepers ni endermen/piglins pacificos)

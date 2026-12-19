@@ -2,10 +2,10 @@
   "targetX": 0,
   "targetZ": 3000,
   "bestDist": 1398.985346599456,
-  "lastDist": 2083.4956203457687,
-  "lastStrategy": "goto_move",
-  "totalSteps": 279,
-  "lastReward": 16.50268064711536,
+  "lastDist": 1805.4007865291296,
+  "lastStrategy": "surface",
+  "totalSteps": 789,
+  "lastReward": 16.641278240387738,
   "stats": {
     "explore": {
       "count": 71,
@@ -13,44 +13,44 @@
       "avgReward": 0.9339714238513556
     },
     "hunt_food": {
-      "count": 74,
-      "totalReward": 327.97126481998356,
-      "avgReward": 4.4320441191889675
+      "count": 75,
+      "totalReward": 320.79594478123596,
+      "avgReward": 4.277279263749813
     },
     "idle": {
-      "count": 15,
-      "totalReward": -970.6514796008892,
-      "avgReward": -64.71009864005927
+      "count": 74,
+      "totalReward": -1124.2615479889837,
+      "avgReward": -15.192723621472753
     },
     "surface": {
-      "count": 7,
-      "totalReward": -8.6616540733457,
-      "avgReward": -1.2373791533351
+      "count": 290,
+      "totalReward": -551.4769961097306,
+      "avgReward": -1.901644814171485
     },
     "mine": {
-      "count": 16,
-      "totalReward": -16.719973244842688,
-      "avgReward": -1.044998327802668
+      "count": 35,
+      "totalReward": -53.135460022050744,
+      "avgReward": -1.5181560006300212
     },
     "goto_move": {
-      "count": 85,
-      "totalReward": 686.5272652475006,
-      "avgReward": 8.076791355852949
+      "count": 225,
+      "totalReward": 645.7013292023562,
+      "avgReward": 2.8697836853438052
     },
     "mod_interact": {
-      "count": 1,
-      "totalReward": 3.3264714852849466,
-      "avgReward": 3.3264714852849466
+      "count": 2,
+      "totalReward": 2.5264714852849464,
+      "avgReward": 1.2632357426424732
     },
     "sleep": {
-      "count": 2,
-      "totalReward": 11.27986735705872,
-      "avgReward": 5.63993367852936
+      "count": 8,
+      "totalReward": -25.222198830627896,
+      "avgReward": -3.152774853828487
     },
     "farm": {
-      "count": 8,
-      "totalReward": 1.6290339822430253,
-      "avgReward": 0.20362924778037816
+      "count": 9,
+      "totalReward": 5.11628744882505,
+      "avgReward": 0.5684763832027833
     }
   }
 }
