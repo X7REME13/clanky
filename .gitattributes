@@ -1,0 +1,7 @@
+# Scripts de Unix siempre con LF (si no, fallan en Linux al clonar desde Windows)
+*.sh text eol=lf
+gradlew text eol=lf
+# Scripts de Windows con CRLF
+*.bat text eol=crlf
+# Binarios
+*.jar binary
