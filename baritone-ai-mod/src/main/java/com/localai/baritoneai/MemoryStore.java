@@ -11,10 +11,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.Normalizer;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 public class MemoryStore {
     public static final Path MEMORY_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/clanky_memory.json");
@@ -33,6 +36,61 @@ public class MemoryStore {
         public long lastUsedMs;
     }
 
+    static final int MAX_ENTRIES = 80;
+    static final int MIN_SCORE = -5;
+    static final int MAX_SCORE = 20;
+    /** Parecido minimo (Jaccard de palabras) para considerar que dos memorias son la misma leccion. */
+    static final double SAME_LESSON_SIMILARITY = 0.8;
+
+    static int clampScore(int score) {
+        return Math.max(MIN_SCORE, Math.min(MAX_SCORE, score));
+    }
+
+    /** Palabras normalizadas: minusculas, sin tildes ni signos. */
+    static Set<String> lessonWords(String text) {
+        Set<String> words = new HashSet<>();
+        if (text == null) return words;
+        String norm = Normalizer.normalize(text.toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}+", "")
+                .replaceAll("[^a-z0-9]+", " ")
+                .trim();
+        if (norm.isEmpty()) return words;
+        words.addAll(Arrays.asList(norm.split("\\s+")));
+        return words;
+    }
+
+    /**
+     * Dos textos son la misma leccion si comparten casi todas las palabras. Antes alcanzaba con que
+     * compartieran los primeros 18 caracteres, y lecciones distintas que empezaban igual ("Evitar zonas con ...")
+     * terminaban sumando votos a una sola.
+     */
+    static boolean isSameLesson(String a, String b) {
+        Set<String> wa = lessonWords(a);
+        Set<String> wb = lessonWords(b);
+        if (wa.isEmpty() || wb.isEmpty()) return false;
+        Set<String> inter = new HashSet<>(wa);
+        inter.retainAll(wb);
+        Set<String> union = new HashSet<>(wa);
+        union.addAll(wb);
+        return (double) inter.size() / union.size() >= SAME_LESSON_SIMILARITY;
+    }
+
+    /**
+     * Borra la memoria mas debil (menor puntaje; a igual puntaje, la usada hace mas tiempo), sin tocar keep.
+     * Antes se borraba la de menor puntaje sin excepciones, que solia ser la recien agregada.
+     */
+    static void evictWeakest(List<MemoryEntry> list, MemoryEntry keep) {
+        MemoryEntry weakest = null;
+        for (MemoryEntry e : list) {
+            if (e == keep) continue;
+            if (weakest == null || e.score < weakest.score
+                    || (e.score == weakest.score && e.lastUsedMs < weakest.lastUsedMs)) {
+                weakest = e;
+            }
+        }
+        if (weakest != null) list.remove(weakest);
+    }
+
     private final List<MemoryEntry> entries = new ArrayList<>();
     private int nextId = 1;
 
@@ -45,6 +103,7 @@ public class MemoryStore {
             if (loaded != null) {
                 for (MemoryEntry e : loaded) {
                     if (e != null && e.text != null && !e.text.isBlank()) {
+                        e.score = clampScore(e.score);
                         entries.add(e);
                         if (e.id >= nextId) nextId = e.id + 1;
                     }
@@ -71,12 +130,10 @@ public class MemoryStore {
         String clean = (text == null) ? "" : text.replaceAll("[\\r\\n]+", " ").trim();
         if (clean.length() < 4) return null;
         if (clean.length() > 140) clean = clean.substring(0, 140);
-        String lower = clean.toLowerCase(Locale.ROOT);
         long now = System.currentTimeMillis();
         for (MemoryEntry e : entries) {
-            if (e.text.toLowerCase(Locale.ROOT).equals(lower)
-                    || (lower.length() > 18 && e.text.toLowerCase(Locale.ROOT).contains(lower.substring(0, 18)))) {
-                e.score += 1;
+            if (isSameLesson(e.text, clean)) {
+                e.score = clampScore(e.score + 1);
                 e.lastUsedMs = now;
                 save();
                 return e;
@@ -93,9 +150,8 @@ public class MemoryStore {
         ne.createdAtMs = now;
         ne.lastUsedMs = now;
         entries.add(ne);
-        if (entries.size() > 80) {
-            entries.sort(Comparator.comparingInt(a -> a.score));
-            entries.remove(0);
+        if (entries.size() > MAX_ENTRIES) {
+            evictWeakest(entries, ne);
         }
         save();
         return ne;
@@ -104,7 +160,7 @@ public class MemoryStore {
     public synchronized boolean vote(int id, int delta) {
         for (MemoryEntry e : entries) {
             if (e.id == id) {
-                e.score += delta;
+                e.score = clampScore(e.score + delta);
                 e.lastUsedMs = System.currentTimeMillis();
                 save();
                 return true;
@@ -124,7 +180,7 @@ public class MemoryStore {
         boolean changed = false;
         for (MemoryEntry e : entries) {
             if ((now - e.lastUsedMs) < 90000L && e.uses > 0) {
-                e.score = Math.max(-5, Math.min(20, e.score + delta));
+                e.score = clampScore(e.score + delta);
                 changed = true;
             }
         }
