@@ -24,6 +24,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
+import net.minecraft.text.TranslatableTextContent;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -75,6 +76,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private BlockPos lastRequestedGravePos = null;
     private final Deque<SentEntry> sentRecently = new ArrayDeque<>();
     private final Deque<SentEntry> recentPublicChats = new ArrayDeque<>();
+    private final Deque<Long> pendingJoinGreetings = new ArrayDeque<>();
     private String currentSubgoal = "Recien llegado";
     private String lastInboundMsg = "";
     private long lastInboundMs = 0L;
@@ -221,6 +223,9 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             System.out.println("[BaritoneAI] Desconectado del mundo/servidor.");
+            synchronized (pendingJoinGreetings) {
+                pendingJoinGreetings.clear();
+            }
             joinGreetingTicks = -1;
             joinGreetingSent = false;
             deathRespawnTicks = -1;
@@ -571,6 +576,7 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             if (overlay) return;
+            onPlayerJoinMessage(message);
             onIncomingMessage(message.getString(), "", true);
         });
     }
@@ -639,6 +645,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             }
 
             if (BOT_MODE) {
+                tickJoinGreetings(client);
                 if (!baritoneDefaultsApplied && baritone.isAvailable()) {
                     baritoneDefaultsApplied = true;
                     baritone.applySafeDefaults();
@@ -839,6 +846,82 @@ public class BaritoneAiClient implements ClientModInitializer {
                 }
             }
         });
+    }
+
+    private static final Pattern JOIN_MESSAGE_PATTERN = Pattern.compile(
+            "^([A-Za-z0-9_]{2,16}) (?:joined the game|se ha unido a la partida|se unio a la partida|se unió a la partida)$");
+
+    /**
+     * Nombre del jugador que entro al servidor segun el mensaje de sistema, o null si no es un aviso de ingreso.
+     * Usa la clave de traduccion (no depende del idioma del cliente) y, si el server manda texto plano,
+     * reconoce el formato en ingles y en español.
+     */
+    public static String extractJoinedPlayer(Text message) {
+        if (message == null) return null;
+        if (message.getContent() instanceof TranslatableTextContent tr
+                && (tr.getKey().equals("multiplayer.player.joined")
+                || tr.getKey().equals("multiplayer.player.joined.renamed"))) {
+            Object[] args = tr.getArgs();
+            if (args.length > 0 && args[0] != null) {
+                String name = (args[0] instanceof Text t) ? t.getString() : String.valueOf(args[0]);
+                name = name.trim();
+                return name.isEmpty() ? null : name;
+            }
+            return null;
+        }
+        return extractJoinedPlayer(message.getString());
+    }
+
+    public static String extractJoinedPlayer(String plain) {
+        if (plain == null) return null;
+        Matcher m = JOIN_MESSAGE_PATTERN.matcher(plain.replaceAll("§.", "").trim());
+        return m.matches() ? m.group(1) : null;
+    }
+
+    private void onPlayerJoinMessage(Text message) {
+        if (!BOT_MODE || config.joinGreeting.isBlank()) return;
+        String joined = extractJoinedPlayer(message);
+        if (joined == null) return;
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || joined.equalsIgnoreCase(client.player.getName().getString())) return;
+        long dueMs = System.currentTimeMillis() + config.joinGreetingDelaySeconds * 1000L;
+        synchronized (pendingJoinGreetings) {
+            pendingJoinGreetings.addLast(dueMs);
+        }
+        DecisionLogger.log("SALUDO", joined + " entro al servidor; saludo en " + config.joinGreetingDelaySeconds + "s");
+    }
+
+    private void tickJoinGreetings(MinecraftClient client) {
+        long now = System.currentTimeMillis();
+        while (true) {
+            synchronized (pendingJoinGreetings) {
+                Long due = pendingJoinGreetings.peekFirst();
+                if (due == null || due > now) return;
+                pendingJoinGreetings.removeFirst();
+            }
+            sendGreetingNow(client, config.joinGreeting);
+        }
+    }
+
+    /** Envia el saludo sin el cooldown ni el anti-repeticion del chat normal (cada ingreso tiene su saludo). */
+    private void sendGreetingNow(MinecraftClient client, String text) {
+        String clean = text.replaceAll("[\\r\\n]+", " ").trim();
+        while (clean.startsWith("/") || clean.startsWith("#") || clean.startsWith(".")) {
+            clean = clean.substring(1).trim();
+        }
+        if (clean.isEmpty()) return;
+        if (!config.sendToServerChat) {
+            localFeedback("§d[BaritoneAI (silencio)] §f" + clean);
+            return;
+        }
+        if (client.getNetworkHandler() == null) return;
+        long now = System.currentTimeMillis();
+        lastChatSentMs = now;
+        synchronized (sentRecently) {
+            sentRecently.addLast(new SentEntry(clean, now));
+        }
+        System.out.println("[BaritoneAI] Saludo de ingreso -> " + clean);
+        client.getNetworkHandler().sendChatMessage(clean);
     }
 
     private void onIncomingMessage(String rawText, String explicitSender, boolean fromGameEvent) {
