@@ -117,6 +117,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private int authAttempts = 0;
     private long lastAuthAttemptMs = 0L;
     private long lastAuthPromptMs = 0L;
+    private long lastDeniedShortcutLogMs = 0L;
 
     private record SentEntry(String text, long timeMs) {}
 
@@ -1141,6 +1142,19 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         // Quitar nombre del bot y palabra trigger para leer el comando corto
         String after = stripTriggerPrefix(bodyText, config.triggerWord, myName);
+
+        // Solo los jugadores de chatControllers pueden controlar al bot por chat; el resto sigue como charla normal.
+        boolean readOnlyShortcut = after.equals("objetivos") || after.equals("metas");
+        if (!readOnlyShortcut && !config.isChatController(senderName)) {
+            long nowMs = System.currentTimeMillis();
+            if ((nowMs - lastDeniedShortcutLogMs) >= 30000L) {
+                lastDeniedShortcutLogMs = nowMs;
+                DecisionLogger.log("CONTROL", "Atajos de chat ignorados para '" + senderName
+                        + "' (no esta en chatControllers)");
+            }
+            return false;
+        }
+
         if (after.equals("stop") || after.equals("quieto") || after.equals("para") || after.equals("parate")) {
             baritone.cancel();
             emotes.stop(client);
@@ -2124,6 +2138,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 + "\n §7- Accion mundo/mods: §f" + worldInteractor.getActiveDescription()
                 + "\n §7- Zonas peligrosas evitadas: §f" + dangerCount
                 + "\n §7- Escucha chat: §f" + config.listenMode + " (trigger: \"" + config.triggerWord + "\")"
+                + "\n §7- Control por chat (chatControllers): §f" + (config.chatControllers.isEmpty() ? "nadie" : String.join(", ", config.chatControllers))
                 + "\n §7- Auto-reaccion: §f" + (config.autoReact ? "ON" : "OFF")
                 + "\n §7- Silencio (solo local): §f" + (!config.sendToServerChat ? "ON" : "OFF")
                 + "\n §7- Baritone OK: §f" + baritone.isAvailable() + " | Caminando: " + baritone.isPathing()
