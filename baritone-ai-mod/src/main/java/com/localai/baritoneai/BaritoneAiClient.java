@@ -1991,8 +1991,17 @@ public class BaritoneAiClient implements ClientModInitializer {
         synchronized (pendingGraves) {
             if (!pendingGraves.isEmpty()) {
                 long nowMs = System.currentTimeMillis();
-                sb.append("- Tumbas tuyas pendientes (YIGD, se recuperan con action 'recover_grave'):\n");
-                for (GraveEntry g : pendingGraves) {
+                String curDim = w.getRegistryKey().getValue().toString();
+                List<GraveEntry> shownGraves = nearestFirst(pendingGraves,
+                        g -> curDim.equals(g.dimension),
+                        g -> Math.hypot(g.x - p.getBlockX(), g.z - p.getBlockZ()),
+                        MAX_GRAVES_IN_PROMPT);
+                sb.append("- Tumbas tuyas pendientes (YIGD, se recuperan con action 'recover_grave'");
+                if (pendingGraves.size() > shownGraves.size()) {
+                    sb.append("; mostrando las ").append(shownGraves.size()).append(" mas cercanas de ").append(pendingGraves.size());
+                }
+                sb.append("):\n");
+                for (GraveEntry g : shownGraves) {
                     double d = Math.hypot(g.x - p.getBlockX(), g.z - p.getBlockZ());
                     long minsAgo = Math.max(0L, (nowMs - g.timestampMs) / 60000L);
                     String status = (nowMs < g.cooldownUntilMs) ? "en espera por peligro" : "lista";
@@ -2355,6 +2364,20 @@ public class BaritoneAiClient implements ClientModInitializer {
         saveGraves();
         System.out.println("[BaritoneAI] Tumba YIGD persistente registrada en (" + x + "," + y + "," + z + ") dim=" + dim);
         DecisionLogger.log("TUMBA", "Tumba detectada en (" + x + "," + y + "," + z + ") dim=" + dim);
+    }
+
+    static final int MAX_GRAVES_IN_PROMPT = 3;
+
+    /**
+     * Devuelve hasta limit elementos: primero los de la dimension actual, y dentro de cada grupo los mas cercanos.
+     * Se usa para no meter todas las tumbas guardadas en cada prompt.
+     */
+    static <T> List<T> nearestFirst(List<T> items, java.util.function.Predicate<T> inCurrentDim,
+                                    java.util.function.ToDoubleFunction<T> distance, int limit) {
+        List<T> sorted = new ArrayList<>(items);
+        sorted.sort(Comparator.<T, Boolean>comparing(t -> !inCurrentDim.test(t))
+                .thenComparingDouble(distance));
+        return new ArrayList<>(sorted.subList(0, Math.min(Math.max(0, limit), sorted.size())));
     }
 
     private void pruneExpiredGraves(long now) {
