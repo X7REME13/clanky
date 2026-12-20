@@ -37,6 +37,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -143,7 +144,9 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
     }
 
-    private static class GraveEntry {
+    static final int MAX_GRAVE_ATTEMPTS = 3;
+
+    static class GraveEntry {
         int x;
         int y;
         int z;
@@ -1010,9 +1013,9 @@ public class BaritoneAiClient implements ClientModInitializer {
             if ("TUMBA".equals(ev.tag())) {
                 String dim = (client.world != null) ? client.world.getRegistryKey().getValue().toString() : "";
                 BlockPos ref = (client.player != null) ? client.player.getBlockPos() : lastRequestedGravePos;
-                removeGraveNear(dim, ref, 12.0);
+                removeGraveNear(dim, ref, 12.0, true);
                 if (lastRequestedGravePos != null) {
-                    removeGraveNear(dim, lastRequestedGravePos, 12.0);
+                    removeGraveNear(dim, lastRequestedGravePos, 12.0, true);
                     lastRequestedGravePos = null;
                 }
                 lastLifeTickMs = 0L;
@@ -1031,9 +1034,15 @@ public class BaritoneAiClient implements ClientModInitializer {
             } else {
                 lastLifeTickMs = Math.max(0L, System.currentTimeMillis() - (config.lifeCycleSeconds * 500L));
             }
+        } else if (ev.type() == WorldInteractor.EventType.FAILED && WorldInteractor.TAG_GRAVE_GONE.equals(ev.tag())) {
+            // Llego al lugar y la tumba ya no existe: se descarta para no volver a buscarla
+            String dim = (client.world != null) ? client.world.getRegistryKey().getValue().toString() : "";
+            removeGraveNear(dim, lastRequestedGravePos, 12.0, false);
+            DecisionLogger.log("TUMBA", "Tumba descartada: ya no existe en " + lastRequestedGravePos);
+            lastRequestedGravePos = null;
         } else if (ev.type() == WorldInteractor.EventType.FAILED && "TUMBA".equals(ev.tag())) {
             String dim = (client.world != null) ? client.world.getRegistryKey().getValue().toString() : "";
-            cooldownGraveNear(dim, lastRequestedGravePos, System.currentTimeMillis() + 120000L);
+            failGraveNear(dim, lastRequestedGravePos, 14.0, System.currentTimeMillis() + 120000L);
             lastRequestedGravePos = null;
         }
     }
@@ -2325,18 +2334,8 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
 
         if (wasRecoveringGrave && recoveringTarget != null) {
-            synchronized (pendingGraves) {
-                for (int i = pendingGraves.size() - 1; i >= 0; i--) {
-                    GraveEntry g = pendingGraves.get(i);
-                    if (g.dimension.equals(dim) && Math.hypot(g.x - recoveringTarget.getX(), g.z - recoveringTarget.getZ()) <= 14.0) {
-                        g.attempts++;
-                        g.cooldownUntilMs = now + 5L * 60L * 1000L;
-                        saveGraves();
-                        DecisionLogger.log("TUMBA", "Muerte yendo a tumba persistente (" + g.x + "," + g.y + "," + g.z + "); enfriamiento 5m (intento " + g.attempts + ")");
-                        break;
-                    }
-                }
-            }
+            DecisionLogger.log("TUMBA", "Muerte yendo a tumba en " + recoveringTarget.toShortString() + "; enfriamiento 5m");
+            failGraveNear(dim, recoveringTarget, 14.0, now + 5L * 60L * 1000L);
         }
     }
 
@@ -2401,28 +2400,54 @@ public class BaritoneAiClient implements ClientModInitializer {
         return null;
     }
 
-    private void removeGraveNear(String dim, BlockPos pos, double radius) {
+    private void removeGraveNear(String dim, BlockPos pos, double radius, boolean rewardMemories) {
         if (pos == null) return;
         synchronized (pendingGraves) {
             boolean removed = pendingGraves.removeIf(g -> (dim.isEmpty() || g.dimension.equals(dim))
                     && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= radius);
             if (removed) {
                 saveGraves();
-                memoryStore.autoVoteRecent(1);
+                if (rewardMemories) {
+                    memoryStore.autoVoteRecent(1);
+                }
             }
         }
     }
 
-    private void cooldownGraveNear(String dim, BlockPos pos, long untilMs) {
+    private void failGraveNear(String dim, BlockPos pos, double radius, long cooldownUntilMs) {
         if (pos == null) return;
         synchronized (pendingGraves) {
-            for (GraveEntry g : pendingGraves) {
-                if ((dim.isEmpty() || g.dimension.equals(dim))
-                        && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= 14.0) {
-                    g.cooldownUntilMs = Math.max(g.cooldownUntilMs, untilMs);
+            int dropped = registerGraveFailure(pendingGraves, dim, pos, radius, cooldownUntilMs);
+            saveGraves();
+            if (dropped > 0) {
+                DecisionLogger.log("TUMBA", "Descartadas " + dropped + " tumba(s) cerca de " + pos.toShortString()
+                        + " tras " + MAX_GRAVE_ATTEMPTS + " intentos fallidos");
+            }
+        }
+    }
+
+    /**
+     * Suma un intento fallido a las tumbas cercanas a pos. Las que llegan a MAX_GRAVE_ATTEMPTS se descartan;
+     * al resto se les aplica enfriamiento. Devuelve cuantas se descartaron.
+     */
+    static int registerGraveFailure(List<GraveEntry> graves, String dim, BlockPos pos, double radius, long cooldownUntilMs) {
+        if (graves == null || pos == null) return 0;
+        String d = (dim == null) ? "" : dim;
+        int dropped = 0;
+        for (Iterator<GraveEntry> it = graves.iterator(); it.hasNext(); ) {
+            GraveEntry g = it.next();
+            if ((d.isEmpty() || d.equals(g.dimension))
+                    && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= radius) {
+                g.attempts++;
+                if (g.attempts >= MAX_GRAVE_ATTEMPTS) {
+                    it.remove();
+                    dropped++;
+                } else {
+                    g.cooldownUntilMs = Math.max(g.cooldownUntilMs, cooldownUntilMs);
                 }
             }
         }
+        return dropped;
     }
 
     private void pruneExpiredDangerZones(long now) {
