@@ -44,6 +44,9 @@ public class AiConfig {
     public int autoCooldownSeconds = 10;
     public boolean sendToServerChat = true;
     public int chatCooldownSeconds = 5;
+    // Saludo automatico cuando entra un jugador al servidor (vacio = desactivado)
+    public String joinGreeting = "Shallom";
+    public int joinGreetingDelaySeconds = 10;
     public boolean autonomousLife = true;
     public String mainGoal = DEFAULT_MAIN_GOAL;
     public String shortTermGoal = DEFAULT_SHORT_TERM_GOAL;
@@ -144,6 +147,10 @@ public class AiConfig {
         chatControllers = controllers;
         if (autoCooldownSeconds < 10) autoCooldownSeconds = 10;
         if (chatCooldownSeconds < 1) chatCooldownSeconds = 1;
+        if (joinGreeting == null) joinGreeting = "Shallom";
+        joinGreeting = joinGreeting.trim();
+        if (joinGreetingDelaySeconds < 0) joinGreetingDelaySeconds = 0;
+        if (joinGreetingDelaySeconds > 300) joinGreetingDelaySeconds = 300;
         if (mainGoal == null || mainGoal.isBlank()) {
             mainGoal = DEFAULT_MAIN_GOAL;
         } else {
