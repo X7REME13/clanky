@@ -1267,9 +1267,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             return true;
         }
 
-        Matcher sm = Pattern.compile("(?i).*?\\b(?:corto\\s+plazo|objetivo\\s+corto)\\b[:\\s]+(.+)").matcher(bodyText.trim());
-        if (sm.matches()) {
-            String newShort = sm.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        String newShort = extractGoalCommand(bodyText, config.triggerWord, myName, SHORT_GOAL_KEYWORDS);
+        if (newShort != null) {
             if (newShort.equalsIgnoreCase("clear") || newShort.equalsIgnoreCase("ninguno") || newShort.equalsIgnoreCase("none")) {
                 newShort = "";
             }
@@ -1283,9 +1282,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             return true;
         }
 
-        Matcher mm = Pattern.compile("(?i).*?\\b(?:mediano\\s+plazo|objetivo\\s+mediano)\\b[:\\s]+(.+)").matcher(bodyText.trim());
-        if (mm.matches()) {
-            String newMed = mm.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        String newMed = extractGoalCommand(bodyText, config.triggerWord, myName, MEDIUM_GOAL_KEYWORDS);
+        if (newMed != null) {
             if (newMed.equalsIgnoreCase("clear") || newMed.equalsIgnoreCase("ninguno") || newMed.equalsIgnoreCase("none")) {
                 newMed = "";
             }
@@ -1308,9 +1306,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             return true;
         }
 
-        Matcher om = Pattern.compile("(?i).*?\\bobjetivo(?:\\s+general)?\\b[:\\s]+(.+)").matcher(bodyText.trim());
-        if (om.matches()) {
-            String newGoal = om.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        String newGoal = extractGoalCommand(bodyText, config.triggerWord, myName, MAIN_GOAL_KEYWORDS);
+        if (newGoal != null) {
             if (newGoal.equalsIgnoreCase("default") || newGoal.equalsIgnoreCase("reset")) {
                 newGoal = AiConfig.DEFAULT_MAIN_GOAL;
             }
@@ -1327,6 +1324,34 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
 
         return false;
+    }
+
+    static final String SHORT_GOAL_KEYWORDS = "corto\\s+plazo|objetivo\\s+(?:a\\s+)?corto(?:\\s+plazo)?";
+    static final String MEDIUM_GOAL_KEYWORDS = "mediano\\s+plazo|objetivo\\s+(?:a\\s+)?mediano(?:\\s+plazo)?";
+    static final String MAIN_GOAL_KEYWORDS = "objetivo(?:\\s+general)?";
+
+    /**
+     * Extrae el nuevo objetivo de un atajo de chat con la forma "<nombre|trigger> <palabra clave>: <texto>".
+     * Exige la mencion justo antes de la palabra clave y los dos puntos, para que preguntas como
+     * "clanky cual es tu objetivo ahora" no pisen el objetivo. Devuelve null si el mensaje no es ese atajo.
+     */
+    public static String extractGoalCommand(String bodyText, String triggerWord, String playerName, String keywordRegex) {
+        if (bodyText == null || keywordRegex == null) return null;
+        StringBuilder names = new StringBuilder();
+        if (triggerWord != null && !triggerWord.isBlank()) {
+            names.append(Pattern.quote(triggerWord.trim()));
+        }
+        if (playerName != null && !playerName.isBlank()) {
+            if (names.length() > 0) names.append('|');
+            names.append(Pattern.quote(playerName.trim()));
+        }
+        if (names.length() == 0) return null;
+        Matcher m = Pattern.compile("(?i)(?:^|[\\s,;!¡])(?:" + names + ")\\b[\\s,:!]*(?:" + keywordRegex + ")\\s*:\\s*(.+)$")
+                .matcher(bodyText.trim());
+        if (!m.find()) return null;
+        String value = m.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        if (value.isEmpty() || value.endsWith("?")) return null;
+        return value;
     }
 
     public static String stripTriggerPrefix(String bodyText, String triggerWord, String playerName) {
