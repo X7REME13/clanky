@@ -22,9 +22,11 @@
   "homeX": 1083,
   "homeY": 62,
   "homeZ": 10,
-  "temperature": 0.62,
-  "maxTokens": 768,
+  "temperature": 0.7,
+  "maxTokens": 400,
   "timeoutSeconds": 60,
-  "enableThinking": true,
-  "reasoningBudget": 512
+  "enableThinking": false,
+  "reasoningBudget": 0,
+  "topP": 0.8,
+  "topK": 20
 }
