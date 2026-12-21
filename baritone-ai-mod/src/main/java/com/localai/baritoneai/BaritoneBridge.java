@@ -181,6 +181,36 @@ public class BaritoneBridge {
         return executeSafe("goto " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
     }
 
+    private String lastModes = "";
+
+    /** Que puede hacer Baritone con esta habilidad. Solo manda los comandos si algo cambio. */
+    public void setModes(boolean breakBlocks, boolean placeBlocks, boolean sprint) {
+        String modes = breakBlocks + "/" + placeBlocks + "/" + sprint;
+        if (modes.equals(lastModes)) return;
+        try {
+            Object baritone = getPrimary();
+            if (baritone == null) return;
+            Object cmdMgr = getCommandManager.invoke(baritone);
+            if (cmdMgr == null) return;
+            executeCommand.invoke(cmdMgr, "set allowBreak " + breakBlocks);
+            executeCommand.invoke(cmdMgr, "set allowPlace " + placeBlocks);
+            executeCommand.invoke(cmdMgr, "set allowSprint " + sprint);
+            lastModes = modes;
+            ClankyLog.info("BARITONE", "modo romper/poner/correr = " + modes);
+        } catch (Throwable t) {
+            ClankyLog.warnRateLimited("baritone-modes", 60000L, "BARITONE", "No pude cambiar el modo", t);
+        }
+    }
+
+    public boolean gotoXZ(int x, int z) {
+        return executeSafe("goto " + x + " " + z);
+    }
+
+    /** Parado exactamente en ese bloque (los pies). */
+    public boolean gotoExact(BlockPos pos) {
+        return executeSafe("goto " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
+    }
+
     public boolean followEntityId(int entityId) {
         if (entityId < 0) return false;
         try {
