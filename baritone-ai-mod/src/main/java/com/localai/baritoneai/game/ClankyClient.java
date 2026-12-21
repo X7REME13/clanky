@@ -296,7 +296,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         if (!BOT_MODE || !config.autoReact || last == null) return;
         MinecraftClient client = MinecraftClient.getInstance();
         ChatResponder.Facts facts = new ChatResponder.Facts(last.bx(), last.by(), last.bz(),
-                (int) Math.round(last.distTo(memory.targetX(), memory.targetZ())), last.hp,
+                (int) Math.round(last.distTo(memory.targetX(), memory.targetZ())), Math.round(last.hp),
                 agent.describe(), lastDeath, last.timeOfDay);
         responder.reply(player, message, facts).thenAccept(text -> {
             if (text != null && !text.isBlank()) client.execute(() -> sender.send(client, text));

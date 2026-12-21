@@ -134,7 +134,7 @@ public class WorldReader {
         }
         if (s.nowMs - lastResourceMs >= 5000L) {
             lastResourceMs = s.nowMs;
-            nearLog = s.pickTier < 0 ? findLog(w, p.getBlockPos()) : null;
+            nearLog = findLog(w, p.getBlockPos());
             stoneNear = s.pickTier >= 0 && s.blocks < 24 && hasOpenStone(w, p.getBlockPos());
         }
         s.bed = bed;
