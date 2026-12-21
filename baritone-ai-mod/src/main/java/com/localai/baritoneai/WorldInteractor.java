@@ -32,6 +32,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class WorldInteractor {
+    /** Tag de FAILED cuando se llego al lugar de la tumba y ya no existe (saqueada, recogida o desaparecida). */
+    public static final String TAG_GRAVE_GONE = "TUMBA_PERDIDA";
     private static final Set<String> FORBIDDEN_USE_ITEMS = Set.of(
             "flint_and_steel", "fire_charge", "lava_bucket", "tnt", "end_crystal", "tnt_minecart"
     );
@@ -502,7 +504,7 @@ public class WorldInteractor {
                         } else if (dist <= 8.0) {
                             String lbl = targetLabel;
                             reset(client);
-                            return new InteractionEvent(EventType.FAILED, activeActionTag, "La tumba " + lbl + " ya no estaba ahi.");
+                            return new InteractionEvent(EventType.FAILED, TAG_GRAVE_GONE, "La tumba " + lbl + " ya no estaba ahi.");
                         }
                     }
                 } else if (world.getBlockState(targetPos).isAir()) {

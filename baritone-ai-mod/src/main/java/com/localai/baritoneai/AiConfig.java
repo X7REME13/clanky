@@ -10,6 +10,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -36,10 +38,15 @@ public class AiConfig {
     public String customSystemPrompt = "";
     public String triggerWord = "clanky";
     public String listenMode = "trigger"; // trigger | all | off
+    // Jugadores que pueden controlar al bot con atajos de chat (stop, vida, objetivos, casa...). Vacio = nadie.
+    public List<String> chatControllers = new ArrayList<>();
     public boolean autoReact = true;
     public int autoCooldownSeconds = 10;
     public boolean sendToServerChat = true;
     public int chatCooldownSeconds = 5;
+    // Saludo automatico cuando entra un jugador al servidor (vacio = desactivado)
+    public String joinGreeting = "Shallom";
+    public int joinGreetingDelaySeconds = 10;
     public boolean autonomousLife = true;
     public String mainGoal = DEFAULT_MAIN_GOAL;
     public String shortTermGoal = DEFAULT_SHORT_TERM_GOAL;
@@ -131,8 +138,19 @@ public class AiConfig {
         if (listenMode == null || (!listenMode.equals("trigger") && !listenMode.equals("all") && !listenMode.equals("off"))) {
             listenMode = "trigger";
         }
+        List<String> controllers = new ArrayList<>();
+        if (chatControllers != null) {
+            for (String name : chatControllers) {
+                if (name != null && !name.isBlank()) controllers.add(name.trim());
+            }
+        }
+        chatControllers = controllers;
         if (autoCooldownSeconds < 10) autoCooldownSeconds = 10;
         if (chatCooldownSeconds < 1) chatCooldownSeconds = 1;
+        if (joinGreeting == null) joinGreeting = "Shallom";
+        joinGreeting = joinGreeting.trim();
+        if (joinGreetingDelaySeconds < 0) joinGreetingDelaySeconds = 0;
+        if (joinGreetingDelaySeconds > 300) joinGreetingDelaySeconds = 300;
         if (mainGoal == null || mainGoal.isBlank()) {
             mainGoal = DEFAULT_MAIN_GOAL;
         } else {
@@ -164,6 +182,15 @@ public class AiConfig {
         if (temperature < 0.0 || temperature > 2.0) temperature = 0.65;
         if (maxTokens < 64) maxTokens = 128;
         if (timeoutSeconds < 5) timeoutSeconds = 15;
+    }
+
+    public boolean isChatController(String playerName) {
+        if (playerName == null || playerName.isBlank() || chatControllers == null) return false;
+        String name = playerName.trim();
+        for (String allowed : chatControllers) {
+            if (allowed != null && allowed.trim().equalsIgnoreCase(name)) return true;
+        }
+        return false;
     }
 
     public boolean wantsHouseGoal() {

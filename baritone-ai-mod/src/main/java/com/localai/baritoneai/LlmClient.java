@@ -148,11 +148,19 @@ public class LlmClient {
                 result.error = "Sin choices en respuesta";
                 return result;
             }
-            String rawContent = choices.get(0).getAsJsonObject()
-                    .getAsJsonObject("message")
+            JsonObject choice = choices.get(0).getAsJsonObject();
+            String rawContent = choice.getAsJsonObject("message")
                     .get("content").getAsString();
+            String finishReason = (choice.has("finish_reason") && !choice.get("finish_reason").isJsonNull())
+                    ? choice.get("finish_reason").getAsString() : "";
 
             BotDecision parsed = parseDecisionJson(rawContent);
+            if (!parsed.error.isEmpty()) {
+                if ("length".equals(finishReason)) {
+                    parsed.error += " (respuesta cortada por maxTokens=" + config.maxTokens + "; conviene subirlo)";
+                }
+                return parsed;
+            }
             parsed.memoria = extractStringField(rawContent, "memoria");
             String newPlan = extractStringField(rawContent, "plan");
             if (!newPlan.isEmpty() && !newPlan.equals(persistentPlan)) {
@@ -280,12 +288,27 @@ public class LlmClient {
                 out.emote = obj.get("emote").getAsString().trim();
             }
         } catch (Exception e) {
-            out.chat = shorten(raw.replaceAll("[\\r\\n]+", " "), 140);
             out.baritone = "";
             out.action = "";
             out.emote = "none";
+            if (looksLikeBrokenJson(raw)) {
+                // JSON cortado o mal formado: nunca mandarlo al chat publico
+                out.chat = "";
+                out.error = "JSON invalido o cortado: " + shorten(raw.replaceAll("[\\r\\n]+", " "), 80);
+            } else {
+                // Texto plano (el modelo respondio sin JSON): se usa como chat, como antes
+                out.chat = shorten(raw.replaceAll("[\\r\\n]+", " "), 140);
+            }
         }
         return out;
+    }
+
+    /** Texto que intento ser JSON (llaves, comillas de clave o restos de razonamiento) y no debe salir al chat. */
+    static boolean looksLikeBrokenJson(String raw) {
+        if (raw == null) return false;
+        String s = raw.trim();
+        return s.contains("{") || s.contains("}") || s.contains("\":")
+                || s.startsWith("```") || s.toLowerCase(java.util.Locale.ROOT).contains("<think>");
     }
 
     private static String shorten(String s, int max) {
