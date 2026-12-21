@@ -48,6 +48,11 @@ import java.util.regex.Pattern;
 
 public class BaritoneAiClient implements ClientModInitializer {
     private static final boolean HEADLESS = Boolean.getBoolean("baritoneai.headless");
+    /** Version real del jar (de fabric.mod.json), para saber en el log que jar esta corriendo. */
+    private static final String MOD_VERSION = net.fabricmc.loader.api.FabricLoader.getInstance()
+            .getModContainer("baritoneai")
+            .map(c -> c.getMetadata().getVersion().getFriendlyString())
+            .orElse("?");
     private static final boolean BOT_MODE = HEADLESS || Boolean.getBoolean("baritoneai.bot");
     private static final Path AUTH_SECRET_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/.clanky_auth");
     private static final Pattern CHAT_SENDER_PATTERN = Pattern.compile("^(?:<([^>\\s]{2,20})>|\\[([^\\]\\s]{2,20})\\]|([A-Za-z0-9_]{2,20}):)\\s*(.+)$");
@@ -183,11 +188,11 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v1.4.8 cargado. Endpoint=" + config.endpoint
+        System.out.println("[BaritoneAI] Mod client-side v" + MOD_VERSION + " cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
-        DecisionLogger.log("INICIO", "v1.4.8 modelo=" + config.model + " persona=" + config.persona
+        DecisionLogger.log("INICIO", "v" + MOD_VERSION + " modeloConfig=" + config.model + " persona=" + config.persona
                 + " vidaAutonoma=" + config.autonomousLife + " hasHome=" + config.hasHome
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
@@ -2224,7 +2229,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 houseStr = "sin casa propia | " + houseBuilder.getStatusSummary(mc.player);
             }
         }
-        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v1.4.8, headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
+        src.sendFeedback(Text.literal("§b[BaritoneAI] Estado (v" + MOD_VERSION + ", headless=" + HEADLESS + ", bot=" + BOT_MODE + "):"
                 + "\n §7- Endpoint: §f" + config.endpoint
                 + "\n §7- Modelo: §f" + config.model
                 + "\n §7- Persona: §f" + config.persona

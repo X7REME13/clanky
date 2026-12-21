@@ -48,7 +48,7 @@ fi
 echo "============================================================"
 echo "Iniciando llama-server (TURBO Minecraft AI) -> http://127.0.0.1:$PORT"
 echo "Modelo:    $MODEL_PATH"
-echo "Contexto:  $CTX | 100% VRAM | KV q4_0 | Lookup N-Gram | Hilos CPU: 4"
+echo "Contexto:  $CTX | 100% VRAM | KV q8_0 | Lookup N-Gram | Hilos CPU: 4"
 echo "============================================================"
 
 exec "$LLAMA_SERVER" \

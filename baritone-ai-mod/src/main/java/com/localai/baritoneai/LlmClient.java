@@ -89,6 +89,9 @@ public class LlmClient {
             payload.addProperty("model", config.model);
             payload.addProperty("temperature", config.temperature);
             payload.addProperty("max_tokens", config.maxTokens);
+            // top_p / top_k solo si estan configurados; si no, manda lo del script de llama-server
+            if (config.topP > 0.0) payload.addProperty("top_p", config.topP);
+            if (config.topK > 0) payload.addProperty("top_k", config.topK);
 
             JsonObject responseFormat = new JsonObject();
             responseFormat.addProperty("type", "json_object");
@@ -136,7 +139,9 @@ public class LlmClient {
                     .POST(HttpRequest.BodyPublishers.ofString(GSON.toJson(payload)))
                     .build();
 
+            long startMs = System.currentTimeMillis();
             HttpResponse<String> resp = httpClient.send(req, HttpResponse.BodyHandlers.ofString());
+            long elapsedMs = System.currentTimeMillis() - startMs;
             if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
                 result.error = "HTTP " + resp.statusCode();
                 return result;
@@ -149,16 +154,18 @@ public class LlmClient {
                 return result;
             }
             JsonObject choice = choices.get(0).getAsJsonObject();
-            String rawContent = choice.getAsJsonObject("message")
-                    .get("content").getAsString();
-            String finishReason = (choice.has("finish_reason") && !choice.get("finish_reason").isJsonNull())
-                    ? choice.get("finish_reason").getAsString() : "";
+            JsonObject message = choice.getAsJsonObject("message");
+            String rawContent = stringOrEmpty(message, "content");
+            String reasoning = stringOrEmpty(message, "reasoning_content");
+            String finishReason = stringOrEmpty(choice, "finish_reason");
+
+            // Una linea por llamada: modelo real, tokens, tiempo y por que termino.
+            DecisionLogger.log("LLM", describeCall(root, finishReason, reasoning.length(), elapsedMs));
 
             BotDecision parsed = parseDecisionJson(rawContent);
             if (!parsed.error.isEmpty()) {
-                if ("length".equals(finishReason)) {
-                    parsed.error += " (respuesta cortada por maxTokens=" + config.maxTokens + "; conviene subirlo)";
-                }
+                parsed.error = explainFailure(parsed.error, finishReason, reasoning.length(),
+                        config.maxTokens, config.enableThinking);
                 return parsed;
             }
             parsed.memoria = extractStringField(rawContent, "memoria");
@@ -301,6 +308,59 @@ public class LlmClient {
             }
         }
         return out;
+    }
+
+    static String stringOrEmpty(JsonObject obj, String field) {
+        if (obj == null || !obj.has(field) || obj.get(field).isJsonNull()) return "";
+        try {
+            return obj.get(field).getAsString();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private static int intAt(JsonObject obj, String field) {
+        if (obj == null || !obj.has(field) || obj.get(field).isJsonNull()) return -1;
+        try {
+            return (int) Math.round(obj.get(field).getAsDouble());
+        } catch (Exception e) {
+            return -1;
+        }
+    }
+
+    /**
+     * Resumen de una llamada para el log: modelo que realmente cargo llama-server (no el de la config),
+     * tokens del prompt (y cuantos salieron de cache), tokens generados, razonamiento, tiempo y finish_reason.
+     */
+    static String describeCall(JsonObject root, String finishReason, int reasoningChars, long elapsedMs) {
+        String model = stringOrEmpty(root, "model");
+        JsonObject usage = (root != null && root.has("usage") && root.get("usage").isJsonObject())
+                ? root.getAsJsonObject("usage") : null;
+        JsonObject timings = (root != null && root.has("timings") && root.get("timings").isJsonObject())
+                ? root.getAsJsonObject("timings") : null;
+        StringBuilder sb = new StringBuilder();
+        sb.append("modelo=").append(model.isEmpty() ? "?" : model);
+        sb.append(" prompt=").append(intAt(usage, "prompt_tokens"));
+        int cached = intAt(timings, "cache_n");
+        if (cached >= 0) sb.append(" (cache ").append(cached).append(")");
+        sb.append(" resp=").append(intAt(usage, "completion_tokens"));
+        if (reasoningChars > 0) sb.append(" razonamiento=").append(reasoningChars).append("c");
+        double tps = (timings != null && timings.has("predicted_per_second") && !timings.get("predicted_per_second").isJsonNull())
+                ? timings.get("predicted_per_second").getAsDouble() : -1;
+        if (tps > 0) sb.append(" ").append(String.format(java.util.Locale.US, "%.1f", tps)).append("tok/s");
+        sb.append(" ").append(String.format(java.util.Locale.US, "%.1f", elapsedMs / 1000.0)).append("s");
+        sb.append(" fin=").append(finishReason.isEmpty() ? "?" : finishReason);
+        return sb.toString();
+    }
+
+    /** Agrega al error la causa probable cuando el modelo no llego a escribir el JSON. */
+    static String explainFailure(String error, String finishReason, int reasoningChars, int maxTokens, boolean thinking) {
+        if (!"length".equals(finishReason)) return error;
+        if (reasoningChars > 0) {
+            return error + " (gasto los maxTokens=" + maxTokens + " pensando y no llego a responder; "
+                    + (thinking ? "apagar enableThinking o subir maxTokens)" : "bajar --reasoning-budget del script)");
+        }
+        return error + " (respuesta cortada por maxTokens=" + maxTokens + "; conviene subirlo)";
     }
 
     /** Texto que intento ser JSON (llaves, comillas de clave o restos de razonamiento) y no debe salir al chat. */
