@@ -19,6 +19,19 @@ public final class NightRest {
                 : (tod >= SLEEP_START_CLEAR && tod <= SLEEP_END_CLEAR);
     }
 
+    /**
+     * Igual que vanilla (ServerPlayerEntity.isBedWithinRange): los pies a 3 bloques o menos en X/Z
+     * y a 2 o menos en Y de la cama. Antes el bot hacia click a 4 bloques y el server decia "muy lejos".
+     */
+    public static boolean bedWithinRange(double px, double py, double pz, int bedX, int bedY, int bedZ) {
+        return Math.abs(px - (bedX + 0.5)) <= 3.0 && Math.abs(py - bedY) <= 2.0 && Math.abs(pz - (bedZ + 0.5)) <= 3.0;
+    }
+
+    /** Solo "de dia" y "monstruos cerca" fijan igual el respawn; los demas rechazos no lo tocan. */
+    public static boolean refusalStillSetsSpawn(String translationKey) {
+        return "block.minecraft.bed.no_sleep".equals(translationKey) || "block.minecraft.bed.not_safe".equals(translationKey);
+    }
+
     /** Motivo legible de los mensajes vanilla "block.minecraft.bed.*"; null si no es uno de esos. */
     public static String bedRefusalReason(String translationKey) {
         if (translationKey == null) return null;
