@@ -111,6 +111,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private long lastBedScanMs = 0L;
     private long lastNightSleepAttemptMs = 0L;
     private volatile String lastBedRefusal = null;
+    private volatile String lastBedRefusalKey = null;
     private volatile long lastBedRefusalMs = 0L;
     private boolean lastActionFailed = false;
     private int offHeadingWalkTicks = 0;
@@ -1153,6 +1154,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         String reason = NightRest.bedRefusalReason(tc.getKey());
         if (reason == null) return;
         lastBedRefusal = reason;
+        lastBedRefusalKey = tc.getKey();
         lastBedRefusalMs = System.currentTimeMillis();
         DecisionLogger.log("DORMIR", "No pude dormir: " + reason);
         rememberLife("No pude dormir: " + reason + ".");
@@ -1180,7 +1182,12 @@ public class BaritoneAiClient implements ClientModInitializer {
                 }
                 lastLifeTickMs = 0L;
             } else if ("DORMIR".equals(ev.tag())) {
-                if (client.player != null) {
+                boolean refusedNoSpawn = (System.currentTimeMillis() - lastBedRefusalMs) < 5000L
+                        && !NightRest.refusalStillSetsSpawn(lastBedRefusalKey);
+                if (refusedNoSpawn) {
+                    // El server rechazo la cama (lejos, ocupada, obstruida): el respawn NO cambio, no mover la casa
+                    DecisionLogger.log("CHECKPOINT", "Cama rechazada (" + lastBedRefusal + "): no actualizo respawn ni casa");
+                } else if (client.player != null) {
                     lastBedCheckpointZ = client.player.getBlockZ();
                     config.homeX = client.player.getBlockX();
                     config.homeY = client.player.getBlockY();

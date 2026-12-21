@@ -722,6 +722,17 @@ public class WorldInteractor {
                     reset(client);
                     return new InteractionEvent(EventType.FAILED, activeActionTag, "No pude llegar a " + lbl + " a tiempo.");
                 }
+                boolean bedTooFar = activeActionTag.equals("DORMIR")
+                        && !NightRest.bedWithinRange(player.getX(), player.getY(), player.getZ(),
+                        targetPos.getX(), targetPos.getY(), targetPos.getZ());
+                if (dist <= 4.1 && bedTooFar) {
+                    // Al alcance de la mano pero fuera del rango para dormir: acercarse mas antes del click
+                    if (!baritone.isPathing() && (now - lastRepathMs) >= 1500L) {
+                        lastRepathMs = now;
+                        baritone.gotoNear(targetPos, 1);
+                    }
+                    return InteractionEvent.none();
+                }
                 if (dist <= 4.1) {
                     if (baritone.isPathing()) baritone.cancel();
                     releaseSneak(client, player);

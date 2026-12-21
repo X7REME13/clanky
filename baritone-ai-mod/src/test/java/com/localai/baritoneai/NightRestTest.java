@@ -52,6 +52,24 @@ class NightRestTest {
     }
 
     @Test
+    void bedRangeMatchesVanilla() {
+        // Caso real del log: cama en (298,76,857) y el bot en (297,72,855) -> 4 bloques abajo, "muy lejos"
+        assertFalse(NightRest.bedWithinRange(297.5, 72, 855.5, 298, 76, 857));
+        assertTrue(NightRest.bedWithinRange(297.5, 76, 855.5, 298, 76, 857));
+        assertTrue(NightRest.bedWithinRange(301.0, 77, 857.5, 298, 76, 857), "3 bloques en X y 1 en Y esta bien");
+        assertFalse(NightRest.bedWithinRange(302.0, 76, 857.5, 298, 76, 857), "3,5 bloques en X ya es lejos");
+    }
+
+    @Test
+    void onlySomeRefusalsKeepTheSpawn() {
+        assertTrue(NightRest.refusalStillSetsSpawn("block.minecraft.bed.no_sleep"));
+        assertTrue(NightRest.refusalStillSetsSpawn("block.minecraft.bed.not_safe"));
+        assertFalse(NightRest.refusalStillSetsSpawn("block.minecraft.bed.too_far_away"));
+        assertFalse(NightRest.refusalStillSetsSpawn("block.minecraft.bed.occupied"));
+        assertFalse(NightRest.refusalStillSetsSpawn(null));
+    }
+
+    @Test
     void rlDoesNotPunishSleeping() {
         assertEquals(0.0, StrategyRL.computeReward("sleep", 0.0, 2000, false), 1e-9);
         assertEquals(-0.8, StrategyRL.computeReward("idle", 0.0, 2000, false), 1e-9);
