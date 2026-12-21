@@ -26,9 +26,8 @@ Uso:
   $(basename "$0") [modelo.gguf|ruta] [contexto=8192] [puerto=8081] [flags_extra...]
 
 Descripción:
-  Lanza llama-server optimizado para jugar Minecraft (100% en VRAM, 0 GB de modelo en RAM)
-  con Qwen3.5-9B-Q4_K_M en RX 6700 XT (Vulkan0), respuestas rápidas (--reasoning-budget 0)
-  y solo 4 hilos CPU (-t 4 -tb 4) para no quitar FPS al modpack.
+  Lanza llama-server en modo máximo rendimiento para Minecraft AI
+  (Qwen3.5-9B en RX 6700 XT Vulkan0, 100% VRAM, prompt lookup + cache KV).
 HELP
     exit 0
 fi
@@ -47,10 +46,9 @@ if [[ ! -x "$LLAMA_SERVER" ]]; then
 fi
 
 echo "============================================================"
-echo "Iniciando llama-server (Minecraft AI) -> http://127.0.0.1:$PORT"
+echo "Iniciando llama-server (TURBO Minecraft AI) -> http://127.0.0.1:$PORT"
 echo "Modelo:    $MODEL_PATH"
-echo "Contexto:  $CTX | 100% VRAM (-ngl 99) | Hilos CPU: 4 | Thinking budget: 0"
-echo "Cache/TMP: /tmp (RAM tmpfs) — cero escrituras en SSD"
+echo "Contexto:  $CTX | 100% VRAM | KV q4_0 | Lookup N-Gram | Hilos CPU: 4"
 echo "============================================================"
 
 exec "$LLAMA_SERVER" \
@@ -61,17 +59,24 @@ exec "$LLAMA_SERVER" \
     -ctv q8_0 \
     -c "$CTX" \
     -np 1 \
+    -b 2048 \
+    -ub 1024 \
+    --cont-batching \
+    --cache-ram 2048 \
+    --spec-type ngram-mod \
+    --spec-ngram-mod-n-max 16 \
+    --spec-ngram-mod-n-min 2 \
     -lm none \
     -lzm off \
     --jinja \
     --reasoning-budget 512 \
     -t 4 \
     -tb 4 \
-    --temp 0.75 \
-    --top-p 0.9 \
+    --temp 0.6 \
+    --top-p 0.95 \
     --top-k 20 \
     --min-p 0.0 \
-    --presence-penalty 0.4 \
+    --presence-penalty 0.0 \
     --repeat-penalty 1.0 \
     --host 127.0.0.1 \
     --port "$PORT" \

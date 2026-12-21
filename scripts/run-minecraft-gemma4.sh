@@ -25,11 +25,14 @@ echo "Cache/TMP: /tmp (RAM tmpfs) — cero escrituras en SSD"
 echo "============================================================"
 
 exec "$LLAMA_SERVER" \
-    -m "$MODEL_PATH" \
-    -ngl 99 -fa on -ctk q8_0 -ctv q8_0 \
-    -c "$CTX" -np 1 -b 1024 -ub 1024 \
-    -lm none -lzm off \
-    --n-cpu-moe "$N_CPU_MOE" \
-    --jinja --reasoning-budget 0 \
-    -t 4 -tb 4 \
-    --host 127.0.0.1 --port "$PORT"
+  -m "$MODEL_PATH" \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 \
+  -c "$CTX" -np 1 -b 1024 -ub 1024 \
+  -lm none -lzm off \
+  --n-cpu-moe "$N_CPU_MOE" \
+  --jinja --reasoning-budget 4096 \
+  --reasoning-budget-message "He pensado suficiente, paso a dar la respuesta final." \
+  -t 4 -tb 4 \
+  --host 127.0.0.1 --port "$PORT"
+
+

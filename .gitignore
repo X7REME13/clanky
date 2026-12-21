@@ -19,6 +19,5 @@ baritone-ai-mod/logs/
 
 # Logs y configuracion legacy
 *.log
-clanky_decisions.log
 baritone_ai_config.json
 hs_err_pid*.log
