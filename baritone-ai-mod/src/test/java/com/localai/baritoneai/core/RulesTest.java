@@ -108,4 +108,14 @@ class RulesTest {
         s.bed = new Pos(0, 70, 2995);
         assertEquals(Order.Type.MARCAR_CAMA, rules.next(s, m).order().type());
     }
+
+    @Test
+    void deNocheYaCercaDelCampamentoLlegaEnVezDeCavar() {
+        WorldState s = state();
+        s.timeOfDay = 15_000;
+        s.z = 2950;
+        assertTrue(rules.next(s, m).order().isTravel());
+        s.z = 2000;
+        assertEquals(Order.Type.REFUGIO, rules.next(s, m).order().type());
+    }
 }

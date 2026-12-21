@@ -56,4 +56,15 @@ class PlanValidatorTest {
         s.z = 2980;
         assertNotNull(reject(mine));
     }
+
+    @Test
+    void cercaDelCampamentoNoSeRompeNiSeCava() {
+        s.nearLog = "oak_log";
+        for (Order.Type t : List.of(Order.Type.MADERA, Order.Type.PIEDRA, Order.Type.REFUGIO)) {
+            s.z = m.targetZ() - 40;
+            assertTrue(reject(Order.of(t)).contains("campamento"), t.name());
+            s.z = 0;
+            assertNull(reject(Order.of(t)), t.name());
+        }
+    }
 }

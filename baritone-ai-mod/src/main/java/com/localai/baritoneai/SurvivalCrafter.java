@@ -364,16 +364,6 @@ public class SurvivalCrafter {
         CraftPlan.Step step = CraftPlan.next(readInventory(player, world), true);
 
         if (step == null) {
-            // Sin herramientas pendientes: tablones para la casa propia
-            int logs = countLogs(player);
-            if (config == null || config.hasHome || !config.wantsHouseGoal() || logs <= 0) return;
-            int missing = HouseBuilder.TOTAL_SOLID_BLOCKS + 8 - HouseBuilder.countReadyBuildingBlocks(player);
-            if (missing <= 0) return;
-            int emptySlots = countEmptyMainSlots(player);
-            if (emptySlots == 0 && !hasPartialPlanksStack(player)) return;
-            int desiredLogs = emptySlots == 0 ? 1 : Math.max(1, Math.min(8, (Math.max(4, missing) + 3) / 4));
-            start2x2BatchSingleSlot(client, player, "planks", 9, 44,
-                    SurvivalCrafter::isLogStack, 1, desiredLogs, now);
             return;
         }
 

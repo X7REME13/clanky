@@ -30,4 +30,13 @@ class TravelMonitorTest {
         for (int i = 1; i <= 3; i++) assertEquals(RETRY, mon.check(i * 5000L, 100, false));
         assertEquals(STUCK, mon.check(20_000, 100, false));
     }
+
+    @Test
+    void laPausaNoCuentaPeroNoPerdonaLoAnterior() {
+        mon.restart(0, 100);
+        assertEquals(FINE, mon.check(50_000, 95, true));
+        mon.skip(30_000);
+        assertEquals(FINE, mon.check(89_999, 95, true));
+        assertEquals(STUCK, mon.check(90_000, 95, true));
+    }
 }

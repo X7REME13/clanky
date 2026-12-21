@@ -38,6 +38,8 @@ public class WorldReader {
     private static final double HUNT_RANGE = 48;
 
     private final GameContext ctx;
+    private long lastCraftMs;
+    private boolean craftable;
     private long lastBedMs;
     private long lastResourceMs;
     private Pos bed;
@@ -74,7 +76,11 @@ public class WorldReader {
         s.blocks = PlayerTools.countBlocks(p);
         s.logs = SurvivalCrafter.countLogs(p);
         s.bedItem = WorldInteractor.hasBedItem(p);
-        s.craftable = SurvivalCrafter.hasPendingCraft(p);
+        if (s.nowMs - lastCraftMs >= 1000L) {
+            lastCraftMs = s.nowMs;
+            craftable = SurvivalCrafter.hasPendingCraft(p);
+        }
+        s.craftable = craftable;
         s.timeOfDay = Math.floorMod(w.getTimeOfDay(), 24000L);
         s.canSleep = w.getDimension().bedWorks() && NightRest.canSleepNow(s.timeOfDay, w.isRaining(), w.isThundering());
         s.overworld = w.getRegistryKey() == World.OVERWORLD;

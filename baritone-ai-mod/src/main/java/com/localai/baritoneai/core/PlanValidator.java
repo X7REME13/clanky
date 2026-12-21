@@ -14,10 +14,20 @@ public final class PlanValidator {
         if (plan.size() > MAX_STEPS) return "el plan tiene mas de " + MAX_STEPS + " pasos";
         if (alreadyFailed.contains(plan.get(0))) return plan.get(0) + " ya se probo en esta situacion y no la resolvio";
         for (int i = 0; i < plan.size(); i++) {
-            String why = reject(plan.get(i), s, m, i == 0);
+            String why = nearCamp(plan.get(i), s, m);
+            if (why == null) why = reject(plan.get(i), s, m, i == 0);
             if (why != null) return plan.get(i) + ": " + why;
         }
         return null;
+    }
+
+    private static String nearCamp(Order o, WorldState s, Memory m) {
+        boolean digs = switch (o.type()) {
+            case MADERA, PIEDRA, MINAR, REFUGIO -> true;
+            default -> false;
+        };
+        return digs && s.distTo(m.targetX(), m.targetZ()) < Travel.CAMP_NO_BREAK
+                ? "cerca del campamento no se rompe nada" : null;
     }
 
     private static String reject(Order o, WorldState s, Memory m, boolean first) {
@@ -53,7 +63,6 @@ public final class PlanValidator {
             }
             case MINAR -> {
                 if (o.arg().isBlank()) return "falta el id del bloque";
-                if (s.distTo(m.targetX(), m.targetZ()) < Travel.CAMP_NO_BREAK) return "cerca del campamento no se rompe nada";
             }
             case ESPERAR -> {
                 if (o.x() < 1 || o.x() > 300) return "la espera tiene que ser de 1 a 300 segundos";

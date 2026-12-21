@@ -177,7 +177,7 @@ class AgentScenarioTest {
         assertTrue(w.runUntil(() -> w.logged("[modelo] VIAJAR 5000 400"), 10 * MIN));
         long start = w.nowMs;
 
-        assertTrue(w.runUntil(() -> w.logged("avance un rato"), 10 * MIN));
+        assertTrue(w.runUntil(() -> w.logged("reviso como sigo"), 10 * MIN));
         assertEquals(Agent.PLAN_TRAVEL_MS, w.nowMs - start, 2000);
     }
 
@@ -192,5 +192,36 @@ class AgentScenarioTest {
 
         assertTrue(w.runUntil(() -> w.logged("el modelo no respondio"), 3 * MIN),
                 "sin respuesta del modelo tiene que seguir con la mejor opcion");
+    }
+
+    @Test
+    void unPlanDeViajeQueNoAcercaCuentaComoFallo() {
+        SimWorld w = new SimWorld();
+        w.walls.add(new SimWorld.Wall(-50_000, 50_000, 500, 503, false));
+        w.brain = q -> {
+            // Encerrado en un pozo de 6x6: no hay forma de acercarse
+            w.walls.add(new SimWorld.Wall(w.x - 5, w.x - 3, w.z - 5, w.z + 5, false));
+            w.walls.add(new SimWorld.Wall(w.x + 3, w.x + 5, w.z - 5, w.z + 5, false));
+            w.walls.add(new SimWorld.Wall(w.x - 5, w.x + 5, w.z - 5, w.z - 3, false));
+            w.walls.add(new SimWorld.Wall(w.x - 5, w.x + 5, w.z + 3, w.z + 5, false));
+            return SimWorld.answer(new Order(Order.Type.VIAJAR_ROMPIENDO, 0, 1500, ""));
+        };
+        assertTrue(w.runUntil(() -> w.logged("[modelo] VIAJAR_ROMPIENDO"), 10 * MIN));
+        assertTrue(w.runUntil(() -> w.logged("no me acerque"), 4 * MIN));
+        assertTrue(w.runUntil(() -> w.questions.size() >= 2, 10 * MIN), "pasa la noche refugiado y vuelve a preguntar");
+        assertTrue(w.questions.get(1).tried().toString().contains("no me acerque"));
+    }
+
+    @Test
+    void lasInterrupcionesSeguidasNoTapanUnaTraba() {
+        SimWorld w = new SimWorld();
+        w.walls.add(new SimWorld.Wall(-50_000, 50_000, 60, 63, false));
+        // Come cada 20 s de juego: antes cada interrupcion reiniciaba la ventana de avance
+        for (int i = 0; i < 60 && !w.logged("Sin avanzar"); i++) {
+            w.run(20_000);
+            w.food = 12;
+        }
+        assertTrue(w.logged("Sin avanzar"));
+        assertTrue(w.nowMs < 5 * MIN, "la traba se detecta a tiempo, no a los " + w.nowMs / 1000 + "s");
     }
 }

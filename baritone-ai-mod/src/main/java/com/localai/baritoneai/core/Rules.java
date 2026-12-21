@@ -37,7 +37,9 @@ public class Rules {
 
         boolean night = isNight(tod);
         boolean dusk = tod >= DUSK && tod < SHELTER_FROM;
-        boolean almostThere = dist < 250 && dusk;
+        // A la vista del campamento conviene llegar, no cavar un refugio en terreno ajeno
+        boolean camp = dist < Travel.CAMP_NO_BREAK;
+        boolean almostThere = camp || (dist < 250 && dusk);
         if ((night || dusk) && !almostThere) {
             RuleResult r = night(s, m, night);
             if (r != null) return r;
@@ -56,7 +58,7 @@ public class Rules {
         RuleResult food = food(s, m, preparing);
         if (food != null) return food;
 
-        if (preparing) {
+        if (preparing && !camp) {
             if (s.pickTier < 0 && s.nearLog != null && !m.blocked(Type.MADERA, s.nowMs)) {
                 return RuleResult.resolved(new Order(Type.MADERA, 0, 0, s.nearLog), "sin herramientas");
             }
