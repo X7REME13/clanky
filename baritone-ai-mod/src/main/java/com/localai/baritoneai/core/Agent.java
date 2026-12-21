@@ -224,7 +224,7 @@ public class Agent {
         }
         finished.addLast(new Finished(done, s.nowMs));
         boolean plan = fromPlan;
-        if (plan && decisions.stepDone(done, r)) {
+        if (plan && decisions.stepDone(done, r, s.nowMs)) {
             mem.travelStuck = null; // el modelo encontro una salida
         }
         if (r.isOk()) {

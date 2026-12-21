@@ -127,10 +127,16 @@ public class ThreatAssessor {
             if (ax * dx + az * dz > -0.5) { // el destino no queda del lado de la amenaza
                 ax += dx * 0.7;
                 az += dz * 0.7;
-                double l = Math.hypot(ax, az);
-                ax /= l;
-                az /= l;
+            } else {
+                // La amenaza esta en el camino: escapar derecho hacia atras y volver seria un ida y vuelta
+                // sin fin. Se abre hacia el costado donde ya esta, asi en cada intento queda mas lejos.
+                double side = -ax * dz + az * dx >= 0 ? 0.7 : -0.7;
+                ax += -dz * side;
+                az += dx * side;
             }
+            double l = Math.hypot(ax, az);
+            ax /= l;
+            az /= l;
         }
         return new int[]{(int) Math.round(px + ax * dist), (int) Math.round(pz + az * dist)};
     }
