@@ -2,10 +2,10 @@
   "targetX": 0,
   "targetZ": 3000,
   "bestDist": 1398.985346599456,
-  "lastDist": 1805.4007865291296,
-  "lastStrategy": "surface",
-  "totalSteps": 789,
-  "lastReward": 16.641278240387738,
+  "lastDist": 2421.0380005278726,
+  "lastStrategy": "mine",
+  "totalSteps": 971,
+  "lastReward": -2.875282470450384,
   "stats": {
     "explore": {
       "count": 71,
@@ -13,34 +13,34 @@
       "avgReward": 0.9339714238513556
     },
     "hunt_food": {
-      "count": 75,
-      "totalReward": 320.79594478123596,
-      "avgReward": 4.277279263749813
+      "count": 86,
+      "totalReward": 563.0577759393082,
+      "avgReward": 6.547183441154746
     },
     "idle": {
-      "count": 74,
-      "totalReward": -1124.2615479889837,
-      "avgReward": -15.192723621472753
+      "count": 89,
+      "totalReward": -2458.1695180202314,
+      "avgReward": -27.61988222494642
     },
     "surface": {
-      "count": 290,
-      "totalReward": -551.4769961097306,
-      "avgReward": -1.901644814171485
+      "count": 304,
+      "totalReward": -646.1742589361016,
+      "avgReward": -2.125573220184545
     },
     "mine": {
-      "count": 35,
-      "totalReward": -53.135460022050744,
-      "avgReward": -1.5181560006300212
+      "count": 52,
+      "totalReward": -113.99600096266603,
+      "avgReward": -2.1922307877435774
     },
     "goto_move": {
-      "count": 225,
-      "totalReward": 645.7013292023562,
-      "avgReward": 2.8697836853438052
+      "count": 340,
+      "totalReward": 1590.153196532355,
+      "avgReward": 4.676921166271632
     },
     "mod_interact": {
-      "count": 2,
-      "totalReward": 2.5264714852849464,
-      "avgReward": 1.2632357426424732
+      "count": 8,
+      "totalReward": 7.9020986567728855,
+      "avgReward": 0.9877623320966107
     },
     "sleep": {
       "count": 8,
@@ -48,9 +48,9 @@
       "avgReward": -3.152774853828487
     },
     "farm": {
-      "count": 9,
-      "totalReward": 5.11628744882505,
-      "avgReward": 0.5684763832027833
+      "count": 13,
+      "totalReward": 6.070073297987893,
+      "avgReward": 0.4669287152298379
     }
   }
 }

@@ -138,3 +138,4 @@ git add -A && git commit -m "mensaje" && git push origin main
 
 - **Nunca** imprimir, loguear ni subir `.clanky_auth`.
 - Builds y cachés siempre en `/tmp` (cero escrituras al SSD `/`).
+- Puerto `8081` solo en `127.0.0.1`; mantener `8080` cerrado.
