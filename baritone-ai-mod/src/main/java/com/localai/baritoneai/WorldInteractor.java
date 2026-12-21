@@ -82,6 +82,7 @@ public class WorldInteractor {
     private int placeTicks = 0;
 
     private State state = State.IDLE;
+    private State lastLoggedState = State.IDLE;
     private BlockPos targetPos = null;
     private int targetEntityId = -1;
     private String targetLabel = "";
@@ -621,6 +622,11 @@ public class WorldInteractor {
     }
 
     public InteractionEvent tick(MinecraftClient client, BaritoneBridge baritone) {
+        if (state != lastLoggedState) {
+            ClankyLog.info("INTERACCION", lastLoggedState + " -> " + state
+                    + (targetLabel.isEmpty() ? "" : " (" + activeActionTag + ": " + targetLabel + ")"));
+            lastLoggedState = state;
+        }
         if (state == State.IDLE) return InteractionEvent.none();
         ClientPlayerEntity player = client.player;
         ClientWorld world = client.world;

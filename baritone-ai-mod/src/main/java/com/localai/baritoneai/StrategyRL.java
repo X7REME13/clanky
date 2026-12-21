@@ -50,7 +50,7 @@ public class StrategyRL {
                 if (state.stats == null) state.stats = new LinkedHashMap<>();
             }
         } catch (Exception ex) {
-            System.err.println("[BaritoneAI] Error cargando clanky_rl.json: " + ex.getMessage());
+            ClankyLog.err("[BaritoneAI] Error cargando clanky_rl.json: " + ex.getMessage());
         }
     }
 
@@ -62,7 +62,7 @@ public class StrategyRL {
                 GSON.toJson(state, w);
             }
         } catch (Exception ex) {
-            System.err.println("[BaritoneAI] Error guardando clanky_rl.json: " + ex.getMessage());
+            ClankyLog.err("[BaritoneAI] Error guardando clanky_rl.json: " + ex.getMessage());
         }
     }
 

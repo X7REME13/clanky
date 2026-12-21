@@ -72,6 +72,8 @@ public class AiConfig {
      * respawn hasta la noche siguiente (muere de dia -> reaparece en el spawn del mundo).
      */
     public boolean pickUpOwnBed = false;
+    /** Imprime en consola el prompt completo y la respuesta cruda del LLM en cada llamada (pesado: ~15 KB por llamada). */
+    public boolean logFullPrompts = false;
     public int topK = 0;
 
     public static AiConfig load() {
@@ -94,7 +96,7 @@ public class AiConfig {
             loaded.sanitize();
             return loaded;
         } catch (Exception e) {
-            System.err.println("[BaritoneAI] Hot-reload ignorado por JSON incompleto/invalido: " + e.getMessage());
+            ClankyLog.err("[BaritoneAI] Hot-reload ignorado por JSON incompleto/invalido: " + e.getMessage());
             return null;
         }
     }
@@ -109,7 +111,7 @@ public class AiConfig {
                     cfg = loaded;
                 }
             } catch (Exception e) {
-                System.err.println("[BaritoneAI] Error leyendo config, usando valores por defecto: " + e.getMessage());
+                ClankyLog.err("[BaritoneAI] Error leyendo config, usando valores por defecto: " + e.getMessage());
             }
         }
         cfg.sanitize();
@@ -133,7 +135,7 @@ public class AiConfig {
                 GSON.toJson(this, writer);
             }
         } catch (IOException e) {
-            System.err.println("[BaritoneAI] No se pudo guardar config: " + e.getMessage());
+            ClankyLog.err("[BaritoneAI] No se pudo guardar config: " + e.getMessage());
         }
     }
 

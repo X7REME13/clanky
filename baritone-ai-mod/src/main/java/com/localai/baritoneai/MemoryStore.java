@@ -110,7 +110,7 @@ public class MemoryStore {
                 }
             }
         } catch (Exception ex) {
-            System.err.println("[BaritoneAI] Error cargando memorias: " + ex.getMessage());
+            ClankyLog.err("[BaritoneAI] Error cargando memorias: " + ex.getMessage());
         }
     }
 
@@ -122,7 +122,7 @@ public class MemoryStore {
                 GSON.toJson(entries, w);
             }
         } catch (Exception ex) {
-            System.err.println("[BaritoneAI] Error guardando memorias: " + ex.getMessage());
+            ClankyLog.err("[BaritoneAI] Error guardando memorias: " + ex.getMessage());
         }
     }
 
