@@ -390,7 +390,7 @@ public class BaritoneBridge {
             executeCommand.invoke(cmdMgr, "set buildIgnoreExisting false");
             executeCommand.invoke(cmdMgr, "set avoidance true");
             executeCommand.invoke(cmdMgr, "set allowSprint true");
-            executeCommand.invoke(cmdMgr, "set allowParkour true");
+            executeCommand.invoke(cmdMgr, "set allowParkour false");
             executeCommand.invoke(cmdMgr, "set freeLook false");
             executeCommand.invoke(cmdMgr, "set remainWithExistingLookDirection false");
             executeCommand.invoke(cmdMgr, "set smoothLook true");

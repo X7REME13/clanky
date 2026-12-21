@@ -4,7 +4,6 @@ import java.io.BufferedWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -19,7 +18,7 @@ import java.util.concurrent.TimeUnit;
  * el archivo en el hilo del juego por cada linea). Si la cola se llena se descartan lineas, nunca se traba el juego.
  */
 public final class DecisionLogger {
-    public static final Path LOG_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/clanky_decisions.log");
+    public static final Path LOG_PATH = ClankyPaths.of("clanky_decisions.log");
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final BlockingQueue<String> QUEUE = new LinkedBlockingQueue<>(10_000);
     private static volatile long dropped = 0L;

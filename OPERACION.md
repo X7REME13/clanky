@@ -12,7 +12,7 @@ Repo: `git@github.com:X7REME13/clanky.git` (rama `main`).
 | Código del mod | `/mnt/datos-1tb/local-ai-mc/baritone-ai-mod/` |
 | Config en vivo (hot-reload 5s) | `/mnt/datos-1tb/local-ai-mc/clanky_ai_config.json` |
 | Log de decisiones | `/mnt/datos-1tb/local-ai-mc/clanky_decisions.log` |
-| Memorias / tumbas / RL | `clanky_memory.json` · `clanky_graves.json` · `clanky_rl.json` |
+| Lo que aprende el bot (destino, zonas de muerte, rutas, cama, tumba) | `clanky_state.json` |
 | Instancia del bot | `/mnt/datos-1tb/local-ai-mc/clanky-prism/instances/ClankyBot/` |
 | Modelos GGUF | `/mnt/datos-1tb/local-ai-models/` |
 | Script del LLM | `/mnt/datos-ia/local-ai/run-minecraft-ai.sh` |
@@ -64,45 +64,48 @@ tail -f /tmp/llama-server.log                 # salida de llama-server (la copia
 
 Areas en consola: `[BARITONE]` (cada comando y quien lo mando), `[LLM]` (pedido, respuesta, tokens), `[ESTADO]` (cada 30 s), `[INTERACCION]`, `[CHAT_IN]`, `[FEEDBACK]`, `[CONFIG]`. Con `"logFullPrompts": true` en la config tambien imprime el prompt completo.
 
-Etiquetas útiles del log: `[PLAN]`, `[PENSAMIENTO]`, `[RL]`, `[CHECKPOINT]`, `[MUERTE]`, `[MEMORIA]`, `[TUMBA]`, `[ANTI-BUCLE]`.
+Etiquetas útiles de `clanky_decisions.log`:
+
+| Etiqueta | Qué dice |
+|---|---|
+| `[ORDEN]` | Qué empieza a hacer, y si lo decidió una regla o el modelo |
+| `[HECHO]` / `[FALLO]` | Cómo terminó y por qué |
+| `[CONSULTA]` / `[DECISION]` | Por qué las reglas no alcanzaron y qué decidió el modelo |
+| `[REFLEJO]` | Reacción de seguridad (creeper, arqueros, comer, ahogo) |
+| `[TRABA]` / `[VIAJE]` / `[PAUSA]` | Desvíos, rodeos y frenadas del viaje |
+| `[VIDA_RESUMEN]` | Al morir: duración, metros ganados, ruta y causa |
+| `[ESTADO]` | Foto cada 30 s |
 
 > Si `zram` pasa de ~5 GiB o la RAM libre baja de ~2 GiB: reiniciar `llama-server` (la caché de prompts se infla con las horas).
 
-## 5. Cambiar comportamiento en vivo (sin recompilar)
+## 5. Cómo decide
 
-Editar `clanky_ai_config.json` (se recarga solo en ≤5s). Campos principales:
+1. **Seguridad**, en cada tick: lava, ahogo, creeper, arqueros y comer. Interrumpe todo y nunca espera al modelo.
+2. **Reglas**: noche, comida, herramientas, cama, tumba y viaje. Hay una sola tarea activa por vez.
+3. **Modelo**: cuando las reglas no tienen respuesta final (rutas parejas, traba sin salida, hambre de noche con enemigos). Su plan se ejecuta, salvo que sea imposible o mortal; en ese caso se le dice por qué y decide de nuevo.
+
+### Configuración en vivo (sin recompilar)
+
+Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 
 | Campo | Uso |
 |---|---|
-| `mainGoal`, `shortTermGoal`, `mediumTermGoal`, `longTermPlan` | Jerarquía de objetivos (siempre inyectada) |
-| `customSystemPrompt` | Personalidad + reglas de decisión |
-| `listenMode` | `all` / `trigger` / `off` (a quién responde en chat) |
-| `lifeCycleSeconds` / `walkingCycleSeconds` | Frecuencia de decisión quieto / caminando |
-| `temperature`, `maxTokens`, `timeoutSeconds` | Parámetros del LLM |
-| `enableThinking`, `reasoningBudget` | Razonamiento nativo |
-| *(casa)* | Ya no va acá: el bot la guarda en `clanky_state.json` (se actualiza sola a la última cama; `/ai sethome` o `clanky casa aqui` para fijarla) |
+| `targetX`, `targetZ`, `arrivalRadius` | Destino y a cuántos bloques se considera que llegó |
+| `chatControllers` | Jugadores que le pueden dar órdenes por chat (vacío = nadie) |
+| `customSystemPrompt`, `persona` | Personalidad en el chat |
+| `listenMode` | `all` / `trigger` / `off` (a quién le conversa) |
+| `autonomousLife` | `false` lo deja quieto |
+| `temperature`, `maxTokens`, `timeoutSeconds`, `topP`, `topK` | Parámetros del LLM |
 
-El objetivo del RL (X=0, Z=3000) se persiste en `clanky_rl.json` (`targetX`, `targetZ`).
+Un destino pedido por chat o con `/ai goto` queda guardado en `clanky_state.json` y le gana al de la config hasta que se cambie el de la config con el bot prendido.
+
+La carpeta de datos se puede cambiar con `-Dclanky.dir=/otra/carpeta`.
 
 ## 6. Comandos dentro del juego
 
-**En la ventana de Clanky** (`/ai ...`):
+**En la ventana de Clanky:** `/ai status`, `/ai stop`, `/ai resume`, `/ai goto <x> <z>`.
 
-| Comando | Efecto |
-|---|---|
-| `/ai <orden libre>` | Se la pasa al LLM |
-| `/ai stop` | Frena todo al instante |
-| `/ai status` · `/ai goals` | Estado y objetivos |
-| `/ai goal\|short\|medium\|long <texto>` | Cambia objetivos |
-| `/ai interact sleep` | Dormir en cama cercana (checkpoint) |
-| `/ai grave` | Ir a recuperar tumba (YIGD) |
-| `/ai chest` | Guardar sobrantes en cofre cercano |
-| `/ai sethome` · `/ai clearhome` · `/ai buildhouse` | Casa |
-| `/ai mem` · `mem up\|down\|del <id>` · `mem add <texto>` | Memorias con voto |
-| `/ai dangers` · `/ai cleardangers` | Zonas de muerte |
-| `/ai persona <nombre>` · `/ai listen <modo>` · `/ai life on\|off` | Ajustes |
-
-**Por el chat del server** (decir `clanky ...`): `dormi`, `tumba`, `cofre`, `ven`, `quieto`, `objetivo <texto>`, `casa aqui`, `sin casa`, `arma casa`, `persona <x>`, `vida on|off`.
+**Por el chat del server** (solo `chatControllers`): `clanky ve a <x> <z>`, `clanky para`, `clanky segui`, `clanky estado`, `clanky tumba`.
 
 ## 7. Compilar y desplegar el mod
 
@@ -122,7 +125,7 @@ Reiniciar el bot para cargar el jar nuevo. Verificar que **no** haya jars `barit
 
 ```bash
 cd /mnt/datos-1tb/local-ai-mc
-git add -A && git commit -m "mensaje" && git push origin main
+git checkout -b mi-rama && git add <archivos> && git commit -m "mensaje" && git push -u origin mi-rama   # y abrir un PR
 ```
 
 `.gitignore` excluye `.clanky_auth`, `clanky-prism/`, `*.jar`, `build/` y `*.log`.
@@ -133,9 +136,9 @@ git add -A && git commit -m "mensaje" && git push origin main
 |---|---|
 | `LLM_ERR HTTP 503` | El modelo aún carga (~35–60 s). Esperar |
 | RAM al límite / swap alto | Reiniciar `llama-server`; usar ctx 8192 o Qwen3.5-9B |
-| No responde a `/ai ...` | Está procesando el turno del LLM; usar `/ai stop` o `/ai interact ...` |
-| Repite el mismo comando | Anti-bucle lo corta; revisar prompt/objetivos |
-| Respawnea siempre en cueva | Romper esa cama; el auto-checkpoint solo guarda en `Y>=58` |
+| No obedece por chat | Falta el nombre del jugador en `chatControllers` |
+| `LLM` caído | Sigue jugando con las reglas y la opción de mejor puntaje; no chatea |
+| Se queda quieto | Mirar el último `[CONSULTA]`, `[FALLO]` o `[ESTADO]` del log |
 | `QLocalSocket::setServerName...` al lanzar | Mensaje inofensivo de PrismLauncher |
 
 ## 10. Reglas del proyecto

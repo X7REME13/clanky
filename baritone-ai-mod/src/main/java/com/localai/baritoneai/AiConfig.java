@@ -9,14 +9,13 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
 public class AiConfig {
-    public static final Path CONFIG_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/clanky_ai_config.json");
+    public static final Path CONFIG_PATH = ClankyPaths.of("clanky_ai_config.json");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     /** Campos que escribe el bot mientras juega: viven en clanky_state.json (BotState), no en esta config. */
     static final java.util.Set<String> STATE_FIELDS = java.util.Set.of("hasHome", "homeX", "homeY", "homeZ");
@@ -63,6 +62,11 @@ public class AiConfig {
     public String joinGreeting = "Shallom";
     public int joinGreetingDelaySeconds = 10;
     public boolean autonomousLife = true;
+    /** Destino del viaje: el campamento. */
+    public int targetX = 0;
+    public int targetZ = 3000;
+    /** A cuantos bloques del destino se considera que llego. */
+    public int arrivalRadius = 24;
     public String mainGoal = DEFAULT_MAIN_GOAL;
     public String shortTermGoal = DEFAULT_SHORT_TERM_GOAL;
     public String mediumTermGoal = DEFAULT_MEDIUM_TERM_GOAL;
@@ -195,6 +199,7 @@ public class AiConfig {
         } else {
             longTermPlan = longTermPlan.trim();
         }
+        arrivalRadius = Math.max(4, Math.min(200, arrivalRadius));
         if (lifeCycleSeconds < 5) lifeCycleSeconds = 5;
         if (lifeCycleSeconds > 600) lifeCycleSeconds = 600;
         if (walkingCycleSeconds < 10) walkingCycleSeconds = 10;
