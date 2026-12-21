@@ -17,6 +17,10 @@ baritone-ai-mod/build/
 baritone-ai-mod/.gradle/
 baritone-ai-mod/logs/
 
+# Estado que escribe el bot al jugar (la casa) y temporales de guardado
+clanky_state.json
+*.json.tmp
+
 # Logs y configuracion legacy
 *.log
 baritone_ai_config.json
