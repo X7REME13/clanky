@@ -28,13 +28,27 @@ class NightRestTest {
 
     @Test
     void promptLinePushesSleepAtNight() {
-        String withBed = NightRest.promptLine(true, true, "red_bed", 23, null);
+        String withBed = NightRest.promptLine(true, true, "red_bed", 23, null, false);
         assertTrue(withBed.contains("red_bed a 23m"), withBed);
         assertTrue(withBed.contains("PRIORIDAD"), withBed);
-        String noBed = NightRest.promptLine(true, true, null, -1, "hay monstruos cerca de la cama");
+        String noBed = NightRest.promptLine(true, true, null, -1, "hay monstruos cerca de la cama", false);
         assertTrue(noBed.contains("No hay camas"), noBed);
         assertTrue(noBed.contains("monstruos"), noBed);
-        assertTrue(NightRest.promptLine(true, false, null, -1, null).contains("EXPLOTAN"));
+        assertTrue(NightRest.promptLine(true, false, null, -1, null, true).contains("EXPLOTAN"));
+    }
+
+    @Test
+    void ownBedInInventoryIsOfferedWhenNoBedNearby() {
+        String line = NightRest.promptLine(true, true, null, -1, null, true);
+        assertTrue(line.contains("TENES UNA CAMA"), line);
+        assertFalse(line.contains("refugiate"), line);
+        // Si hay una cama en el mundo cerca, se usa esa
+        assertTrue(NightRest.promptLine(true, true, "red_bed", 10, null, true).contains("red_bed a 10m"));
+    }
+
+    @Test
+    void pickingUpOwnBedIsOffByDefault() {
+        assertFalse(new AiConfig().pickUpOwnBed, "Juntarla pierde el respawn: tiene que activarse a mano");
     }
 
     @Test
