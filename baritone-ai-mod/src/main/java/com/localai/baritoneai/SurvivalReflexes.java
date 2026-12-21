@@ -30,10 +30,54 @@ public class SurvivalReflexes {
     private boolean combatLookActive = false;
     private boolean swimmingUp = false;
     private boolean shieldRaised = false;
+    private long lastArcherFleeMs = 0L;
+    private long fleeingArcherUntilMs = 0L;
+
+    /** Alcance de disparo de esqueletos/strays/pillagers (bloques). */
+    static final float ARCHER_RANGE = 16.0f;
+    /** Mas cerca que esto lo resuelve el cuerpo a cuerpo. */
+    static final float ARCHER_MELEE_RANGE = 3.6f;
+    /** Con escudo y al menos esta vida, aguanta con el escudo en vez de huir. */
+    static final float ARCHER_SHIELD_MIN_HEALTH = 12.0f;
+    /** Cuanto se aleja del arquero al huir: queda fuera de su alcance. */
+    static final int ARCHER_FLEE_DISTANCE = 22;
 
     /** El escudo se levanta solo con un arquero cerca, escudo en la mano secundaria y sin estar comiendo. */
     static boolean shouldHoldShield(boolean archerNear, boolean shieldInOffhand, boolean eating) {
         return archerNear && shieldInOffhand && !eating;
+    }
+
+    /**
+     * Huir de un arquero que lo tiene a tiro. Antes el bot seguia talando o caminando mientras le
+     * disparaban (en el log: muertes por esqueleto desde 20 de vida, casi siempre sin escudo ni armadura).
+     */
+    static boolean shouldFleeArcher(boolean archerSeesMe, float distance, boolean recentlyHurt,
+                                    float health, boolean shieldInOffhand) {
+        if (!archerSeesMe || distance >= ARCHER_RANGE || distance < ARCHER_MELEE_RANGE) return false;
+        if (shieldInOffhand && health >= ARCHER_SHIELD_MIN_HEALTH) return false;
+        return recentlyHurt || health < ARCHER_SHIELD_MIN_HEALTH;
+    }
+
+    /** Punto a {@code distance} bloques del jugador, en direccion opuesta a la amenaza (x,z). */
+    static int[] escapePoint(int px, int pz, double playerX, double playerZ,
+                             double threatX, double threatZ, double distance) {
+        double vx = playerX - threatX;
+        double vz = playerZ - threatZ;
+        double len = Math.hypot(vx, vz);
+        if (len < 0.2) {
+            vx = 1.0;
+            vz = 0.0;
+            len = 1.0;
+        }
+        return new int[] {
+                px + (int) Math.round((vx / len) * distance),
+                pz + (int) Math.round((vz / len) * distance)
+        };
+    }
+
+    private static boolean isArcher(HostileEntity h) {
+        String n = h.getType().getTranslationKey().toLowerCase();
+        return n.contains("skeleton") || n.contains("stray") || n.contains("pillager") || n.contains("illusioner");
     }
 
     public void reset(MinecraftClient client) {
@@ -50,14 +94,16 @@ public class SurvivalReflexes {
         eatingTicks = 0;
         combatLookActive = false;
         swimmingUp = false;
+        fleeingArcherUntilMs = 0L;
     }
 
     public boolean isEating() {
         return eating;
     }
 
+    /** Ocupado con un reflejo: comiendo, peleando o huyendo de un arquero (pausa crafteo, casa e interacciones). */
     public boolean isBusyWithLook() {
-        return eating || combatLookActive;
+        return eating || combatLookActive || System.currentTimeMillis() < fleeingArcherUntilMs;
     }
 
     public void onStartClientTick(MinecraftClient client) {
@@ -126,16 +172,10 @@ public class SurvivalReflexes {
         if (closestCreeper != null && (now - lastCreeperDodgeMs) >= 4500L) {
             lastCreeperDodgeMs = now;
             emotes.trigger("panic");
-            double vx = player.getX() - closestCreeper.getX();
-            double vz = player.getZ() - closestCreeper.getZ();
-            double len = Math.hypot(vx, vz);
-            if (len < 0.2) {
-                vx = 1.0;
-                vz = 0.0;
-                len = 1.0;
-            }
-            int ex = player.getBlockX() + (int) Math.round((vx / len) * 14.0);
-            int ez = player.getBlockZ() + (int) Math.round((vz / len) * 14.0);
+            int[] esc = escapePoint(player.getBlockX(), player.getBlockZ(), player.getX(), player.getZ(),
+                    closestCreeper.getX(), closestCreeper.getZ(), 14.0);
+            int ex = esc[0];
+            int ez = esc[1];
             if (baritone.isPathing()) {
                 baritone.cancel();
             }
@@ -147,17 +187,43 @@ public class SurvivalReflexes {
 
         // 2b. Levantar escudo automatico si hay arquero (esqueleto/stray/pillager/illusioner) a <16b
         boolean archerNear = false;
+        HostileEntity shootingArcher = null;
+        float shootingArcherDist = ARCHER_RANGE;
         for (Entity e : world.getEntities()) {
-            if (e instanceof HostileEntity h && h.isAlive() && h.distanceTo(player) < 16.0f) {
-                String n = h.getType().getTranslationKey().toLowerCase();
-                if (n.contains("skeleton") || n.contains("stray") || n.contains("pillager") || n.contains("illusioner")) {
-                    archerNear = true;
-                    break;
+            if (e instanceof HostileEntity h && h.isAlive() && isArcher(h)) {
+                float d = h.distanceTo(player);
+                if (d >= ARCHER_RANGE) continue;
+                archerNear = true;
+                if (d < shootingArcherDist && d >= ARCHER_MELEE_RANGE && h.canSee(player)) {
+                    shootingArcherDist = d;
+                    shootingArcher = h;
                 }
             }
         }
-        boolean holdShield = shouldHoldShield(archerNear,
-                player.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD), eating);
+        boolean shieldInOffhand = player.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD);
+
+        // 2c. Huir de un arquero que lo tiene a tiro (le pegaron hace poco o tiene poca vida).
+        // Prioridad al creeper: si recien esquivo uno, no pisar ese escape.
+        if (shootingArcher != null && (now - lastCreeperDodgeMs) >= 4500L && (now - lastArcherFleeMs) >= 3000L
+                && shouldFleeArcher(true, shootingArcherDist, player.hurtTime > 0, player.getHealth(), shieldInOffhand)) {
+            lastArcherFleeMs = now;
+            fleeingArcherUntilMs = now + 3000L;
+            emotes.trigger("panic");
+            int[] esc = escapePoint(player.getBlockX(), player.getBlockZ(), player.getX(), player.getZ(),
+                    shootingArcher.getX(), shootingArcher.getZ(), ARCHER_FLEE_DISTANCE);
+            if (baritone.isPathing()) {
+                baritone.cancel();
+            }
+            baritone.executeSafe("goto " + esc[0] + " " + esc[1]);
+            String who = shootingArcher.getName().getString();
+            System.out.println("[BaritoneAI] Reflejo: " + who + " disparando a "
+                    + String.format(java.util.Locale.US, "%.1f", shootingArcherDist) + "m, huyendo hacia (" + esc[0] + ", " + esc[1] + ").");
+            DecisionLogger.log("REFLEJO", "Arquero " + who + " a "
+                    + String.format(java.util.Locale.US, "%.0f", shootingArcherDist) + "m (hp="
+                    + String.format(java.util.Locale.US, "%.1f", player.getHealth()) + ") -> huyendo a (" + esc[0] + "," + esc[1] + ")");
+        }
+
+        boolean holdShield = shouldHoldShield(archerNear, shieldInOffhand, eating);
         if (client.options != null) {
             if (holdShield) {
                 client.options.useKey.setPressed(true);
