@@ -94,23 +94,17 @@ El objetivo del RL (X=0, Z=3000) se persiste en `clanky_rl.json` (`targetX`, `ta
 
 **Por el chat del server** (decir `clanky ...`): `dormi`, `tumba`, `cofre`, `ven`, `quieto`, `objetivo <texto>`, `casa aqui`, `sin casa`, `arma casa`, `persona <x>`, `vida on|off`.
 
-## 7. Compilar y desplegar el mod (build en /tmp, sin desgaste del SSD)
+## 7. Compilar y desplegar el mod
 
 ```bash
-export JAVA_HOME=/mnt/datos-1tb/local-ai-mc/clanky-prism/java/java-runtime-gamma
-export PATH="$JAVA_HOME/bin:$PATH" GRADLE_USER_HOME=/tmp/gradle-home TMPDIR=/tmp
-
-curl -fsSL https://services.gradle.org/distributions/gradle-8.8-bin.zip -o /tmp/g.zip
-unzip -q -o /tmp/g.zip -d /tmp && rm /tmp/g.zip
-
-cd /mnt/datos-1tb/local-ai-mc/baritone-ai-mod
-# subir mod_version en gradle.properties antes
-/tmp/gradle-8.8/bin/gradle build --no-daemon -q        # 'assemble' para saltear tests
-
-M=/mnt/datos-1tb/local-ai-mc/clanky-prism/instances/ClankyBot/.minecraft/mods
-rm -f $M/baritone-ai-1.*.jar && cp build/libs/baritone-ai-<version>.jar $M/
-rm -rf /tmp/gradle-8.8 /tmp/gradle-home          # limpiar /tmp
+cd /mnt/datos-1tb/local-ai-mc
+git pull
+./scripts/compilar-e-instalar.sh            # compila, corre tests e instala en mods/
+./scripts/compilar-e-instalar.sh --sin-tests   # mas rapido
+./scripts/compilar-e-instalar.sh --solo-compilar
 ```
+
+El script usa el Gradle wrapper del repo y deja la cache de Gradle en `/tmp` (la borra al terminar salvo `--mantener-cache`). Borra el `baritone-ai-*.jar` viejo de `mods/` y copia el nuevo. Antes de compilar una version nueva, subir `mod_version` en `baritone-ai-mod/gradle.properties`.
 
 Reiniciar el bot para cargar el jar nuevo. Verificar que **no** haya jars `baritone` en la carpeta `mods/` de tu instancia personal de CurseForge.
 
