@@ -2587,11 +2587,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private void saveGraves() {
         synchronized (pendingGraves) {
             try {
-                Path parent = GRAVES_PATH.getParent();
-                if (parent != null) Files.createDirectories(parent);
-                try (java.io.Writer w = Files.newBufferedWriter(GRAVES_PATH, StandardCharsets.UTF_8)) {
-                    GRAVES_GSON.toJson(pendingGraves, w);
-                }
+                AtomicFiles.writeString(GRAVES_PATH, GRAVES_GSON.toJson(pendingGraves));
             } catch (Exception e) {
                 ClankyLog.warn("TUMBA", "No pude guardar " + GRAVES_PATH, e);
             }

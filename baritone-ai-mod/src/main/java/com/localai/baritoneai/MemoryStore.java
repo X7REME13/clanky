@@ -5,7 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import java.io.Reader;
-import java.io.Writer;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -116,13 +115,9 @@ public class MemoryStore {
 
     public synchronized void save() {
         try {
-            Path parent = MEMORY_PATH.getParent();
-            if (parent != null) Files.createDirectories(parent);
-            try (Writer w = Files.newBufferedWriter(MEMORY_PATH, StandardCharsets.UTF_8)) {
-                GSON.toJson(entries, w);
-            }
+            AtomicFiles.writeString(MEMORY_PATH, GSON.toJson(entries));
         } catch (Exception ex) {
-            ClankyLog.err("[BaritoneAI] Error guardando memorias: " + ex.getMessage());
+            ClankyLog.warn("MEMORIA", "Error guardando " + MEMORY_PATH, ex);
         }
     }
 
