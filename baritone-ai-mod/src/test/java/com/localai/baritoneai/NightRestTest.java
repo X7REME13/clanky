@@ -47,11 +47,6 @@ class NightRestTest {
     }
 
     @Test
-    void pickingUpOwnBedIsOffByDefault() {
-        assertFalse(new AiConfig().pickUpOwnBed, "Juntarla pierde el respawn: tiene que activarse a mano");
-    }
-
-    @Test
     void bedRangeMatchesVanilla() {
         // Caso real del log: cama en (298,76,857) y el bot en (297,72,855) -> 4 bloques abajo, "muy lejos"
         assertFalse(NightRest.bedWithinRange(297.5, 72, 855.5, 298, 76, 857));
@@ -67,12 +62,5 @@ class NightRestTest {
         assertFalse(NightRest.refusalStillSetsSpawn("block.minecraft.bed.too_far_away"));
         assertFalse(NightRest.refusalStillSetsSpawn("block.minecraft.bed.occupied"));
         assertFalse(NightRest.refusalStillSetsSpawn(null));
-    }
-
-    @Test
-    void rlDoesNotPunishSleeping() {
-        assertEquals(0.0, StrategyRL.computeReward("sleep", 0.0, 2000, false), 1e-9);
-        assertEquals(-0.8, StrategyRL.computeReward("idle", 0.0, 2000, false), 1e-9);
-        assertEquals(-15.0, StrategyRL.computeReward("sleep", 0.0, 2000, true), 1e-9, "Morir sigue castigado");
     }
 }

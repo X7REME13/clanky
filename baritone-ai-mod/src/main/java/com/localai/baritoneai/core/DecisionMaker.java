@@ -55,6 +55,10 @@ public class DecisionMaker {
         firstStep = null;
     }
 
+    public String situation() {
+        return situation;
+    }
+
     public boolean isThinking() {
         return pending != null;
     }

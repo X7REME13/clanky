@@ -12,42 +12,12 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.regex.Pattern;
 
 public class AiConfig {
     public static final Path CONFIG_PATH = ClankyPaths.of("clanky_ai_config.json");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    /** Campos que escribe el bot mientras juega: viven en clanky_state.json (BotState), no en esta config. */
-    static final java.util.Set<String> STATE_FIELDS = java.util.Set.of("hasHome", "homeX", "homeY", "homeZ");
-    private static final Gson SAVE_GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping()
-            .addSerializationExclusionStrategy(new com.google.gson.ExclusionStrategy() {
-                @Override
-                public boolean shouldSkipField(com.google.gson.FieldAttributes f) {
-                    return f.getDeclaringClass() == AiConfig.class && STATE_FIELDS.contains(f.getName());
-                }
-
-                @Override
-                public boolean shouldSkipClass(Class<?> clazz) {
-                    return false;
-                }
-            })
-            .create();
-    private static final Pattern HOUSE_WORD_PATTERN = Pattern.compile(
-            "\\b(casa|casita|hogar|refugio|vivienda|house|home|shelter|base\\s+(?:propia|fija|segura)|mi\\s+base|tu\\s+base)\\b");
-    private static final Pattern HOUSE_NEGATION_PATTERN = Pattern.compile(
-            "\\b(?:sin|no|olvida|evita|without)\\s+(?:construir\\s+|construyas\\s+|armar\\s+|hacer\\s+|hagas\\s+|tener\\s+|una\\s+|la\\s+|mi\\s+|tu\\s+)?(?:casa|casita|hogar|refugio|vivienda|house|home|shelter|base)\\b");
-
-    public static final String DEFAULT_MAIN_GOAL =
-            "SOBREVIVIR: no morir y experimentar el juego con libertad en este mundo con mods, interpretando el entorno y decidiendo que hacer.";
-    public static final String DEFAULT_SHORT_TERM_GOAL =
-            "Asegurar comida, herramientas basicas de madera/piedra y reconocer recursos, bloques y fauna del entorno cercano sin arriesgar la vida.";
-    public static final String DEFAULT_MEDIUM_TERM_GOAL =
-            "Conseguir o construir tu propia casa segura lejos de construcciones ajenas, mejorar equipo/hierro y explorar estructuras, cultivos y mecanicas de los mods del servidor.";
-    public static final String DEFAULT_LONG_TERM_PLAN =
-            "1) Herramientas piedra + comida segura -> 2) Casa con techo, cama y horno -> 3) Hierro, escudo y armadura completa -> 4) Diamante y encantamientos -> 5) Estructuras y progresion de mods.";
-
     public String endpoint = "http://127.0.0.1:8081/v1/chat/completions";
-    public String model = "Qwen3-14B-Q4_K_M.gguf";
+    public String model = "Qwen3.5-9B-Q4_K_M.gguf";
     public String persona = "realista";
     public String customSystemPrompt = "";
     public String triggerWord = "clanky";
@@ -55,7 +25,6 @@ public class AiConfig {
     // Jugadores que pueden controlar al bot con atajos de chat (stop, vida, objetivos, casa...). Vacio = nadie.
     public List<String> chatControllers = new ArrayList<>();
     public boolean autoReact = true;
-    public int autoCooldownSeconds = 10;
     public boolean sendToServerChat = true;
     public int chatCooldownSeconds = 5;
     // Saludo automatico cuando entra un jugador al servidor (vacio = desactivado)
@@ -67,30 +36,11 @@ public class AiConfig {
     public int targetZ = 3000;
     /** A cuantos bloques del destino se considera que llego. */
     public int arrivalRadius = 24;
-    public String mainGoal = DEFAULT_MAIN_GOAL;
-    public String shortTermGoal = DEFAULT_SHORT_TERM_GOAL;
-    public String mediumTermGoal = DEFAULT_MEDIUM_TERM_GOAL;
-    public String longTermPlan = DEFAULT_LONG_TERM_PLAN;
-    public int lifeCycleSeconds = 15;
-    public int walkingCycleSeconds = 30;
-    public int autonomousChatCooldownSeconds = 180;
-    public int maxHomeRadius = 120;
-    public boolean hasHome = false;
-    public int homeX = 0;
-    public int homeY = 64;
-    public int homeZ = 0;
     public double temperature = 0.65;
     public int maxTokens = 260;
     public int timeoutSeconds = 20;
-    public boolean enableThinking = false;
-    public int reasoningBudget = 0;
     /** top_p / top_k por pedido. 0 o menos = no se mandan y vale lo del script de llama-server. */
     public double topP = 0.0;
-    /**
-     * Juntar al amanecer la cama que puso el bot. Apagado por defecto: si la junta, pierde el punto de
-     * respawn hasta la noche siguiente (muere de dia -> reaparece en el spawn del mundo).
-     */
-    public boolean pickUpOwnBed = false;
     /** Imprime en consola el prompt completo y la respuesta cruda del LLM en cada llamada (pesado: ~15 KB por llamada). */
     public boolean logFullPrompts = false;
     public int topK = 0;
@@ -144,9 +94,8 @@ public class AiConfig {
         saveTo(CONFIG_PATH);
     }
 
-    /** JSON de la config sin los campos de estado (la casa va en clanky_state.json). */
     String toConfigJson() {
-        return SAVE_GSON.toJson(this);
+        return GSON.toJson(this);
     }
 
     public void saveTo(Path path) {
@@ -173,41 +122,12 @@ public class AiConfig {
             }
         }
         chatControllers = controllers;
-        if (autoCooldownSeconds < 10) autoCooldownSeconds = 10;
         if (chatCooldownSeconds < 1) chatCooldownSeconds = 1;
         if (joinGreeting == null) joinGreeting = "Shallom";
         joinGreeting = joinGreeting.trim();
         if (joinGreetingDelaySeconds < 0) joinGreetingDelaySeconds = 0;
         if (joinGreetingDelaySeconds > 300) joinGreetingDelaySeconds = 300;
-        if (mainGoal == null || mainGoal.isBlank()) {
-            mainGoal = DEFAULT_MAIN_GOAL;
-        } else {
-            mainGoal = mainGoal.trim();
-        }
-        if (shortTermGoal == null) {
-            shortTermGoal = DEFAULT_SHORT_TERM_GOAL;
-        } else {
-            shortTermGoal = shortTermGoal.trim();
-        }
-        if (mediumTermGoal == null) {
-            mediumTermGoal = DEFAULT_MEDIUM_TERM_GOAL;
-        } else {
-            mediumTermGoal = mediumTermGoal.trim();
-        }
-        if (longTermPlan == null || longTermPlan.isBlank()) {
-            longTermPlan = DEFAULT_LONG_TERM_PLAN;
-        } else {
-            longTermPlan = longTermPlan.trim();
-        }
         arrivalRadius = Math.max(4, Math.min(200, arrivalRadius));
-        if (lifeCycleSeconds < 5) lifeCycleSeconds = 5;
-        if (lifeCycleSeconds > 600) lifeCycleSeconds = 600;
-        if (walkingCycleSeconds < 10) walkingCycleSeconds = 10;
-        if (walkingCycleSeconds > 300) walkingCycleSeconds = 300;
-        if (autonomousChatCooldownSeconds < 30) autonomousChatCooldownSeconds = 30;
-        if (autonomousChatCooldownSeconds > 1800) autonomousChatCooldownSeconds = 1800;
-        if (maxHomeRadius < 30) maxHomeRadius = 30;
-        if (maxHomeRadius > 500) maxHomeRadius = 500;
         if (temperature < 0.0 || temperature > 2.0) temperature = 0.65;
         if (maxTokens < 64) maxTokens = 128;
         if (timeoutSeconds < 5) timeoutSeconds = 15;
@@ -222,25 +142,6 @@ public class AiConfig {
             if (allowed != null && allowed.trim().equalsIgnoreCase(name)) return true;
         }
         return false;
-    }
-
-    public boolean wantsHouseGoal() {
-        if (hasHome) return false;
-        String shortLower = (shortTermGoal == null ? "" : shortTermGoal).toLowerCase(Locale.ROOT);
-        String medLower = (mediumTermGoal == null ? "" : mediumTermGoal).toLowerCase(Locale.ROOT);
-        String mainLower = (mainGoal == null ? "" : mainGoal).toLowerCase(Locale.ROOT);
-        if (HOUSE_NEGATION_PATTERN.matcher(shortLower).find()
-                || HOUSE_NEGATION_PATTERN.matcher(medLower).find()
-                || HOUSE_NEGATION_PATTERN.matcher(mainLower).find()) {
-            return false;
-        }
-        String combined = mainLower + " " + shortLower + " " + medLower;
-        if (HOUSE_WORD_PATTERN.matcher(combined).find()) {
-            return true;
-        }
-        boolean noSpecificGoals = (shortTermGoal == null || shortTermGoal.isBlank())
-                && (mediumTermGoal == null || mediumTermGoal.isBlank());
-        return noSpecificGoals;
     }
 
     public String getPersonaPrompt() {

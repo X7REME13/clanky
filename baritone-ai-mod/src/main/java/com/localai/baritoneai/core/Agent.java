@@ -18,6 +18,8 @@ public class Agent {
 
     private record Finished(Order order, long ms) {}
 
+    static final double PLAN_MIN_PROGRESS = 10.0;
+
     private final Body body;
     private final Skill.Factory skills;
     private final Memory mem;
@@ -34,6 +36,7 @@ public class Agent {
     private Order mainTravelOrder;
     private long lastReviewMs;
     private long skillStartMs;
+    private double skillStartDist;
     private long suspendedAtMs;
     private boolean suspended;
     private Reaction reaction = Reaction.NONE;
@@ -193,7 +196,9 @@ public class Agent {
     private void tickSkill(WorldState s) {
         if (order.isTravel()) {
             if (fromPlan && s.nowMs - skillStartMs > PLAN_TRAVEL_MS) {
-                finish(s, SkillResult.ok("avance un rato, reviso como sigo"));
+                double gained = skillStartDist - s.distTo(order.x(), order.z());
+                finish(s, gained >= PLAN_MIN_PROGRESS ? SkillResult.ok("avance " + Math.round(gained) + "m, reviso como sigo")
+                        : SkillResult.failed("en 3 minutos no me acerque"));
                 return;
             }
             if (!fromPlan && s.nowMs - lastReviewMs >= 1000L) {
@@ -222,7 +227,8 @@ public class Agent {
         if (done.type() != Order.Type.ESPERAR) {
             journal.log(r.isOk() ? "HECHO" : "FALLO", done + (r.reason().isEmpty() ? "" : ": " + r.reason()));
         }
-        finished.addLast(new Finished(done, s.nowMs));
+        // Cazar varias veces seguidas con exito no es un bucle
+        if (!(r.isOk() && done.type() == Order.Type.CAZAR)) finished.addLast(new Finished(done, s.nowMs));
         boolean plan = fromPlan;
         if (plan && decisions.stepDone(done, r, s.nowMs)) {
             mem.travelStuck = null; // el modelo encontro una salida
@@ -260,7 +266,8 @@ public class Agent {
     }
 
     private void begin(Order o, boolean plan, WorldState s) {
-        boolean routeChoice = plan && o.isTravel() && mem.route.isEmpty();
+        boolean routeChoice = plan && o.type() == Order.Type.VIAJAR && mem.route.isEmpty()
+                && decisions.situation().equals("RUTA");
         if (routeChoice) {
             // Eligio la ruta del viaje: desde aca es el viaje normal, que las reglas pueden pausar
             mem.route = o.arg().isEmpty() ? RoutePlanner.DIRECT : o.arg();
@@ -282,6 +289,7 @@ public class Agent {
             skill = skills.create(o);
         }
         skillStartMs = s.nowMs;
+        skillStartDist = s.distTo(o.x(), o.z());
         if (o.isTravel() && !o.arg().isEmpty()) mem.route = o.arg();
         if (o.type() != Order.Type.ESPERAR) journal.log("ORDEN", (plan ? "[modelo] " : "[regla] ") + o);
         String no = skill.cannotStart(s);

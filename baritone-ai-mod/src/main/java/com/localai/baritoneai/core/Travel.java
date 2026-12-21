@@ -22,6 +22,7 @@ public class Travel implements Skill {
     private boolean breaking;
     private double distAtStuck = Double.MAX_VALUE;
     private boolean started;
+    private long lastTickMs;
 
     public Travel(Order order, Body body, Memory mem, Journal journal, int arrival) {
         this.order = order;
@@ -39,6 +40,10 @@ public class Travel implements Skill {
 
     @Override
     public void start(WorldState s) {
+        if (started && leg != null) { // vuelve de la noche, la caza o una cama
+            resume(s);
+            return;
+        }
         if (!started) {
             started = true;
             waypoints.addAll(RoutePlanner.waypoints(s.x, s.z, order.x(), order.z(), order.arg()));
@@ -48,8 +53,12 @@ public class Travel implements Skill {
 
     @Override
     public void resume(WorldState s) {
-        if (leg == null) nextLeg(s);
-        else issue(s);
+        if (leg == null) {
+            nextLeg(s);
+            return;
+        }
+        command(s);
+        monitor.skip(s.nowMs - lastTickMs);
     }
 
     private void nextLeg(WorldState s) {
@@ -68,13 +77,18 @@ public class Travel implements Skill {
     }
 
     private void issue(WorldState s) {
+        command(s);
+        monitor.restart(s.nowMs, s.distTo(leg[0], leg[1]));
+    }
+
+    private void command(WorldState s) {
         boolean nearCamp = Math.hypot(s.x - mem.targetX(), s.z - mem.targetZ()) < CAMP_NO_BREAK;
         body.travelTo(leg[0], leg[1], breaking && !nearCamp, !nearCamp);
-        monitor.restart(s.nowMs, s.distTo(leg[0], leg[1]));
     }
 
     @Override
     public SkillResult tick(WorldState s) {
+        lastTickMs = s.nowMs;
         double goalDist = s.distTo(order.x(), order.z());
         if (goalDist <= arrival) {
             body.stop();

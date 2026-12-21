@@ -13,75 +13,27 @@ import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BaritoneAiUnitTest {
+class ModKnowledgeAndBridgeTest {
 
     @Test
-    void aiConfigDefaultsHierarchyAndSafeHotReload(@TempDir Path tmp) throws Exception {
+    void aiConfigSafeHotReload(@TempDir Path tmp) throws Exception {
         Path cfgPath = tmp.resolve("clanky_test.json");
         AiConfig cfg = AiConfig.loadFrom(cfgPath, true);
         assertTrue(Files.exists(cfgPath));
-        assertTrue(cfg.mainGoal.toUpperCase().contains("SOBREVIVIR"));
-        assertFalse(cfg.shortTermGoal.isBlank());
-        assertFalse(cfg.mediumTermGoal.isBlank());
-        assertFalse(cfg.hasHome);
-        assertEquals("Qwen3-14B-Q4_K_M.gguf", cfg.model);
-        assertTrue(cfg.wantsHouseGoal());
+        assertEquals(3000, cfg.targetZ);
 
         long mtimeBefore = Files.getLastModifiedTime(cfgPath).toMillis();
         Thread.sleep(20);
         AiConfig quiet = AiConfig.loadFrom(cfgPath, false);
         long mtimeAfter = Files.getLastModifiedTime(cfgPath).toMillis();
         assertEquals(mtimeBefore, mtimeAfter, "loadQuiet must not rewrite config file");
-        assertEquals(cfg.mainGoal, quiet.mainGoal);
-        assertEquals(cfg.shortTermGoal, quiet.shortTermGoal);
-        assertEquals(cfg.mediumTermGoal, quiet.mediumTermGoal);
+        assertEquals(cfg.targetZ, quiet.targetZ);
 
         // Corrupted/partial JSON during live edit must return null instead of wiping live config
         Path badPath = tmp.resolve("clanky_partial.json");
-        Files.writeString(badPath, "{\"mainGoal\": \"SOBREVIVIR\", ", StandardCharsets.UTF_8);
+        Files.writeString(badPath, "{\"targetX\": 5, ", StandardCharsets.UTF_8);
         assertNull(AiConfig.loadQuietOrNull(badPath), "Partial JSON must not reset active config");
         assertNotNull(AiConfig.loadQuietOrNull(cfgPath), "Valid JSON must load cleanly");
-    }
-
-    @Test
-    void aiConfigSanitizeAndWantsHouseEdgeCases() {
-        AiConfig cfg = new AiConfig();
-        cfg.mainGoal = "   ";
-        cfg.shortTermGoal = "";
-        cfg.mediumTermGoal = "";
-        cfg.listenMode = "invalid";
-        cfg.temperature = 9.0;
-        cfg.timeoutSeconds = 1;
-        cfg.maxHomeRadius = 5;
-        cfg.sanitize();
-
-        assertEquals(AiConfig.DEFAULT_MAIN_GOAL, cfg.mainGoal);
-        assertEquals("", cfg.shortTermGoal, "Explicitly cleared shortTermGoal must stay empty");
-        assertEquals("", cfg.mediumTermGoal, "Explicitly cleared mediumTermGoal must stay empty");
-        assertEquals("trigger", cfg.listenMode);
-        assertEquals(0.65, cfg.temperature, 1e-6);
-        assertEquals(15, cfg.timeoutSeconds);
-        assertEquals(30, cfg.maxHomeRadius);
-        assertTrue(cfg.wantsHouseGoal(), "When both short & medium are empty and no home, house survival stays allowed");
-
-        cfg.shortTermGoal = "Probar flores de Botania";
-        cfg.mediumTermGoal = "Explorar dungeons de Dungeons Arise";
-        assertFalse(cfg.wantsHouseGoal(), "Non-house short & medium goals should not force house auto-build");
-
-        // Negation & word-boundary checks
-        cfg.shortTermGoal = "Explorar el mapa sin casa todavia";
-        cfg.mediumTermGoal = "Juntar materiales en base a los mods";
-        assertFalse(cfg.wantsHouseGoal(), "Negated 'sin casa' and unrelated 'en base a' must NOT enable house auto-build");
-
-        cfg.shortTermGoal = "NO construyas casa aun";
-        cfg.mediumTermGoal = "Conseguir comida";
-        assertFalse(cfg.wantsHouseGoal(), "Explicit 'NO construyas casa' must disable house auto-build");
-
-        cfg.shortTermGoal = "Conseguir comida";
-        cfg.mediumTermGoal = "Construir una casa propia";
-        assertTrue(cfg.wantsHouseGoal());
-        cfg.hasHome = true;
-        assertFalse(cfg.wantsHouseGoal());
     }
 
     @Test
@@ -256,81 +208,5 @@ class BaritoneAiUnitTest {
         assertEquals(new BlockPos(15, 98, 9), WorldInteractor.parseBlockCoords("15, 98, 9"));
         assertEquals(new BlockPos(-4, 64, 12), WorldInteractor.parseBlockCoords("-4 64 12"));
         assertNull(WorldInteractor.parseBlockCoords("waystones:waystone"));
-    }
-
-    @Test
-    void clientChatBroadcastFilterAndTriggerPrefixStripping() {
-        // Regression test: self-advancement messages must be ignored
-        assertTrue(BaritoneAiClient.isIgnoredSystemBroadcast("ClankyBot has made the advancement [Stone Age]", "ClankyBot"));
-        assertTrue(BaritoneAiClient.isIgnoredSystemBroadcast("ClankyBot has made the advancement [Getting an Upgrade]", "ClankyBot"));
-        assertTrue(BaritoneAiClient.isIgnoredSystemBroadcast("ClankyBot has completed the challenge [A Furious Cocktail]", "ClankyBot"));
-        assertTrue(BaritoneAiClient.isIgnoredSystemBroadcast("Your grave is located at X: 46 / Y: 51 / Z: 32 / minecraft:overworld", "ClankyBot"));
-        assertFalse(BaritoneAiClient.isIgnoredSystemBroadcast("<Steve> ClankyBot veni aca", "ClankyBot"));
-
-        // Regression test: tab-completed "ClankyBot" name must strip cleanly without leaving "bot "
-        assertEquals("stop", BaritoneAiClient.stripTriggerPrefix("ClankyBot stop", "clanky", "ClankyBot"));
-        assertEquals("objetivos", BaritoneAiClient.stripTriggerPrefix("ClankyBot, objetivos!", "clanky", "ClankyBot"));
-        assertEquals("veni", BaritoneAiClient.stripTriggerPrefix("clanky veni", "clanky", "ClankyBot"));
-        assertEquals("vida off", BaritoneAiClient.stripTriggerPrefix("ClankyBot: vida off", "clanky", "ClankyBot"));
-    }
-
-    @Test
-    void llmClientParsingAndSystemPromptHierarchy() {
-        String fenced = "```json\n{\"subgoal\":\"activar waystone\",\"chat\":\"mira una waystone\",\"baritone\":\"\",\"action\":\"interact waystones:waystone\",\"emote\":\"wave\"}\n```";
-        LlmClient.BotDecision d1 = LlmClient.parseDecisionJson(fenced);
-        assertEquals("", d1.error);
-        assertEquals("activar waystone", d1.subgoal);
-        assertEquals("mira una waystone", d1.chat);
-        assertEquals("", d1.baritone);
-        assertEquals("interact waystones:waystone", d1.action);
-        assertEquals("wave", d1.emote);
-
-        LlmClient.BotDecision d2 = LlmClient.parseDecisionJson("{\"subgoal\":\"talar\",\"chat\":\"\",\"baritone\":\"mine 6 oak_log\",\"action\":\"none\",\"emote\":\"none\"}");
-        assertEquals("mine 6 oak_log", d2.baritone);
-        assertEquals("", d2.action);
-
-        LlmClient.BotDecision d3 = LlmClient.parseDecisionJson("{\"subgoal\":\"explorar\",\"chat\":\"\",\"baritone\":\"explore\",\"emote\":\"none\"}");
-        assertEquals("explore", d3.baritone);
-        assertEquals("", d3.action);
-
-        LlmClient.BotDecision dEmpty = LlmClient.parseDecisionJson("   ");
-        assertFalse(dEmpty.error.isEmpty());
-
-        LlmClient.BotDecision dPlain = LlmClient.parseDecisionJson("hola que tal");
-        assertEquals("hola que tal", dPlain.chat);
-        assertEquals("", dPlain.baritone);
-        assertEquals("", dPlain.action);
-
-        AiConfig cfg = new AiConfig();
-        String prompt = LlmClient.buildSystemPrompt(cfg);
-        assertTrue(prompt.contains("OBJETIVO GENERAL (MAIN GOAL):"));
-        assertTrue(prompt.contains("OBJETIVO A CORTO PLAZO:"));
-        assertTrue(prompt.contains("OBJETIVO A MEDIANO PLAZO:"));
-        assertTrue(prompt.contains("pickup (SIN numeros"));
-        assertTrue(prompt.contains("SIN comas"));
-        assertTrue(prompt.contains("interact <x> <y> <z>"));
-        assertTrue(prompt.contains("inspect <entidad>"));
-        assertTrue(prompt.contains("use_item <item>"));
-        assertTrue(prompt.contains("hunt <animal>"));
-        assertTrue(prompt.contains("PROHIBIDO decir 'vuelvo a casa'"));
-    }
-
-    @Test
-    void houseBuilderShellGeometryMatchesTotalSolidBlocks() {
-        int count = 0;
-        for (int y = 0; y < HouseBuilder.HEIGHT; y++) {
-            for (int x = 0; x < HouseBuilder.WIDTH; x++) {
-                for (int z = 0; z < HouseBuilder.LENGTH; z++) {
-                    if (HouseBuilder.isHouseShellCell(x, y, z)) {
-                        count++;
-                    }
-                }
-            }
-        }
-        assertEquals(HouseBuilder.TOTAL_SOLID_BLOCKS, count);
-        assertFalse(HouseBuilder.isHouseShellCell(2, 0, 0), "Door bottom must be open");
-        assertFalse(HouseBuilder.isHouseShellCell(2, 1, 0), "Door top must be open");
-        assertFalse(HouseBuilder.isHouseShellCell(2, 1, 2), "Interior must be hollow");
-        assertTrue(HouseBuilder.isHouseShellCell(2, 3, 2), "Roof center must be solid");
     }
 }

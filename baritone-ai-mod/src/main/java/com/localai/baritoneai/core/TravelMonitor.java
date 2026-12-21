@@ -22,6 +22,12 @@ public class TravelMonitor {
         idleRetries = 0;
     }
 
+    /** Hubo una interrupcion: ese tiempo no cuenta, pero tampoco se perdona lo que ya llevaba sin avanzar. */
+    public void skip(long pausedMs) {
+        windowStart += Math.max(0, pausedMs);
+        idleSince = -1;
+    }
+
     public Verdict check(long nowMs, double dist, boolean pathing) {
         if (windowDist - dist >= MIN_PROGRESS) {
             restart(nowMs, dist);
