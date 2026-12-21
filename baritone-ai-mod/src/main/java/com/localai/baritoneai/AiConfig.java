@@ -37,7 +37,7 @@ public class AiConfig {
     public String persona = "realista";
     public String customSystemPrompt = "";
     public String triggerWord = "clanky";
-    public String listenMode = "trigger"; // trigger | all | off
+    public String listenMode = "all"; // trigger | all | off
     // Jugadores que pueden controlar al bot con atajos de chat (stop, vida, objetivos, casa...). Vacio = nadie.
     public List<String> chatControllers = new ArrayList<>();
     public boolean autoReact = true;

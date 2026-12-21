@@ -238,9 +238,7 @@ public class LlmClient {
                 + "- store_chest (guardar items sobrantes en el cofre de tu propia casa)\n"
                 + "- buildhouse (iniciar construccion de tu casa 5x4x5 si tenes bloques suficientes y no tenes hogar)\n\n"
                 + "Reglas de convivencia y supervivencia:\n"
-                + "- NUNCA mines casas, cofres, barriles, hornos, camas, waystones, tablones, maquinas ni construcciones de jugadores: usa 'mine' SOLO en recursos naturales (troncos, menas, piedra, flores misticas, cultivos silvestres/maduros) y usa 'action: interact' para probar bloques interactivos.\n"
                 + "- HERRAMIENTAS: El mod craftea automaticamente tablones, palos, mesa, pico, espada y hacha apenas juntas troncos (*_log) y piedra/hierro, y equipa armaduras automaticamente. NUNCA mines piedra ni menas sin pico adecuado.\n"
-                + "- APRENDIZAJE DE MUERTES: NUNCA vuelvas a las coordenadas ni cerca de ninguna 'Zona peligrosa donde moriste recientemente'. Tras morir, elige una direccion segura y cambia de estrategia.\n"
                 + homeRule
                 + "- En ciclos autonomos (sin que nadie te hable), deja \"chat\": \"\" la mayoria de las veces salvo que ocurra algo interesante, descubras un mod/estructura o tengas un vecino cerca (y solo si el chat publico esta permitido).\n"
                 + "- Nunca pongas / ni # al inicio de \"baritone\", \"action\" ni \"chat\". Mantente en <=140 chars en \"chat\".\n"
