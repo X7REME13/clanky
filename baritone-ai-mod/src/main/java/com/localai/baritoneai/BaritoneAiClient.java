@@ -24,6 +24,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
+import net.minecraft.text.TranslatableTextContent;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -37,6 +38,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -75,6 +77,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private BlockPos lastRequestedGravePos = null;
     private final Deque<SentEntry> sentRecently = new ArrayDeque<>();
     private final Deque<SentEntry> recentPublicChats = new ArrayDeque<>();
+    private final Deque<Long> pendingJoinGreetings = new ArrayDeque<>();
     private String currentSubgoal = "Recien llegado";
     private String lastInboundMsg = "";
     private long lastInboundMs = 0L;
@@ -117,6 +120,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private int authAttempts = 0;
     private long lastAuthAttemptMs = 0L;
     private long lastAuthPromptMs = 0L;
+    private long lastDeniedShortcutLogMs = 0L;
 
     private record SentEntry(String text, long timeMs) {}
 
@@ -142,7 +146,9 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
     }
 
-    private static class GraveEntry {
+    static final int MAX_GRAVE_ATTEMPTS = 3;
+
+    static class GraveEntry {
         int x;
         int y;
         int z;
@@ -221,6 +227,9 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             System.out.println("[BaritoneAI] Desconectado del mundo/servidor.");
+            synchronized (pendingJoinGreetings) {
+                pendingJoinGreetings.clear();
+            }
             joinGreetingTicks = -1;
             joinGreetingSent = false;
             deathRespawnTicks = -1;
@@ -571,6 +580,7 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             if (overlay) return;
+            onPlayerJoinMessage(message);
             onIncomingMessage(message.getString(), "", true);
         });
     }
@@ -639,6 +649,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             }
 
             if (BOT_MODE) {
+                tickJoinGreetings(client);
                 if (!baritoneDefaultsApplied && baritone.isAvailable()) {
                     baritoneDefaultsApplied = true;
                     baritone.applySafeDefaults();
@@ -841,6 +852,82 @@ public class BaritoneAiClient implements ClientModInitializer {
         });
     }
 
+    private static final Pattern JOIN_MESSAGE_PATTERN = Pattern.compile(
+            "^([A-Za-z0-9_]{2,16}) (?:joined the game|se ha unido a la partida|se unio a la partida|se unió a la partida)$");
+
+    /**
+     * Nombre del jugador que entro al servidor segun el mensaje de sistema, o null si no es un aviso de ingreso.
+     * Usa la clave de traduccion (no depende del idioma del cliente) y, si el server manda texto plano,
+     * reconoce el formato en ingles y en español.
+     */
+    public static String extractJoinedPlayer(Text message) {
+        if (message == null) return null;
+        if (message.getContent() instanceof TranslatableTextContent tr
+                && (tr.getKey().equals("multiplayer.player.joined")
+                || tr.getKey().equals("multiplayer.player.joined.renamed"))) {
+            Object[] args = tr.getArgs();
+            if (args.length > 0 && args[0] != null) {
+                String name = (args[0] instanceof Text t) ? t.getString() : String.valueOf(args[0]);
+                name = name.trim();
+                return name.isEmpty() ? null : name;
+            }
+            return null;
+        }
+        return extractJoinedPlayer(message.getString());
+    }
+
+    public static String extractJoinedPlayer(String plain) {
+        if (plain == null) return null;
+        Matcher m = JOIN_MESSAGE_PATTERN.matcher(plain.replaceAll("§.", "").trim());
+        return m.matches() ? m.group(1) : null;
+    }
+
+    private void onPlayerJoinMessage(Text message) {
+        if (!BOT_MODE || config.joinGreeting.isBlank()) return;
+        String joined = extractJoinedPlayer(message);
+        if (joined == null) return;
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player == null || joined.equalsIgnoreCase(client.player.getName().getString())) return;
+        long dueMs = System.currentTimeMillis() + config.joinGreetingDelaySeconds * 1000L;
+        synchronized (pendingJoinGreetings) {
+            pendingJoinGreetings.addLast(dueMs);
+        }
+        DecisionLogger.log("SALUDO", joined + " entro al servidor; saludo en " + config.joinGreetingDelaySeconds + "s");
+    }
+
+    private void tickJoinGreetings(MinecraftClient client) {
+        long now = System.currentTimeMillis();
+        while (true) {
+            synchronized (pendingJoinGreetings) {
+                Long due = pendingJoinGreetings.peekFirst();
+                if (due == null || due > now) return;
+                pendingJoinGreetings.removeFirst();
+            }
+            sendGreetingNow(client, config.joinGreeting);
+        }
+    }
+
+    /** Envia el saludo sin el cooldown ni el anti-repeticion del chat normal (cada ingreso tiene su saludo). */
+    private void sendGreetingNow(MinecraftClient client, String text) {
+        String clean = text.replaceAll("[\\r\\n]+", " ").trim();
+        while (clean.startsWith("/") || clean.startsWith("#") || clean.startsWith(".")) {
+            clean = clean.substring(1).trim();
+        }
+        if (clean.isEmpty()) return;
+        if (!config.sendToServerChat) {
+            localFeedback("§d[BaritoneAI (silencio)] §f" + clean);
+            return;
+        }
+        if (client.getNetworkHandler() == null) return;
+        long now = System.currentTimeMillis();
+        lastChatSentMs = now;
+        synchronized (sentRecently) {
+            sentRecently.addLast(new SentEntry(clean, now));
+        }
+        System.out.println("[BaritoneAI] Saludo de ingreso -> " + clean);
+        client.getNetworkHandler().sendChatMessage(clean);
+    }
+
     private void onIncomingMessage(String rawText, String explicitSender, boolean fromGameEvent) {
         if (rawText == null) return;
         String clean = rawText.replaceAll("§.", "").trim();
@@ -1009,9 +1096,9 @@ public class BaritoneAiClient implements ClientModInitializer {
             if ("TUMBA".equals(ev.tag())) {
                 String dim = (client.world != null) ? client.world.getRegistryKey().getValue().toString() : "";
                 BlockPos ref = (client.player != null) ? client.player.getBlockPos() : lastRequestedGravePos;
-                removeGraveNear(dim, ref, 12.0);
+                removeGraveNear(dim, ref, 12.0, true);
                 if (lastRequestedGravePos != null) {
-                    removeGraveNear(dim, lastRequestedGravePos, 12.0);
+                    removeGraveNear(dim, lastRequestedGravePos, 12.0, true);
                     lastRequestedGravePos = null;
                 }
                 lastLifeTickMs = 0L;
@@ -1030,9 +1117,15 @@ public class BaritoneAiClient implements ClientModInitializer {
             } else {
                 lastLifeTickMs = Math.max(0L, System.currentTimeMillis() - (config.lifeCycleSeconds * 500L));
             }
+        } else if (ev.type() == WorldInteractor.EventType.FAILED && WorldInteractor.TAG_GRAVE_GONE.equals(ev.tag())) {
+            // Llego al lugar y la tumba ya no existe: se descarta para no volver a buscarla
+            String dim = (client.world != null) ? client.world.getRegistryKey().getValue().toString() : "";
+            removeGraveNear(dim, lastRequestedGravePos, 12.0, false);
+            DecisionLogger.log("TUMBA", "Tumba descartada: ya no existe en " + lastRequestedGravePos);
+            lastRequestedGravePos = null;
         } else if (ev.type() == WorldInteractor.EventType.FAILED && "TUMBA".equals(ev.tag())) {
             String dim = (client.world != null) ? client.world.getRegistryKey().getValue().toString() : "";
-            cooldownGraveNear(dim, lastRequestedGravePos, System.currentTimeMillis() + 120000L);
+            failGraveNear(dim, lastRequestedGravePos, 14.0, System.currentTimeMillis() + 120000L);
             lastRequestedGravePos = null;
         }
     }
@@ -1141,6 +1234,19 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         // Quitar nombre del bot y palabra trigger para leer el comando corto
         String after = stripTriggerPrefix(bodyText, config.triggerWord, myName);
+
+        // Solo los jugadores de chatControllers pueden controlar al bot por chat; el resto sigue como charla normal.
+        boolean readOnlyShortcut = after.equals("objetivos") || after.equals("metas");
+        if (!readOnlyShortcut && !config.isChatController(senderName)) {
+            long nowMs = System.currentTimeMillis();
+            if ((nowMs - lastDeniedShortcutLogMs) >= 30000L) {
+                lastDeniedShortcutLogMs = nowMs;
+                DecisionLogger.log("CONTROL", "Atajos de chat ignorados para '" + senderName
+                        + "' (no esta en chatControllers)");
+            }
+            return false;
+        }
+
         if (after.equals("stop") || after.equals("quieto") || after.equals("para") || after.equals("parate")) {
             baritone.cancel();
             emotes.stop(client);
@@ -1267,9 +1373,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             return true;
         }
 
-        Matcher sm = Pattern.compile("(?i).*?\\b(?:corto\\s+plazo|objetivo\\s+corto)\\b[:\\s]+(.+)").matcher(bodyText.trim());
-        if (sm.matches()) {
-            String newShort = sm.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        String newShort = extractGoalCommand(bodyText, config.triggerWord, myName, SHORT_GOAL_KEYWORDS);
+        if (newShort != null) {
             if (newShort.equalsIgnoreCase("clear") || newShort.equalsIgnoreCase("ninguno") || newShort.equalsIgnoreCase("none")) {
                 newShort = "";
             }
@@ -1283,9 +1388,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             return true;
         }
 
-        Matcher mm = Pattern.compile("(?i).*?\\b(?:mediano\\s+plazo|objetivo\\s+mediano)\\b[:\\s]+(.+)").matcher(bodyText.trim());
-        if (mm.matches()) {
-            String newMed = mm.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        String newMed = extractGoalCommand(bodyText, config.triggerWord, myName, MEDIUM_GOAL_KEYWORDS);
+        if (newMed != null) {
             if (newMed.equalsIgnoreCase("clear") || newMed.equalsIgnoreCase("ninguno") || newMed.equalsIgnoreCase("none")) {
                 newMed = "";
             }
@@ -1308,9 +1412,8 @@ public class BaritoneAiClient implements ClientModInitializer {
             return true;
         }
 
-        Matcher om = Pattern.compile("(?i).*?\\bobjetivo(?:\\s+general)?\\b[:\\s]+(.+)").matcher(bodyText.trim());
-        if (om.matches()) {
-            String newGoal = om.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        String newGoal = extractGoalCommand(bodyText, config.triggerWord, myName, MAIN_GOAL_KEYWORDS);
+        if (newGoal != null) {
             if (newGoal.equalsIgnoreCase("default") || newGoal.equalsIgnoreCase("reset")) {
                 newGoal = AiConfig.DEFAULT_MAIN_GOAL;
             }
@@ -1327,6 +1430,34 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
 
         return false;
+    }
+
+    static final String SHORT_GOAL_KEYWORDS = "corto\\s+plazo|objetivo\\s+(?:a\\s+)?corto(?:\\s+plazo)?";
+    static final String MEDIUM_GOAL_KEYWORDS = "mediano\\s+plazo|objetivo\\s+(?:a\\s+)?mediano(?:\\s+plazo)?";
+    static final String MAIN_GOAL_KEYWORDS = "objetivo(?:\\s+general)?";
+
+    /**
+     * Extrae el nuevo objetivo de un atajo de chat con la forma "<nombre|trigger> <palabra clave>: <texto>".
+     * Exige la mencion justo antes de la palabra clave y los dos puntos, para que preguntas como
+     * "clanky cual es tu objetivo ahora" no pisen el objetivo. Devuelve null si el mensaje no es ese atajo.
+     */
+    public static String extractGoalCommand(String bodyText, String triggerWord, String playerName, String keywordRegex) {
+        if (bodyText == null || keywordRegex == null) return null;
+        StringBuilder names = new StringBuilder();
+        if (triggerWord != null && !triggerWord.isBlank()) {
+            names.append(Pattern.quote(triggerWord.trim()));
+        }
+        if (playerName != null && !playerName.isBlank()) {
+            if (names.length() > 0) names.append('|');
+            names.append(Pattern.quote(playerName.trim()));
+        }
+        if (names.length() == 0) return null;
+        Matcher m = Pattern.compile("(?i)(?:^|[\\s,;!¡])(?:" + names + ")\\b[\\s,:!]*(?:" + keywordRegex + ")\\s*:\\s*(.+)$")
+                .matcher(bodyText.trim());
+        if (!m.find()) return null;
+        String value = m.group(1).trim().replaceFirst("(?i)^(?:es|sea)\\s+", "").trim();
+        if (value.isEmpty() || value.endsWith("?")) return null;
+        return value;
     }
 
     public static String stripTriggerPrefix(String bodyText, String triggerWord, String playerName) {
@@ -1943,8 +2074,17 @@ public class BaritoneAiClient implements ClientModInitializer {
         synchronized (pendingGraves) {
             if (!pendingGraves.isEmpty()) {
                 long nowMs = System.currentTimeMillis();
-                sb.append("- Tumbas tuyas pendientes (YIGD, se recuperan con action 'recover_grave'):\n");
-                for (GraveEntry g : pendingGraves) {
+                String curDim = w.getRegistryKey().getValue().toString();
+                List<GraveEntry> shownGraves = nearestFirst(pendingGraves,
+                        g -> curDim.equals(g.dimension),
+                        g -> Math.hypot(g.x - p.getBlockX(), g.z - p.getBlockZ()),
+                        MAX_GRAVES_IN_PROMPT);
+                sb.append("- Tumbas tuyas pendientes (YIGD, se recuperan con action 'recover_grave'");
+                if (pendingGraves.size() > shownGraves.size()) {
+                    sb.append("; mostrando las ").append(shownGraves.size()).append(" mas cercanas de ").append(pendingGraves.size());
+                }
+                sb.append("):\n");
+                for (GraveEntry g : shownGraves) {
                     double d = Math.hypot(g.x - p.getBlockX(), g.z - p.getBlockZ());
                     long minsAgo = Math.max(0L, (nowMs - g.timestampMs) / 60000L);
                     String status = (nowMs < g.cooldownUntilMs) ? "en espera por peligro" : "lista";
@@ -2099,6 +2239,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 + "\n §7- Accion mundo/mods: §f" + worldInteractor.getActiveDescription()
                 + "\n §7- Zonas peligrosas evitadas: §f" + dangerCount
                 + "\n §7- Escucha chat: §f" + config.listenMode + " (trigger: \"" + config.triggerWord + "\")"
+                + "\n §7- Control por chat (chatControllers): §f" + (config.chatControllers.isEmpty() ? "nadie" : String.join(", ", config.chatControllers))
                 + "\n §7- Auto-reaccion: §f" + (config.autoReact ? "ON" : "OFF")
                 + "\n §7- Silencio (solo local): §f" + (!config.sendToServerChat ? "ON" : "OFF")
                 + "\n §7- Baritone OK: §f" + baritone.isAvailable() + " | Caminando: " + baritone.isPathing()
@@ -2285,18 +2426,8 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
 
         if (wasRecoveringGrave && recoveringTarget != null) {
-            synchronized (pendingGraves) {
-                for (int i = pendingGraves.size() - 1; i >= 0; i--) {
-                    GraveEntry g = pendingGraves.get(i);
-                    if (g.dimension.equals(dim) && Math.hypot(g.x - recoveringTarget.getX(), g.z - recoveringTarget.getZ()) <= 14.0) {
-                        g.attempts++;
-                        g.cooldownUntilMs = now + 5L * 60L * 1000L;
-                        saveGraves();
-                        DecisionLogger.log("TUMBA", "Muerte yendo a tumba persistente (" + g.x + "," + g.y + "," + g.z + "); enfriamiento 5m (intento " + g.attempts + ")");
-                        break;
-                    }
-                }
-            }
+            DecisionLogger.log("TUMBA", "Muerte yendo a tumba en " + recoveringTarget.toShortString() + "; enfriamiento 5m");
+            failGraveNear(dim, recoveringTarget, 14.0, now + 5L * 60L * 1000L);
         }
     }
 
@@ -2316,6 +2447,20 @@ public class BaritoneAiClient implements ClientModInitializer {
         saveGraves();
         System.out.println("[BaritoneAI] Tumba YIGD persistente registrada en (" + x + "," + y + "," + z + ") dim=" + dim);
         DecisionLogger.log("TUMBA", "Tumba detectada en (" + x + "," + y + "," + z + ") dim=" + dim);
+    }
+
+    static final int MAX_GRAVES_IN_PROMPT = 3;
+
+    /**
+     * Devuelve hasta limit elementos: primero los de la dimension actual, y dentro de cada grupo los mas cercanos.
+     * Se usa para no meter todas las tumbas guardadas en cada prompt.
+     */
+    static <T> List<T> nearestFirst(List<T> items, java.util.function.Predicate<T> inCurrentDim,
+                                    java.util.function.ToDoubleFunction<T> distance, int limit) {
+        List<T> sorted = new ArrayList<>(items);
+        sorted.sort(Comparator.<T, Boolean>comparing(t -> !inCurrentDim.test(t))
+                .thenComparingDouble(distance));
+        return new ArrayList<>(sorted.subList(0, Math.min(Math.max(0, limit), sorted.size())));
     }
 
     private void pruneExpiredGraves(long now) {
@@ -2361,28 +2506,54 @@ public class BaritoneAiClient implements ClientModInitializer {
         return null;
     }
 
-    private void removeGraveNear(String dim, BlockPos pos, double radius) {
+    private void removeGraveNear(String dim, BlockPos pos, double radius, boolean rewardMemories) {
         if (pos == null) return;
         synchronized (pendingGraves) {
             boolean removed = pendingGraves.removeIf(g -> (dim.isEmpty() || g.dimension.equals(dim))
                     && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= radius);
             if (removed) {
                 saveGraves();
-                memoryStore.autoVoteRecent(1);
+                if (rewardMemories) {
+                    memoryStore.autoVoteRecent(1);
+                }
             }
         }
     }
 
-    private void cooldownGraveNear(String dim, BlockPos pos, long untilMs) {
+    private void failGraveNear(String dim, BlockPos pos, double radius, long cooldownUntilMs) {
         if (pos == null) return;
         synchronized (pendingGraves) {
-            for (GraveEntry g : pendingGraves) {
-                if ((dim.isEmpty() || g.dimension.equals(dim))
-                        && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= 14.0) {
-                    g.cooldownUntilMs = Math.max(g.cooldownUntilMs, untilMs);
+            int dropped = registerGraveFailure(pendingGraves, dim, pos, radius, cooldownUntilMs);
+            saveGraves();
+            if (dropped > 0) {
+                DecisionLogger.log("TUMBA", "Descartadas " + dropped + " tumba(s) cerca de " + pos.toShortString()
+                        + " tras " + MAX_GRAVE_ATTEMPTS + " intentos fallidos");
+            }
+        }
+    }
+
+    /**
+     * Suma un intento fallido a las tumbas cercanas a pos. Las que llegan a MAX_GRAVE_ATTEMPTS se descartan;
+     * al resto se les aplica enfriamiento. Devuelve cuantas se descartaron.
+     */
+    static int registerGraveFailure(List<GraveEntry> graves, String dim, BlockPos pos, double radius, long cooldownUntilMs) {
+        if (graves == null || pos == null) return 0;
+        String d = (dim == null) ? "" : dim;
+        int dropped = 0;
+        for (Iterator<GraveEntry> it = graves.iterator(); it.hasNext(); ) {
+            GraveEntry g = it.next();
+            if ((d.isEmpty() || d.equals(g.dimension))
+                    && Math.hypot(g.x - pos.getX(), g.z - pos.getZ()) <= radius) {
+                g.attempts++;
+                if (g.attempts >= MAX_GRAVE_ATTEMPTS) {
+                    it.remove();
+                    dropped++;
+                } else {
+                    g.cooldownUntilMs = Math.max(g.cooldownUntilMs, cooldownUntilMs);
                 }
             }
         }
+        return dropped;
     }
 
     private void pruneExpiredDangerZones(long now) {

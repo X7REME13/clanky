@@ -29,11 +29,18 @@ public class SurvivalReflexes {
     private long lastArmorCheckMs = 0L;
     private boolean combatLookActive = false;
     private boolean swimmingUp = false;
+    private boolean shieldRaised = false;
+
+    /** El escudo se levanta solo con un arquero cerca, escudo en la mano secundaria y sin estar comiendo. */
+    static boolean shouldHoldShield(boolean archerNear, boolean shieldInOffhand, boolean eating) {
+        return archerNear && shieldInOffhand && !eating;
+    }
 
     public void reset(MinecraftClient client) {
-        if (eating && client != null && client.options != null) {
+        if ((eating || shieldRaised) && client != null && client.options != null) {
             client.options.useKey.setPressed(false);
         }
+        shieldRaised = false;
         if (swimmingUp && client != null && client.options != null) {
             client.options.jumpKey.setPressed(false);
         }
@@ -149,8 +156,20 @@ public class SurvivalReflexes {
                 }
             }
         }
-        if (archerNear && player.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD) && client.options != null) {
-            client.options.useKey.setPressed(true);
+        boolean holdShield = shouldHoldShield(archerNear,
+                player.getOffHandStack().isOf(net.minecraft.item.Items.SHIELD), eating);
+        if (client.options != null) {
+            if (holdShield) {
+                client.options.useKey.setPressed(true);
+                shieldRaised = true;
+            } else if (shieldRaised) {
+                // Soltar el escudo cuando ya no hay arqueros (antes quedaba levantado para siempre).
+                // Si esta comiendo, la tecla la maneja tickAutoEat: no cortar la comida.
+                if (!eating) {
+                    client.options.useKey.setPressed(false);
+                }
+                shieldRaised = false;
+            }
         }
 
         // 3. Autodefensa cuerpo a cuerpo contra hostiles pegados (no creepers ni endermen/piglins pacificos)

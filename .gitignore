@@ -7,6 +7,8 @@
 # Instancia PrismLauncher, mods binarios y mundos/caches
 clanky-prism/
 *.jar
+# Excepcion: el Gradle wrapper necesita su jar versionado
+!baritone-ai-mod/gradle/wrapper/gradle-wrapper.jar
 
 # Builds y caches temporales de Gradle/Loom
 build/
