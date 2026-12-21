@@ -202,7 +202,6 @@ public final class ChatHandler {
         }
 
         AiConfig cfg = config.get();
-        if (cfg.listenMode.equals("off")) return;
         String lower = clean.toLowerCase(Locale.ROOT);
         String triggerLower = cfg.triggerWord.toLowerCase(Locale.ROOT);
         boolean mentioned = lower.contains(triggerLower) || lower.contains(myName.toLowerCase(Locale.ROOT));
@@ -211,9 +210,9 @@ public final class ChatHandler {
             String body = stripTriggerPrefix(bodyText, cfg.triggerWord, myName);
             ChatOrders.Command cmd = ChatOrders.parse(body);
             if (cmd != null) {
-                // Seguridad: una orden solo vale si llego por el canal de chat firmado y la manda un controlador.
-                if (!fromGameEvent && !detectedSender.isEmpty() && cfg.isChatController(detectedSender)) {
-                    listener.onOrder(cmd, detectedSender);
+                // Seguridad: solo vale el remitente que informa el server; el nombre escrito en el texto se puede falsificar
+                if (!fromGameEvent && cfg.isChatController(explicitSender)) {
+                    listener.onOrder(cmd, explicitSender);
                 } else {
                     logIgnoredOrder(detectedSender, fromGameEvent);
                 }
@@ -232,7 +231,7 @@ public final class ChatHandler {
         long now = System.currentTimeMillis();
         if (now - lastIgnoredOrderLogMs < IGNORED_ORDER_LOG_MS) return;
         lastIgnoredOrderLogMs = now;
-        String why = fromGameEvent ? "llego como mensaje de sistema" : (player.isEmpty() ? "sin remitente" : "remitente no controlador");
+        String why = fromGameEvent ? "llego como mensaje de sistema" : "remitente no controlador o sin verificar";
         ClankyLog.info("ORDEN", "Orden ignorada de '" + player + "' (" + why + ").");
     }
 
