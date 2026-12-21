@@ -412,5 +412,59 @@
     "timestampMs": 1797881696878,
     "attempts": 0,
     "cooldownUntilMs": 0
+  },
+  {
+    "x": 587,
+    "y": 115,
+    "z": -36,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797882795587,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  },
+  {
+    "x": 1013,
+    "y": 63,
+    "z": 21,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797883287579,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  },
+  {
+    "x": 754,
+    "y": 21,
+    "z": 430,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797883838522,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  },
+  {
+    "x": 884,
+    "y": 84,
+    "z": 687,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797884424042,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  },
+  {
+    "x": 1147,
+    "y": 72,
+    "z": -146,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797884862181,
+    "attempts": 0,
+    "cooldownUntilMs": 0
+  },
+  {
+    "x": 697,
+    "y": 81,
+    "z": 1108,
+    "dimension": "minecraft:overworld",
+    "timestampMs": 1797885958855,
+    "attempts": 0,
+    "cooldownUntilMs": 0
   }
 ]

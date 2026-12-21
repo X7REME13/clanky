@@ -2,9 +2,9 @@
   "targetX": 0,
   "targetZ": 3000,
   "bestDist": 1398.985346599456,
-  "lastDist": 3177.92904263138,
-  "lastStrategy": "mine",
-  "totalSteps": 1032,
+  "lastDist": 3482.0353243469544,
+  "lastStrategy": "goto_move",
+  "totalSteps": 1169,
   "lastReward": -0.8,
   "stats": {
     "explore": {
@@ -13,44 +13,49 @@
       "avgReward": 0.7196646511471682
     },
     "hunt_food": {
-      "count": 93,
-      "totalReward": 547.1278819075044,
-      "avgReward": 5.883095504381767
+      "count": 112,
+      "totalReward": 745.147713443245,
+      "avgReward": 6.653104584314688
     },
     "idle": {
-      "count": 101,
-      "totalReward": -2592.9103389395473,
-      "avgReward": -25.672379593460864
+      "count": 126,
+      "totalReward": -3151.9612733347913,
+      "avgReward": -25.01556566138723
     },
     "surface": {
-      "count": 316,
-      "totalReward": -729.1624659483031,
-      "avgReward": -2.30747615806425
+      "count": 350,
+      "totalReward": -748.6394983319054,
+      "avgReward": -2.1389699952340155
     },
     "mine": {
-      "count": 64,
-      "totalReward": -235.6684716173719,
-      "avgReward": -3.682319869021436
+      "count": 81,
+      "totalReward": -225.82180126886826,
+      "avgReward": -2.7879234724551636
     },
     "goto_move": {
-      "count": 356,
-      "totalReward": 1745.0596182482566,
-      "avgReward": 4.901852860247912
+      "count": 382,
+      "totalReward": 1817.9846571418245,
+      "avgReward": 4.759122139114724
     },
     "mod_interact": {
-      "count": 8,
-      "totalReward": 7.9020986567728855,
-      "avgReward": 0.9877623320966107
+      "count": 9,
+      "totalReward": 13.830115568390191,
+      "avgReward": 1.5366795075989101
     },
     "sleep": {
-      "count": 8,
-      "totalReward": -25.222198830627896,
-      "avgReward": -3.152774853828487
+      "count": 22,
+      "totalReward": -48.633094620498895,
+      "avgReward": -2.210595210022677
     },
     "farm": {
       "count": 14,
       "totalReward": 4.885466050103333,
       "avgReward": 0.34896186072166663
+    },
+    "recover_grave": {
+      "count": 1,
+      "totalReward": 38.16479903982036,
+      "avgReward": 38.16479903982036
     }
   }
 }

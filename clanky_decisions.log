@@ -7911,3 +7911,1213 @@
 [16:44:08] [CRAFTEO] Mesa colocada en 648, 76, -76
 [16:44:09] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
 [16:44:09] [CRAFTEO] stick (Stick)
+[16:52:01] [CONFIG] Hot-reload automatico: persona=realista vida=true hasHome=true main="SOBREVIVIR y llegar a las coordenadas X=0, Z=3000. Aprende de tus recompensas RL y prioriza las estrategias con mayor reward promedio." short="Avanzar hacia X=0, Z=3000 con seguridad (ej. goto en tramos hacia Z mayor), asegurando comida y equipo." medium="Mantener equipo y comida suficientes mientras reduces tu distancia a X=0, Z=3000."
+[16:52:33] [PLAN] 1) Talar madera cerca para hacer herramientas básicas. 2) Ir al waypoint goto 606 120. 3) Buscar comida y cama si es posible.
+[16:52:33] [PENSAMIENTO] Es de noche, tengo hambre y un zombie cerca, pero tengo que seguir el waypoint recomendado para llegar a Z=3000.
+[16:52:33] [MEMORIA] #105 [+1] Zona (575, 93, -287) es peligrosa para esqueletos, evitarla.
+[16:52:33] [RL] strat=mine reward=7.92 avg=-3.50 dist=3143m best=1399m (target=0,3000)
+[16:52:33] [ORDEN] pos=(647,75,-76) hp=20.0 food=19 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar herramientas de madera y avanzar al waypoint seguro." | cmd="#goto 606 120 (ok=true)" | act="" | emote=none | chat="rel, si no es 'related', por qué no me avisaste antes que me iba a dar de comer?"
+[16:53:04] [REFLEJO] Creeper cercano -> escape direccional a (588,-35)
+[16:53:12] [MUERTE] (587,115,-36) radio=36m causa=ClankyBot was shot by Skeleton
+[16:53:12] [RL] strat=goto_move reward=-15.00 avg=4.85 dist=3092m best=1399m (target=0,3000)
+[16:53:15] [TUMBA] Tumba detectada en (587,115,-36) dim=minecraft:overworld
+[16:53:18] [PLAN] 1) Comer semillas de trigo para recuperar un poco de vida. 2) Hacer hacha de madera para talar más rápido. 3) Ir al waypoint seguro si logro escapar.
+[16:53:18] [PENSAMIENTO] Me pegó un hueso, tengo hambre y es de noche, necesito comer rápido o me voy.
+[16:53:18] [RL] strat=idle reward=-51.16 avg=-25.92 dist=3348m best=1399m (target=0,3000)
+[16:53:18] [ORDEN] pos=(588,98,-296) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar vida y hambre antes de seguir caminando." | cmd="" | act="FAIL:use_item wheat_seeds" | emote=none | chat="Si no pongo comida hoy, mañana me despierto siendo esqueleto."
+[16:53:34] [PLAN] 1) Dormir en la cama (587,98,-296) para evitar hostiles. 2) Despertar con herramientas automáticas. 3) Buscar comida rápida en superficie.
+[16:53:34] [PENSAMIENTO] Noche, sin herramientas, con hostiles cerca. Dormir en la cama de al lado para saltar la noche y respawnear seguro.
+[16:53:34] [MEMORIA] #106 [+1] Cama cercana en zona segura para respawn inmediato.
+[16:53:34] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[16:53:34] [VIDA] pos=(588,98,-296) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir para saltar la noche y respawnear seguro." | cmd="#goto 625 -322 (ok=true)" | act="FAIL:sleep" | emote=none | chat=""
+[16:53:34] [ANTI-MUERTE] Desvio tangencial desde (575,-287) hacia (619,-256)
+[16:53:51] [PLAN] 1) Dormir en la cama (587,98,-296). 2) Esperar a que salga el sol. 3) Buscar comida y madera para herramientas.
+[16:53:51] [PENSAMIENTO] Noche, sin herramientas y con esqueletos cerca. Dormir en la cama es la única opción para no morir ahora.
+[16:53:51] [MEMORIA] #107 [+1] La cama en mi hogar es segura aunque la zona esté marcada como peligrosa.
+[16:53:51] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[16:53:51] [VIDA] pos=(619,86,-256) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir para evitar hostiles y obtener herramientas automáticas." | cmd="#goto 656 -230 (ok=true)" | act="FAIL:sleep" | emote=none | chat=""
+[16:54:08] [PLAN] 1) Minear 10 oak_log cercanos. 2) Usar madera para armar herramientas automáticas. 3) Avanzar hacia waypoint Z=3000.
+[16:54:08] [PENSAMIENTO] Amanecer, hostiles cerca, inventario vacío: necesito madera urgente para herramientas.
+[16:54:08] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[16:54:08] [VIDA] pos=(657,69,-230) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Armar herramientas de madera para sobrevivir y avanzar." | cmd="#mine 10 oak_log (ok=true)" | act="" | emote=none | chat="Voy a talas madera antes de que el sol se ponga otra vez."
+[16:54:15] [CRAFTEO] planks x1 (Oak Planks)
+[16:54:16] [CRAFTEO] stick (Stick)
+[16:54:22] [CRAFTEO] planks x1 (Oak Planks)
+[16:54:22] [CRAFTEO] crafting_table (Crafting Table)
+[16:54:25] [PLAN] 1) Minear 14 troncos de roble. 2) Esperar crafteo automatico de herramientas. 3) Avanzar al waypoint seguro.
+[16:54:25] [PENSAMIENTO] Tengo madera cerca, necesito herramientas antes de andar con tantos zombies y esqueletos mirandome.
+[16:54:25] [MEMORIA] #104 [+2] No volver a la zona (575,93,-287) donde morí por flechas de esqueleto.
+[16:54:25] [RL] strat=idle reward=9.89 avg=-25.57 dist=3304m best=1399m (target=0,3000)
+[16:54:25] [VIDA] pos=(645,67,-240) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Armar herramientas de madera para sobrevivir y avanzar." | cmd="#mine 14 oak_log (ok=true)" | act="" | emote=none | chat=""
+[16:54:27] [CRAFTEO] planks x1 (Oak Planks)
+[16:54:27] [CRAFTEO] Mesa colocada en 645, 67, -240
+[16:54:28] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[16:54:29] [CRAFTEO] stick (Stick)
+[16:54:43] [PLAN] 1) Minear troncos de roble. 2) Esperar crafteo de herramientas. 3) Avanzar al waypoint seguro.
+[16:54:43] [PENSAMIENTO] Tengo muchos hostiles cerca y no tengo herramientas, mejor corto troncos rápido para craftear algo antes de irme.
+[16:54:43] [RL] strat=mine reward=-0.84 avg=-3.46 dist=3304m best=1399m (target=0,3000)
+[16:54:43] [VIDA] pos=(646,66,-240) hp=20.0 food=20 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar herramientas de madera para sobrevivir y avanzar." | cmd="#mine 14 oak_log (ok=true)" | act="" | emote=none | chat=""
+[16:54:49] [CRAFTEO] planks x1 (Oak Planks)
+[16:54:50] [CRAFTEO] crafting_table (Crafting Table)
+[16:54:58] [CRAFTEO] planks x1 (Oak Planks)
+[16:54:58] [CRAFTEO] Mesa colocada en 638, 74, -239
+[16:54:59] [CRAFTEO] wooden_sword (Wooden Sword)
+[16:55:00] [PLAN] 1) Recuperar items de tumba reciente. 2) Avanzar al waypoint seguro. 3) Revisar comida.
+[16:55:00] [PENSAMIENTO] Amanecer, muchos hostiles y tumba cerca. Recupero vida y avanzo.
+[16:55:00] [TUMBA] Iniciando acercamiento a bloque yigd:grave (587, 115, -36)
+[16:55:00] [MEMORIA] #108 [+1] Tumba a 85m tiene recursos, recuperar antes de seguir.
+[16:55:00] [RL] strat=mine reward=-0.53 avg=-3.42 dist=3302m best=1399m (target=0,3000)
+[16:55:00] [VIDA] pos=(639,73,-240) hp=20.0 food=20 armor=0 pico=0 sword=0 axe=-1 blk=3/3 home=SI | plan="Recuperar tumba y avanzar al waypoint" | cmd="" | act="recover_grave" | emote=none | chat=""
+[16:56:01] [PLAN] 1) Moverse lejos de zona de muerte. 2) Cazar o farmear comida. 3) Avanzar al waypoint 548 135.
+[16:56:01] [PENSAMIENTO] Estoy a 2m de mi tumba reciente, no puedo volver. Necesito moverme para evitar hostiles y comida.
+[16:56:01] [MEMORIA] #109 [+1] No volver al punto donde morí hace 2m.
+[16:56:01] [RL] strat=recover_grave reward=38.16 avg=38.16 dist=3117m best=1399m (target=0,3000)
+[16:56:01] [VIDA] pos=(586,98,-61) hp=20.0 food=18 armor=0 pico=0 sword=0 axe=-1 blk=3/3 home=SI | plan="Alejarse de zona peligrosa y conseguir comida." | cmd="#goto 548 135 (ok=true)" | act="" | emote=none | chat=""
+[16:56:04] [ANTI-MUERTE] Desvio tangencial desde (587,-36) hacia (625,-74)
+[16:56:17] [PLAN] 1) Minear troncos de roble cercanos. 2) Buscar comida en el entorno. 3) Avanzar hacia el waypoint 548 135.
+[16:56:17] [PENSAMIENTO] Tengo hambre y un pico de madera, mejor aprovecho los troncos de roble antes de que los zombies coman mi alma.
+[16:56:17] [MEMORIA] #110 [+1] Nunca volver a la zona (587, 115, -36) donde morí hace 2 minutos.
+[16:56:17] [RL] strat=goto_move reward=-4.06 avg=4.82 dist=3137m best=1399m (target=0,3000)
+[16:56:17] [VIDA] pos=(625,79,-74) hp=20.0 food=17 armor=0 pico=0 sword=0 axe=-1 blk=3/3 home=SI | plan="Recolectar madera y comida para seguir caminando sin morir." | cmd="#mine 17 oak_log (ok=true)" | act="" | emote=none | chat=""
+[16:56:23] [CRAFTEO] planks x1 (Oak Planks)
+[16:56:24] [CRAFTEO] crafting_table (Crafting Table)
+[16:56:25] [CRAFTEO] Mesa colocada en 623, 78, -78
+[16:56:26] [CRAFTEO] wooden_axe (Wooden Axe)
+[16:56:33] [PLAN] 1) Cazar peces para comida. 2) Recoger madera. 3) Avanzar al waypoint.
+[16:56:33] [PENSAMIENTO] Tengo hambre y hay peces cerca, mejor cazo algo que minar madera
+[16:56:33] [RL] strat=mine reward=-1.33 avg=-3.39 dist=3144m best=1399m (target=0,3000)
+[16:56:33] [VIDA] pos=(624,79,-81) hp=20.0 food=17 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Consiguir comida urgente antes de avanzar." | cmd="#goto 653 -116 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[16:56:50] [PLAN] 1) Cazar bass para comer. 2) Recoger madera cerca. 3) Moverme al waypoint seguro.
+[16:56:50] [PENSAMIENTO] Tengo hostiles a tiro y cero hambre, mejor cazo peces rápido antes de que la noche venga.
+[16:56:50] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[16:56:50] [VIDA] pos=(645,62,-108) hp=20.0 food=17 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Consiguir comida urgente antes de avanzar." | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[16:57:11] [PLAN] 1) Surface para salir del subsuelo. 2) Cazar bass o buscar comida en superficie. 3) Ir al waypoint seguro.
+[16:57:11] [PENSAMIENTO] Estoy bajo tierra, los bass no son fáciles de cazar aquí, mejor subir a la superficie para comer y evitar hostiles.
+[16:57:11] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[16:57:11] [VIDA] pos=(653,59,-116) hp=20.0 food=17 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Subir a superficie para conseguir comida y seguridad." | cmd="#surface (ok=true)" | act="" | emote=none | chat=""
+[16:57:27] [PLAN] 1) Surface para salir de la cueva. 2) Hunt bass para comida urgente. 3) Goto waypoint para avanzar.
+[16:57:27] [PENSAMIENTO] Estoy bajo tierra sin comida y hay hostiles cerca, tengo que subir rápido a la superficie.
+[16:57:27] [RL] strat=hunt_food reward=-8.03 avg=5.74 dist=3184m best=1399m (target=0,3000)
+[16:57:27] [VIDA] pos=(653,59,-116) hp=20.0 food=17 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Salir a superficie y conseguir comida antes de moverme." | cmd="#surface (ok=true)" | act="" | emote=none | chat=""
+[16:57:44] [PLAN] 1) Subir a superficie con surface. 2) Cazar bass cerca del río. 3) Ir al waypoint 612 80.
+[16:57:44] [PENSAMIENTO] Estoy bajo tierra sin hambre y tengo esqueletos cerca, me conviene salir al río primero.
+[16:57:44] [RL] strat=surface reward=-0.80 avg=-2.30 dist=3184m best=1399m (target=0,3000)
+[16:57:44] [ANTI-BUCLE] Comando repetido 3x sin moverse: #surface -> #explore
+[16:57:44] [VIDA] pos=(653,60,-116) hp=20.0 food=17 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Salir al río para cazar bass y evitar hostiles." | cmd="#explore (ok=true)" | act="" | emote=none | chat="El río me debe dar más que un esqueleto con lanza."
+[16:58:00] [PLAN] 1) surface para salir al agua y ver mejor. 2) hunt naturalist:bass para comida urgente. 3) goto 612 80 para avanzar.
+[16:58:00] [PENSAMIENTO] Estoy bajo tierra sin comida y hay un esqueleto cerca, mejor salgo a la superficie rápido.
+[16:58:00] [MEMORIA] #111 [+1] Evitar zona (587,115,-36) por esqueletos
+[16:58:00] [RL] strat=surface reward=-0.78 avg=-2.30 dist=3188m best=1399m (target=0,3000)
+[16:58:00] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:58:00] [VIDA] pos=(681,62,-114) hp=20.0 food=16 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Subir a superficie y cazar bass sin morir." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:58:21] [PLAN] 1) surface para salir al nivel del agua. 2) hunt naturalist:bass para comida urgente. 3) goto 645 85 para avanzar con seguridad.
+[16:58:21] [PENSAMIENTO] Estoy bajo tierra sin hambre, los bass están aquí arriba, tengo que subir para no morir.
+[16:58:21] [RL] strat=surface reward=2.54 avg=-2.28 dist=3180m best=1399m (target=0,3000)
+[16:58:21] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:58:21] [VIDA] pos=(717,79,-98) hp=20.0 food=16 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Salir a superficie y cazar bass sin morir." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:58:37] [PLAN] 1) surface para salir al nivel del agua. 2) hunt naturalist:bass para comida. 3) goto 673 97 para avanzar.
+[16:58:37] [PENSAMIENTO] Estoy bajo tierra con hambre y enemigos cerca, mejor subo a superficie a cazar bass.
+[16:58:37] [RL] strat=surface reward=-3.83 avg=-2.29 dist=3199m best=1399m (target=0,3000)
+[16:58:37] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:58:37] [VIDA] pos=(778,92,-103) hp=20.0 food=14 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Sacar la cabeza de la tierra y conseguir comida urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:58:53] [PLAN] 1) surface para salir al nivel del agua. 2) hunt naturalist:bass para comida. 3) goto 729 91 para avanzar.
+[16:58:53] [PENSAMIENTO] Estoy bajo tierra con hambre y zombies cerca, necesito subir rápido y comere algo antes de moverme.
+[16:58:53] [RL] strat=surface reward=-0.50 avg=-2.28 dist=3202m best=1399m (target=0,3000)
+[16:58:53] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:58:53] [VIDA] pos=(834,79,-91) hp=20.0 food=13 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Subir a superficie y conseguir comida urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:59:09] [PLAN] 1) surface para salir al nivel del agua. 2) hunt naturalist:bass para comida. 3) goto 783 102 para avanzar.
+[16:59:09] [PENSAMIENTO] Estoy bajo tierra y el hambre baja, salgo a la superficie para comer y huir de esos esquelitos.
+[16:59:09] [RL] strat=surface reward=-1.04 avg=-2.28 dist=3207m best=1399m (target=0,3000)
+[16:59:09] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:59:09] [VIDA] pos=(896,80,-79) hp=20.0 food=11 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Salir a superficie y conseguir comida urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:59:25] [PLAN] 1) surface para salir de Y=80. 2) mine madera si hay troncos. 3) goto 840 113.
+[16:59:25] [PENSAMIENTO] Estoy a 80 de altura con hambre baja y zombis cerca, tengo que subir rápido y no quedarme solo en el suelo.
+[16:59:25] [MEMORIA] #104 [+3] No volver a la zona (575,93,-287) donde morí por flechas de esqueleto.
+[16:59:25] [RL] strat=surface reward=8.78 avg=-2.24 dist=3168m best=1399m (target=0,3000)
+[16:59:25] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:59:25] [VIDA] pos=(911,79,-34) hp=20.0 food=10 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Salir a superficie para cazar y evitar hostiles." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:59:38] [DORMIR] Iniciando acercamiento a bloque light_blue_bed (992, 73, -38)
+[16:59:38] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=-29
+[16:59:42] [PLAN] 1) surface para salir a Y=64. 2) mine madera si hay troncos. 3) goto 853 159 hacia el waypoint.
+[16:59:42] [PENSAMIENTO] Sigo bajo tierra a los esqueletos, tengo que salir a superficie para cazar y comer algo antes de irme.
+[16:59:42] [MEMORIA] #111 [+2] Evitar zona (587,115,-36) por esqueletos
+[16:59:42] [RL] strat=surface reward=-2.48 avg=-2.24 dist=3180m best=1399m (target=0,3000)
+[16:59:42] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[16:59:42] [VIDA] pos=(969,64,-29) hp=20.0 food=9 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Salir a superficie urgente por hambre y hostiles." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[16:59:45] [DORMIR] Iniciando acercamiento a bloque brown_bed (990, 68, -7)
+[16:59:45] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=-15
+[16:59:49] [DORMIR] Click derecho en brown_bed (990, 68, -7) (res=CONSUME)
+[16:59:50] [CHECKPOINT] Respawn y home actualizados a cama (987,68,-8)
+[17:00:16] [PLAN] 1) Seguir camino seguro hacia la cama. 2) Cazar gallina si pasa cerca. 3) Dormir para checkpoint si es noche.
+[17:00:16] [PENSAMIENTO] Tengo hambre y hay hostiles afuera, mejor me quedo cerca de la cama y busco gallina.
+[17:00:16] [MEMORIA] #112 [+1] La cama brown_bed es mi punto seguro actual, no perderla de vista.
+[17:00:16] [RL] strat=surface reward=3.70 avg=-2.23 dist=3167m best=1399m (target=0,3000)
+[17:00:16] [DORMIR] Iniciando acercamiento a bloque brown_bed (990, 68, -7)
+[17:00:16] [CHECKPOINT] Interceptado #goto a cama -> startSleep automatico
+[17:00:16] [VIDA] pos=(990,68,-8) hp=20.0 food=9 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Encontrar comida y mantenerme cerca de la cama brown_bed" | cmd="" | act="" | emote=none | chat=""
+[17:00:16] [DORMIR] Click derecho en brown_bed (990, 68, -7) (res=CONSUME)
+[17:00:17] [CHECKPOINT] Respawn y home actualizados a cama (990,68,-8)
+[17:00:23] [COFRE] Iniciando acercamiento a bloque cofre (993, 68, -6)
+[17:00:23] [CONTROL] /ai chest
+[17:00:23] [COFRE] Click derecho en cofre (993, 68, -6) (res=SUCCESS)
+[17:00:23] [COFRE] Guardados 1 stacks en cofre (993, 68, -6)
+[17:00:33] [PLAN] 1) Checkear si hay comida cerca antes de mover. 2) Si no, cazar sparrow o ir a cazar. 3) Mover hacia Z positivo.
+[17:00:33] [PENSAMIENTO] Respawn confirmado, pero esos hostiles a la redondez no se quedan quietos.
+[17:00:33] [MEMORIA] #113 [+1] El sistema confirma respawn, pero si me matan de nuevo, no quiero estar lejos de la cama.
+[17:00:33] [RL] strat=goto_move reward=-0.80 avg=4.81 dist=3167m best=1399m (target=0,3000)
+[17:00:33] [ORDEN] pos=(990,68,-8) hp=20.0 food=9 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer o cazar algo antes de andar por ahí solo." | cmd="#pickup (ok=true)" | act="" | emote=none | chat="Jaja, el sistema se acordó de mí, a ver si se acuerda de mi hambre."
+[17:00:35] [REFLEJO] Auto-comer Sweet Berries (hambre=8/20, hp=20.0)
+[17:01:05] [PLAN] 1) Cazar gallina para comida urgente. 2) Ir a la cama brown_bed para resetear respawn. 3) Goto 927 231 con la comida en mano.
+[17:01:05] [PENSAMIENTO] Tengo hambre y hay gallinas cerca, pero un Pillager a 8m no me deja tranquilo.
+[17:01:05] [CAZA] Iniciando caza de Chicken a 10m
+[17:01:05] [RL] strat=idle reward=5.98 avg=-25.27 dist=3142m best=1399m (target=0,3000)
+[17:01:05] [VIDA] pos=(1016,64,27) hp=15.5 food=9 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Consiguir comida y movernos hacia Z positivo" | cmd="" | act="hunt chicken" | emote=none | chat="Otra vez gallina, el Pillager no para ni un segundo"
+[17:01:10] [CAZA] Caza completada de Chicken -> recogiendo drops
+[17:01:14] [REFLEJO] Auto-comer Bread (hambre=8/20, hp=15.5)
+[17:01:24] [MUERTE] (1013,63,21) radio=36m causa=ClankyBot was shot by Pillager
+[17:01:24] [RL] strat=hunt_food reward=-15.00 avg=5.52 dist=3147m best=1399m (target=0,3000)
+[17:01:27] [TUMBA] Tumba detectada en (1013,63,21) dim=minecraft:overworld
+[17:01:31] [PLAN] 1) Comer pan para recuperar vida. 2) Alejarme un poco de los hostiles. 3) Seguir plan de cazar gallina.
+[17:01:31] [PENSAMIENTO] Me pegaron fuerte y hay un Pillager a 6m, mejor me quito hambre y me alejo un poco antes de cazar.
+[17:01:31] [RL] strat=idle reward=-3.60 avg=-25.06 dist=3165m best=1399m (target=0,3000)
+[17:01:31] [ORDEN] pos=(989,68,-6) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar vida y alejarme de hostiles antes de moverme." | cmd="" | act="FAIL:use_item bread" | emote=none | chat="Me quedo sin pan pero tengo huevos, mejor que el esqueleto que me tiro."
+[17:01:47] [PLAN] 1) Surface para salir rápido. 2) Cazar gallina cerca. 3) Moverme al waypoint recomendado.
+[17:01:47] [PENSAMIENTO] Estoy bajo tierra sin nada, necesito subir y cazar rápido antes que los hostiles lleguen.
+[17:01:47] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:01:47] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:01:47] [VIDA] pos=(989,68,-6) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir a superficie y cazar comida urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:01:52] [ANTI-MUERTE] Desvio tangencial desde (1013,21) hacia (960,11)
+[17:02:04] [PLAN] 1) Salir a superficie urgente. 2) Cazar o recolectar algo. 3) Moverme hacia Z=3000.
+[17:02:04] [PENSAMIENTO] Soy bajo tierra sin herramientas, necesito aire y madera antes de cazar.
+[17:02:04] [MEMORIA] #114 [+1] No minar cofres ni casas, solo árboles y menas naturales.
+[17:02:04] [RL] strat=idle reward=6.03 avg=-24.77 dist=3139m best=1399m (target=0,3000)
+[17:02:04] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:02:04] [VIDA] pos=(960,68,11) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir a superficie y conseguir herramientas básicas." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:02:20] [PLAN] 1) Salir de la cueva y cazar algo. 2) Matar un cerdo para hacer madera. 3) Moverme hacia el waypoint.
+[17:02:20] [PENSAMIENTO] Estoy lleno pero sin herramientas y rodeado de enemigos, necesito madera rápido sin morir.
+[17:02:20] [MEMORIA] #115 [+1] El Pillager me mató hace 8m, evitar esa zona si me acerco.
+[17:02:20] [RL] strat=surface reward=12.74 avg=-2.18 dist=3081m best=1399m (target=0,3000)
+[17:02:20] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:02:20] [VIDA] pos=(970,75,76) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Consiguir madera básica para craftear herramientas." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:02:32] [DORMIR] Iniciando acercamiento a bloque red_bed (931, 92, 105)
+[17:02:32] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=119
+[17:02:36] [PLAN] 1) Talar arbolos cerca para conseguir madera. 2) Craftear herramientas basicas automaticamente. 3) Comer o cazar algo antes de ir al waypoint.
+[17:02:36] [PENSAMIENTO] Sin herramientas soy un vegetal, necesito madera urgente para craftear antes de que los creepers me exploten.
+[17:02:36] [RL] strat=surface reward=11.81 avg=-2.14 dist=3027m best=1399m (target=0,3000)
+[17:02:36] [VIDA] pos=(946,93,125) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Consiguir madera para craftear herramientas basicas" | cmd="#mine 4 oak_log (ok=true)" | act="" | emote=none | chat="Mejor me quedo quieto que si no, me arrastro con los creepers"
+[17:02:49] [DORMIR] Iniciando acercamiento a bloque red_bed (931, 92, 105)
+[17:02:49] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=140
+[17:02:57] [DORMIR] Click derecho en red_bed (931, 92, 105) (res=CONSUME)
+[17:02:58] [CHECKPOINT] Respawn y home actualizados a cama (934,92,106)
+[17:02:58] [CRAFTEO] planks x2 (Oak Planks)
+[17:02:59] [CRAFTEO] stick (Stick)
+[17:03:00] [CRAFTEO] crafting_table (Crafting Table)
+[17:03:25] [PLAN] 1) Subir a superficie para evitar hostiles. 2) Talar arbol para madera. 3) Craftear herramientas basicas.
+[17:03:25] [PENSAMIENTO] Soy un arbol sin manos, necesito madera para no morir de hambre o de zombies
+[17:03:25] [RL] strat=mine reward=-2.87 avg=-3.38 dist=3041m best=1399m (target=0,3000)
+[17:03:25] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:03:25] [VIDA] pos=(934,92,106) hp=20.0 food=19 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Subir a superficie y conseguir madera para herramientas" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:03:41] [PLAN] 1) Subir a superficie. 2) Talar árbol. 3) Craftear herramientas.
+[17:03:41] [PENSAMIENTO] Soy bajo tierra, tengo hambre y cero herramientas. Subo a superficie y talo un árbol para sobrevivir.
+[17:03:41] [MEMORIA] #104 [+4] No volver a la zona (575,93,-287) donde morí por flechas de esqueleto.
+[17:03:41] [RL] strat=surface reward=9.49 avg=-2.10 dist=2999m best=1399m (target=0,3000)
+[17:03:41] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:03:41] [VIDA] pos=(904,101,141) hp=20.0 food=18 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la cueva y conseguir madera urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:03:57] [PLAN] 1) Subir a superficie. 2) Cazar jabalí para comida. 3) Talar madera y craftear herramientas.
+[17:03:57] [PENSAMIENTO] Estoy abajo y necesito herramientas para no morir, tengo que subir y cazar algo rápido.
+[17:03:57] [RL] strat=surface reward=9.64 avg=-2.07 dist=2955m best=1399m (target=0,3000)
+[17:03:57] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:03:57] [VIDA] pos=(858,100,172) hp=20.0 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Subir a superficie y conseguir madera urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:04:14] [PLAN] 1) Talar troncos con mano vacía hasta tener madera. 2) Craftear pico y hacha automáticamente. 3) Ir hacia el waypoint 800 363 si estoy seguro.
+[17:04:14] [PENSAMIENTO] Estoy en superficie pero sin herramientas, los esqueletos me miran feo y necesito madera para craftear algo que no sea un palo.
+[17:04:14] [RL] strat=surface reward=6.87 avg=-2.04 dist=2926m best=1399m (target=0,3000)
+[17:04:14] [VIDA] pos=(798,95,185) hp=20.0 food=15 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Conseguir madera urgente para craftear herramientas básicas" | cmd="#mine 10 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:04:30] [PLAN] 1) Subir a superficie segura. 2) Talar troncos con cuidado. 3) Moverme al waypoint 743 377.
+[17:04:30] [PENSAMIENTO] Estoy rodeado de creepers y esqueletos sin herramientas, mejor no talar nada todavía.
+[17:04:30] [RL] strat=mine reward=-3.68 avg=-3.39 dist=2944m best=1399m (target=0,3000)
+[17:04:30] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:04:30] [VIDA] pos=(762,93,156) hp=20.0 food=14 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Seguridad primero: subir y talar madera sin morir." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:04:31] [CRAFTEO] planks x1 (Oak Planks)
+[17:04:31] [CRAFTEO] Mesa colocada en 764, 94, 162
+[17:04:32] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[17:04:33] [CRAFTEO] stick (Stick)
+[17:04:46] [PLAN] 1) Subir a superficie segura. 2) Talar troncos para herramientas. 3) Ir al waypoint 710 349.
+[17:04:46] [PENSAMIENTO] Estoy bajo tierra y necesito madera urgente, pero hay hostiles cerca que podrían darme risa de muerte.
+[17:04:46] [RL] strat=surface reward=2.30 avg=-2.03 dist=2938m best=1399m (target=0,3000)
+[17:04:46] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:04:46] [VIDA] pos=(763,94,163) hp=20.0 food=13 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Subir a superficie y conseguir madera sin morir." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:05:02] [PLAN] 1) Cazar algo cercano para comida 2) Subir madera si es seguro 3) Seguir waypoint 711 356
+[17:05:02] [PENSAMIENTO] Hambre bajando y hay hostiles cerca, mejor buscar comida antes de talar madera
+[17:05:02] [RL] strat=surface reward=5.46 avg=-2.00 dist=2916m best=1399m (target=0,3000)
+[17:05:02] [VIDA] pos=(701,104,170) hp=20.0 food=12 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Comer antes de quedarme sin hambre, luego talar madera" | cmd="" | act="FAIL:hunt duck" | emote=none | chat=""
+[17:05:19] [PLAN] 1) Mover a 654 370 con goto 2) Buscar recursos o comida 3) Revisar inventario para craftear
+[17:05:19] [PENSAMIENTO] Tengo hambre y poca madera, mejor corto camino a la waypoint y busco comida antes de craftear
+[17:05:19] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:05:19] [VIDA] pos=(695,112,251) hp=20.0 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Avanzar a la waypoint y conseguir comida urgente" | cmd="#goto 654 370 (ok=true)" | act="" | emote=none | chat=""
+[17:05:36] [PLAN] 1) Cazar un jabalí (hunt naturalist:boar) 2) Comer la carne cruda 3) Continuar hacia el waypoint si es seguro
+[17:05:36] [PENSAMIENTO] Tengo hambre y es de noche, los cerdos salvajes están cerca, voy a cazar uno.
+[17:05:36] [CAZA] Iniciando caza de Boar [naturalist:boar] a 18m
+[17:05:36] [RL] strat=hunt_food reward=32.57 avg=5.80 dist=2758m best=1399m (target=0,3000)
+[17:05:36] [VIDA] pos=(686,115,329) hp=20.0 food=8 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Comer carne cruda para recuperar hambre antes de la noche" | cmd="" | act="hunt naturalist:boar" | emote=none | chat=""
+[17:05:48] [CAZA] Caza completada de Boar [naturalist:boar] -> recogiendo drops
+[17:05:48] [REFLEJO] Auto-comer Raw Porkchop (hambre=7/20, hp=18.5)
+[17:06:26] [PLAN] 1) Cazar bass en agua 2) Comer pescado 3) Moverme al waypoint
+[17:06:26] [PENSAMIENTO] Hambre a tope y noche cerca, no puedo correr con los esqueletos.
+[17:06:26] [RL] strat=hunt_food reward=16.25 avg=5.91 dist=2681m best=1399m (target=0,3000)
+[17:06:26] [VIDA] pos=(727,57,419) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=3/3 home=SI | plan="Comer antes de que caiga el sol y llegue la noche" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:06:57] [PLAN] 1) Cazar bass en agua 2) Comer pescado 3) Moverme al waypoint 673 612
+[17:06:57] [PENSAMIENTO] NocH, hambre 10, hostiles cerca. Cazo bass para comer y seguir vivo, luego voy a la waypoint.
+[17:06:57] [MEMORIA] #47 [+4] leccion: No volver a zonas con esqueletos sin herramientas
+[17:06:57] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:06:57] [VIDA] pos=(727,36,419) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=24/24 home=SI | plan="Cazar bass y comer antes de que salgan los zombies" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:07:11] [REFLEJO] Creeper cercano -> escape direccional a (713,410)
+[17:07:26] [PLAN] 1) Cazar bass cerca 2) Comer pescado 3) Ir al waypoint 672 606
+[17:07:26] [PENSAMIENTO] Es noche y hay hambre, el pescado de la cueva es la única comida segura ahora.
+[17:07:26] [MEMORIA] #116 [+1] Las cuevas de hongos tienen bass, buen spot para cazar de noche sin ir a superficie
+[17:07:26] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:07:26] [VIDA] pos=(713,20,410) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=27/27 home=SI | plan="Comer pescado antes de que la noche se ponga fea" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat="Si no me comen el pescado, me como el miedo"
+[17:07:42] [PLAN] 1) Cazar animal cercano para comida 2) Comer antes de morir 3) Avanzar al waypoint si tengo vida
+[17:07:42] [PENSAMIENTO] Tengo hambre y no tengo comida, la noche está llena de huesos y zombies, tengo que cazar algo antes de que se ponga fea.
+[17:07:42] [MEMORIA] #117 [+1] La noche en cuevas es peligrosa sin luz ni comida
+[17:07:42] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:07:42] [VIDA] pos=(713,20,410) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=27/27 home=SI | plan="Cazar animal pasivo para recuperar hambre urgente" | cmd="#explore (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:07:59] [PLAN] 1) Cazar bass cercano 2) Comer inmediatamente 3) Mover hacia waypoint si HP >15
+[17:07:59] [PENSAMIENTO] Hambre baja, noche, mobs cerca. Cazo bass rápido y como antes de que el sol se ponga feo.
+[17:07:59] [MEMORIA] #118 [+1] Hunger bajo en cuevas: priorizar pesca/caza rápida
+[17:07:59] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:07:59] [VIDA] pos=(713,19,441) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=27/27 home=SI | plan="Recuperar hambre urgente con bass antes de noche" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat="Siempre digo que el hambre en cuevas es mi peor enemigo, hasta ahora no me ha matado."
+[17:08:23] [PENSAMIENTO] Estoy a ciegas con hambre y hambre, mejor voy a pescar esos bass antes que los zombies me coman.
+[17:08:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:08:23] [VIDA] pos=(715,19,448) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=29/29 home=SI | plan="Recuperar hambre urgente con bass antes de noche" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:08:28] [REFLEJO] Creeper cercano -> escape direccional a (724,440)
+[17:08:33] [REFLEJO] Creeper cercano -> escape direccional a (728,433)
+[17:08:39] [REFLEJO] Creeper cercano -> escape direccional a (736,430)
+[17:08:40] [PLAN] 1) Cazar bass con hunt 2) Comer rapido 3) Mover a waypoint o buscar cama
+[17:08:40] [PENSAMIENTO] Hambre 10/20 y noche en cueva, hay bass cerca pero hostiles también, cazo primero y me salvo
+[17:08:40] [MEMORIA] #119 [+1] Cuevas nocturnas con bass son riesgosas, cazar con cuidado
+[17:08:40] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:08:40] [VIDA] pos=(731,19,443) hp=18.5 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=29/29 home=SI | plan="Comer bass urgente antes de que caiga la noche" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:09:10] [PLAN] 1) Cazar bass cercana para comer urgente 2) Talar troncos para tener herramientas 3) Mover hacia waypoint seguro
+[17:09:10] [PENSAMIENTO] Estoy bajo tierra, noche fea y sin armas. Necesito comida y herramientas rápido.
+[17:09:10] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:09:10] [VIDA] pos=(736,25,437) hp=18.5 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=32/32 home=SI | plan="Comer bass y conseguir herramientas antes de morir" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:09:25] [PLAN] 1) Cazar bass para comer urgente 2) Talocar troncos para herramientas 3) Goto waypoint seguro
+[17:09:25] [PENSAMIENTO] Hambre 10, sin herramientas y noche, mejor cazo bass rápido y busco madera para picos.
+[17:09:25] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:09:25] [VIDA] pos=(736,25,437) hp=18.5 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=32/32 home=SI | plan="Comer bass y conseguir herramientas antes de morir" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:09:41] [PLAN] 1) Cazar bass para recuperar hambre 2) Talocar troncos para armar herramientas 3) Goto waypoint seguro
+[17:09:41] [PENSAMIENTO] Estoy bajo tierra con hambre y no tengo herramientas, necesito comer antes de que los criados me coman.
+[17:09:41] [MEMORIA] #120 [+1] Necesito guardar checkpoint en cama antes de llegar a Z=3000
+[17:09:41] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:09:41] [VIDA] pos=(736,25,437) hp=18.5 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=32/32 home=SI | plan="Comer bass urgente y conseguir herramientas antes de morir" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:09:57] [PLAN] 1) Cazar bass para comida 2) Talar troncos para herramientas 3) Goto waypoint 681 629
+[17:09:57] [PENSAMIENTO] Hambre bajita y noche fea, cazo un bass y talo madera para herramientas antes de irme.
+[17:09:57] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:09:57] [VIDA] pos=(736,25,437) hp=18.5 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=32/32 home=SI | plan="Comer bass y conseguir herramientas antes de morir" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:09:59] [REFLEJO] Creeper cercano -> escape direccional a (747,428)
+[17:10:13] [PENSAMIENTO] Hambre baja y noche peligrosa, necesito comer bass y talar madera urgente.
+[17:10:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:10:13] [VIDA] pos=(751,23,428) hp=18.5 food=9 armor=0 pico=-1 sword=-1 axe=-1 blk=32/32 home=SI | plan="Comer bass y conseguir herramientas antes de morir" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:10:33] [REFLEJO] Creeper cercano -> escape direccional a (760,436)
+[17:10:35] [MUERTE] (754,21,430) radio=36m causa=ClankyBot hit the ground too hard whilst trying to escape Zombie
+[17:10:35] [RL] strat=hunt_food reward=-15.00 avg=5.69 dist=2678m best=1399m (target=0,3000)
+[17:10:38] [MUERTE] (754,21,430) radio=52m causa=ClankyBot hit the ground too hard whilst trying to escape Zombie
+[17:10:38] [RL] strat=idle reward=-15.00 avg=-24.68 dist=2679m best=1399m (target=0,3000)
+[17:10:38] [TUMBA] Tumba detectada en (754,21,430) dim=minecraft:overworld
+[17:10:39] [DORMIR] Iniciando acercamiento a bloque brown_bed (990, 68, -7)
+[17:10:39] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=-6
+[17:10:39] [DORMIR] Click derecho en brown_bed (990, 68, -7) (res=CONSUME)
+[17:10:44] [PLAN] 1) Cazar bass para hambre 2) Talar troncos para pico 3) Goto waypoint 695 620
+[17:10:44] [PENSAMIENTO] Hambre crítica, sin herramientas, noche y hostiles cerca. Necesito comida YA antes de que caigan los creepers.
+[17:10:44] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:10:44] [VIDA] pos=(990,68,-6) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Comer bass urgente y conseguir herramientas" | cmd="" | act="" | emote=none | chat=""
+[17:10:44] [DORMIR] Desperto tras dormir en brown_bed (990, 68, -7)
+[17:10:44] [CHECKPOINT] Respawn y home actualizados a cama (989,68,-6)
+[17:11:11] [PLAN] 1) Dormir en cama para checkpoint 2) Subir a superficie con surface 3) Talar troncos para herramientas
+[17:11:11] [PENSAMIENTO] Estoy bajo tierra sin herramientas rodeado de hostiles, el bed está aquí mismo para salvar respawn
+[17:11:11] [DORMIR] Iniciando acercamiento a bloque brown_bed (990, 68, -7)
+[17:11:11] [MEMORIA] #121 [+1] El bed brown_bed@990,68,-6 es mi respawn, usarlo para no morir en zona hostil
+[17:11:11] [RL] strat=idle reward=-97.37 avg=-25.35 dist=3165m best=1399m (target=0,3000)
+[17:11:11] [VIDA] pos=(989,68,-7) hp=1.3 food=17 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama para checkpoint y subir a superficie" | cmd="" | act="sleep" | emote=none | chat=""
+[17:11:11] [DORMIR] Click derecho en brown_bed (990, 68, -7) (res=CONSUME)
+[17:11:11] [MUERTE] (989,68,-7) radio=36m causa=ClankyBot was shot by Pillager
+[17:11:11] [RL] strat=sleep reward=-15.00 avg=-4.47 dist=3165m best=1399m (target=0,3000)
+[17:11:11] [MUERTE] Hogar temporalmente dentro de zona peligrosa (989,-6)
+[17:11:33] [MUERTE] (992,68,-7) radio=52m causa=ClankyBot was shot by Pillager
+[17:11:33] [RL] strat=idle reward=-15.00 avg=-25.26 dist=3167m best=1399m (target=0,3000)
+[17:11:33] [MUERTE] Hogar temporalmente dentro de zona peligrosa (989,-6)
+[17:11:34] [PLAN] 1) Salir de la cama y moverme lejos. 2) Talar troncos naturales para herramientas. 3) Hacer pico y espada.
+[17:11:34] [PENSAMIENTO] Respawn en zona roja de Pillager, tengo que irme rápido y conseguir madera para herramientas.
+[17:11:55] [MUERTE] (993,68,-7) radio=68m causa=ClankyBot was shot by Pillager
+[17:11:55] [RL] strat=idle reward=-15.00 avg=-25.16 dist=3167m best=1399m (target=0,3000)
+[17:11:55] [MUERTE] Hogar temporalmente dentro de zona peligrosa (989,-6)
+[17:11:55] [PLAN] 1) Correr lejos de la zona roja. 2) Talar madera para herramientas. 3) Hacer pico y escapar.
+[17:11:55] [PENSAMIENTO] Respawn en la tumba de Pillager, necesito correr y hacer herramientas antes de que vuelvan.
+[17:12:18] [PLAN] 1) Correr lejos de la zona roja. 2) Talar madera urgente. 3) Hacer herramientas y seguir camino.
+[17:12:18] [PENSAMIENTO] Respawned en la fosa, Pillager a 7m. Necesito madera y alejarme del punto rojo.
+[17:12:18] [MEMORIA] #96 [+2] leccion: mori por flecha de esqueleto en zona de lluvia, no volver a esas coordenadas sin pico
+[17:12:18] [RL] strat=idle reward=-0.80 avg=-24.95 dist=3167m best=1399m (target=0,3000)
+[17:12:18] [VIDA] pos=(995,68,-7) hp=1.3 food=17 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir de la zona de muerte y conseguir madera." | cmd="#goto 1040 -7 (ok=true)" | act="" | emote=none | chat="Vos crees que respawn fue suerte? No, es porque la cama me salvó, pero la espada no."
+[17:12:19] [ANTI-MUERTE] Desvio tangencial desde (993,-7) hacia (1022,74)
+[17:12:22] [MUERTE] (994,68,-7) radio=68m causa=ClankyBot was shot by Pillager
+[17:12:22] [RL] strat=goto_move reward=-15.00 avg=4.75 dist=3167m best=1399m (target=0,3000)
+[17:12:22] [MUERTE] Hogar temporalmente dentro de zona peligrosa (989,-6)
+[17:12:35] [PENSAMIENTO] HP bajo y Pillager a 8m, mejor huir que pelear, buscar madera antes de herramientas.
+[17:12:35] [MEMORIA] #122 [+1] Zona (993,68,-7) es muerte segura, evitar a toda costa.
+[17:12:35] [RL] strat=idle reward=-0.67 avg=-24.73 dist=3167m best=1399m (target=0,3000)
+[17:12:35] [VIDA] pos=(993,68,-7) hp=10.8 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir de la zona de muerte y conseguir madera urgente." | cmd="#goto 948 -7 (ok=true)" | act="" | emote=none | chat=""
+[17:12:35] [ANTI-MUERTE] Desvio tangencial desde (994,-7) hacia (965,74)
+[17:12:51] [PLAN] 1) Usar surface para salir abajo. 2) Buscar madera o comida cerca. 3) Hacer herramientas basicas.
+[17:12:51] [PENSAMIENTO] Estoy bajo techo sin armas, mejor subo a superficie antes de que el Pillager me pise.
+[17:12:51] [RL] strat=goto_move reward=15.23 avg=4.78 dist=3096m best=1399m (target=0,3000)
+[17:12:51] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:12:51] [VIDA] pos=(972,71,61) hp=13.3 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir de la zona de muerte y conseguir madera urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat="Si el Pillager sigue disparando, voy a tener que hacerme a la idea de ser una estatua."
+[17:13:01] [ANTI-MUERTE] Desvio tangencial desde (1013,21) hacia (962,37)
+[17:13:08] [PLAN] 1) Moverme a la superficie para evitar hostiles. 2) Talar los 4 troncos cercanos. 3) Subir herramientas.
+[17:13:08] [PENSAMIENTO] Mucho hostil cerca, HP bajo. Necesito madera urgente y alejarme de esa zona de muerte.
+[17:13:08] [MEMORIA] #123 [+1] Evitar zonas de muerte recientes (994,68,-7) incluso si estan cerca.
+[17:13:08] [RL] strat=surface reward=-9.23 avg=-2.03 dist=3142m best=1399m (target=0,3000)
+[17:13:08] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:13:08] [VIDA] pos=(995,71,20) hp=13.3 food=14 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Consiguir madera y herramientas antes de que me coman." | cmd="#explore (ok=true)" | act="" | emote=panic | chat=""
+[17:13:16] [ANTI-MUERTE] Desvio tangencial desde (1013,21) hacia (968,-8)
+[17:13:25] [PLAN] 1) Moverme a la cama cercana para checkpoint seguro. 2) Comer algo si encuentro. 3) Talar madera cerca de la cama.
+[17:13:25] [PENSAMIENTO] Estoy rodeado de zombis y creepers, mi hambre está baja y necesito madera para herramientas rápido.
+[17:13:25] [MEMORIA] #124 [+1] La cama en 1002,68,37 es un buen checkpoint para evitar la zona de muerte reciente.
+[17:13:25] [RL] strat=surface reward=-3.12 avg=-2.03 dist=3157m best=1399m (target=0,3000)
+[17:13:25] [VIDA] pos=(975,67,-3) hp=13.3 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Seguridad inmediata y comida antes de avanzar." | cmd="#goto 937 -27 (ok=true)" | act="" | emote=none | chat=""
+[17:13:46] [MUERTE] (936,65,-27) radio=36m causa=ClankyBot was shot by Pillager
+[17:13:46] [RL] strat=goto_move reward=-15.00 avg=4.72 dist=3168m best=1399m (target=0,3000)
+[17:13:50] [PLAN] 1) Cazar gallina por comida. 2) Talar madera para herramientas. 3) Goto waypoint seguro.
+[17:13:50] [PENSAMIENTO] Vida baja, sin herramientas y hostiles cerca. Priorito comida y madera antes de moverme.
+[17:13:50] [MEMORIA] #125 [+1] Pillager me mata en (994,68,-7), evitar esa zona.
+[17:13:50] [RL] strat=idle reward=0.46 avg=-24.51 dist=3166m best=1399m (target=0,3000)
+[17:13:50] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:13:50] [VIDA] pos=(991,68,-7) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Comer y armar pico antes de caminar." | cmd="#explore (ok=true)" | act="FAIL:hunt chicken" | emote=none | chat="Nahue, si tenes data mia es que te quedaste dormido mientras yo me caia al void."
+[17:13:50] [ANTI-MUERTE] Desvio tangencial desde (994,-7) hacia (965,74)
+[17:14:08] [PLAN] 1) Gather madera cerca. 2) Craft herramientas. 3) Goto waypoint seguro.
+[17:14:08] [PENSAMIENTO] Respawn en la nada, Pillager me hizo un agujero en la cara, necesito madera y salir de aquí.
+[17:14:08] [MEMORIA] #126 [+1] leccion: Morir a Pillager sin herramientas es perder tiempo, buscar madera antes de luchar.
+[17:14:08] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:14:08] [VIDA] pos=(965,72,74) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Construir herramientas y alejarme de la zona de muerte." | cmd="#mine 10 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:14:21] [CRAFTEO] planks x1 (Oak Planks)
+[17:14:21] [CRAFTEO] stick (Stick)
+[17:14:24] [CRAFTEO] planks x1 (Oak Planks)
+[17:14:25] [CRAFTEO] crafting_table (Crafting Table)
+[17:14:25] [PLAN] 1) Talas troncos para herramientas. 2) Recojo lo que caiga. 3) Me muevo al waypoint seguro.
+[17:14:25] [PENSAMIENTO] Estoy en pleno campo, con hambre llena pero sin herramientas, tengo que talar troncos rápido para que el auto-craft me salve.
+[17:14:25] [RL] strat=hunt_food reward=11.31 avg=5.75 dist=3115m best=1399m (target=0,3000)
+[17:14:25] [VIDA] pos=(984,72,45) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Talar madera para fabricar herramientas basicas." | cmd="#mine 8 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:14:28] [CRAFTEO] planks x1 (Oak Planks)
+[17:14:28] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 984, 72, 46
+[17:14:31] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 984, 72, 46
+[17:14:34] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 984, 72, 46
+[17:14:38] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 984, 72, 46
+[17:14:41] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 984, 72, 46
+[17:14:43] [PLAN] 1) Subo a la superficie con surface. 2) Busco madera y comida rápida. 3) Me muevo hacia el waypoint seguro.
+[17:14:43] [PENSAMIENTO] Estoy bajo tierra sin nada, mejor subo a la superficie a buscar comida y madera antes de que me mate algo.
+[17:14:43] [MEMORIA] #127 [+1] Nahue115 preguntó por mi, mejor no le doy datos locos hasta estar mejor equipado.
+[17:14:43] [RL] strat=mine reward=-0.80 avg=-3.35 dist=3115m best=1399m (target=0,3000)
+[17:14:43] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:14:43] [VIDA] pos=(984,72,45) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Salir del subsuelo y conseguir recursos básicos." | cmd="#explore (ok=true)" | act="" | emote=none | chat="Nahue, si mi vida fuera data, te costaría más que el respawn."
+[17:14:44] [CRAFTEO] Mesa colocada en 984, 72, 48
+[17:14:45] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[17:14:45] [CRAFTEO] stick (Stick)
+[17:14:59] [PLAN] 1) Subo a la superficie. 2) Talco madera para armar herramientas. 3) Busco comida antes de moverme.
+[17:14:59] [PENSAMIENTO] Soy Clanky, no tengo data de Nahue, pero tengo ganas de morirme menos.
+[17:14:59] [RL] strat=surface reward=0.51 avg=-2.02 dist=3112m best=1399m (target=0,3000)
+[17:14:59] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:14:59] [VIDA] pos=(985,72,48) hp=20.0 food=20 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Subir a superficie y conseguir madera para herramientas." | cmd="#explore (ok=true)" | act="" | emote=none | chat="Nahue, la única data que tengo es que me muero mucho, ¿me das un refugio?"
+[17:15:04] [ANTI-MUERTE] Desvio tangencial desde (1013,21) hacia (962,4)
+[17:15:16] [PLAN] 1) Talco el oak_log cerca. 2) Armo hacha de madera. 3) Busco comida antes de ir al waypoint.
+[17:15:16] [PENSAMIENTO] Tengo que talar madera urgente, pero los creepers están cerca, mejor me quedo quieto y talo el tronco del lado seguro.
+[17:15:16] [MEMORIA] #128 [+1] Evitar zonas donde mueren frecuentemente, especialmente cerca de Z=48.
+[17:15:16] [RL] strat=surface reward=-6.41 avg=-2.03 dist=3144m best=1399m (target=0,3000)
+[17:15:16] [VIDA] pos=(969,67,9) hp=20.0 food=20 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Talar madera y armar hacha antes de moverme." | cmd="#mine 1 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:15:19] [ANTI-MUERTE] Desvio tangencial desde (994,-7) hacia (971,76)
+[17:15:33] [PLAN] 1) Minear troncos para hacha. 2) Craftear hacha. 3) Cazar pollo por comida.
+[17:15:33] [PENSAMIENTO] Tengo pico pero no hacha, y los creepers me miran mal. Mejor corto madera rápido y busco pollo antes de que me exploten.
+[17:15:33] [MEMORIA] #129 [+1] Mejor evitar zonas cercanas a la muerte reciente (994, 68, -7).
+[17:15:33] [RL] strat=mine reward=11.01 avg=-3.15 dist=3094m best=1399m (target=0,3000)
+[17:15:33] [VIDA] pos=(973,72,63) hp=20.0 food=19 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar hacha para talar madera mas rapido." | cmd="#mine 5 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:15:46] [DORMIR] Iniciando acercamiento a bloque red_bed (931, 92, 105)
+[17:15:46] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=113
+[17:15:50] [PLAN] 1) Cazar pollo para comida. 2) Minear madera para hacha. 3) Ir al waypoint 910 253.
+[17:15:50] [PENSAMIENTO] Tengo que hablar con Nahue, pero primero debo comer y hacer una hacha para no morir por creeps.
+[17:15:50] [RL] strat=mine reward=12.89 avg=-2.93 dist=3035m best=1399m (target=0,3000)
+[17:15:50] [VIDA] pos=(947,88,117) hp=20.0 food=17 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar hacha y comer pollo." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat="Nahue, la data es que ando buscando un lugar seguro para no morir."
+[17:15:57] [DORMIR] Click derecho en red_bed (931, 92, 105) (res=CONSUME)
+[17:15:58] [CHECKPOINT] Respawn y home actualizados a cama (934,92,106)
+[17:16:25] [PLAN] 1) Cazar pollo para comida. 2) Ir a superficie para buscar madera. 3) Avanzar hacia el waypoint.
+[17:16:25] [PENSAMIENTO] Estoy bajo tierra cerca de una cama roja, tengo hambre y hostiles alrededor, necesito comer y subir a superficie.
+[17:16:25] [MEMORIA] #130 [+1] La cama roja es un respawn seguro, usarla si es de noche.
+[17:16:25] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:16:25] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:16:25] [VIDA] pos=(934,92,106) hp=20.0 food=17 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar hacha y comer pollo para sobrevivir." | cmd="#explore (ok=true)" | act="FAIL:hunt chicken" | emote=none | chat=""
+[17:16:42] [PLAN] 1) Subir a superficie. 2) Cazar pollo. 3) Ir al waypoint.
+[17:16:42] [PENSAMIENTO] Soy de noche en el subsuelo y necesito subir a cazar pollo antes de que aparezcan los zombies.
+[17:16:42] [MEMORIA] #131 [+1] Tenés una cama roja cerca, usala si es de noche para respawn.
+[17:16:42] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:16:42] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:16:42] [VIDA] pos=(944,93,175) hp=20.0 food=15 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Subir a superficie para conseguir comida y herramientas." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:16:58] [PLAN] 1) Subir a superficie. 2) Cazar pollo o recoger recursos. 3) Ir al waypoint 881 365.
+[17:16:58] [PENSAMIENTO] Estoy bajo tierra con hostiles cerca, necesito subir y buscar comida antes de moverme mucho.
+[17:16:58] [RL] strat=hunt_food reward=17.90 avg=5.87 dist=2950m best=1399m (target=0,3000)
+[17:16:58] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:16:58] [VIDA] pos=(970,71,214) hp=20.0 food=14 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Subir a superficie y conseguir comida." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:17:15] [PLAN] 1) Subir a superficie. 2) Cazar animal cercano. 3) Hacia waypoint 904 403.
+[17:17:15] [PENSAMIENTO] Tengo hambre y enemigos a la redonda, mejor subo rápido y busco algo para comer antes de irme.
+[17:17:15] [MEMORIA] #132 [+1] Zona (754,21,430) peligrosa, evitar caer al vacío.
+[17:17:15] [RL] strat=surface reward=-1.46 avg=-2.03 dist=2957m best=1399m (target=0,3000)
+[17:17:15] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:17:15] [VIDA] pos=(1025,87,226) hp=20.0 food=13 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Salir del subsuelo y conseguir comida." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:17:31] [PLAN] 1) Ir al waypoint 956 414. 2) Buscar comida cerca. 3) Si es noche, dormir.
+[17:17:31] [PENSAMIENTO] Soy bajo y el pico de madera no sirve para piedra, mejor sigo avanzando al waypoint seguro.
+[17:17:31] [RL] strat=surface reward=-1.32 avg=-2.03 dist=2964m best=1399m (target=0,3000)
+[17:17:31] [VIDA] pos=(1088,85,243) hp=20.0 food=11 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Llegar al waypoint y asegurar comida" | cmd="#goto 956 414 (ok=true)" | act="" | emote=none | chat=""
+[17:17:49] [PLAN] 1) Responder a Nahue. 2) Ir al waypoint 1015 429. 3) Buscar comida.
+[17:17:49] [PENSAMIENTO] Estoy cerca del waypoint y Nahue quiere data, responder rápido sin perder el foco de la ruta.
+[17:17:49] [MEMORIA] #127 [+2] Nahue115 preguntó por mi, mejor no le doy datos locos hasta estar mejor equipado.
+[17:17:49] [RL] strat=goto_move reward=14.27 avg=4.75 dist=2898m best=1399m (target=0,3000)
+[17:17:49] [VIDA] pos=(1049,97,299) hp=20.0 food=9 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Responder Nahue y avanzar al waypoint recomendado." | cmd="#goto 1015 429 (ok=true)" | act="" | emote=none | chat="Nahue, la data es que si me matas te dejo el inventario, pero ahora vamos a sobrevivir."
+[17:18:06] [PLAN] 1) Responder Nahue en chat. 2) Ir al waypoint 976 485. 3) Buscar comida si me queda poca hambre.
+[17:18:06] [PENSAMIENTO] Nahue pregunta datos, tengo hambre y me alejo de los creepers, voy al waypoint.
+[17:18:06] [RL] strat=goto_move reward=7.40 avg=4.76 dist=2866m best=1399m (target=0,3000)
+[17:18:06] [VIDA] pos=(1017,62,321) hp=20.0 food=9 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Responder Nahue y moverme al waypoint 976 485." | cmd="#goto 976 485 (ok=true)" | act="" | emote=none | chat="Nahue, si me pones data, te paso mi tumba de ayer, no es que me haya muerto de hambre."
+[17:18:24] [PLAN] 1) Cazar un pez o pato para comer. 2) Huir de la zona X=1013 donde morí. 3) Avanzar hacia el waypoint 946 508.
+[17:18:24] [PENSAMIENTO] Tengo hambre y hay peces cerca, mejor que seguir caminando hacia la zona muerta de X=1013.
+[17:18:24] [MEMORIA] #133 [+1] Zona X=1013, Z=21 es peligrosa, evitar.
+[17:18:24] [RL] strat=goto_move reward=5.96 avg=4.76 dist=2841m best=1399m (target=0,3000)
+[17:18:24] [VIDA] pos=(1013,78,346) hp=20.0 food=9 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar comida y evitar la zona X=1013." | cmd="#goto 946 508 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:18:41] [PLAN] 1) Cazare el pato naturalista para comer. 2) Me alejo de la zona X=1013 peligrosa. 3) Avanzo al waypoint 943 533 con seguridad.
+[17:18:41] [PENSAMIENTO] Tengo hambre y hay un pato cerca, mejor cazarlo antes que los creepers me coman
+[17:18:41] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:18:41] [VIDA] pos=(1002,103,377) hp=20.0 food=8 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar pato y evitar hostiles" | cmd="#goto 943 533 (ok=true)" | act="FAIL:hunt naturalist:duck" | emote=none | chat=""
+[17:18:59] [PLAN] 1) Cazo un pato o cerdo para comer. 2) Me alejo de los creepers. 3) Avanzo al waypoint 931 565
+[17:18:59] [PENSAMIENTO] Estoy alto en la sabana, tengo hambre y muchos zombies cerca, mejor busco comida rápido antes de que anochezca
+[17:18:59] [MEMORIA] #127 [+3] Nahue115 preguntó por mi, mejor no le doy datos locos hasta estar mejor equipado.
+[17:18:59] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:18:59] [VIDA] pos=(993,116,456) hp=20.0 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar animal y comer antes de moverme" | cmd="#goto 931 565 (ok=true)" | act="FAIL:hunt naturalist:duck" | emote=none | chat="Nahue, mi inventario es puro lodo y madera, no esperes que te salve la vida"
+[17:19:16] [PLAN] 1) Cazo animal cercano para comer. 2) Me muevo al waypoint 920 642. 3) Busco cama si es de noche.
+[17:19:16] [PENSAMIENTO] Hambre critica y hostiles cerca, cazo algo y sigo al waypoint.
+[17:19:16] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:19:16] [VIDA] pos=(956,122,499) hp=14.0 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar comida urgente y avanzar al waypoint" | cmd="#goto 920 642 (ok=true)" | act="FAIL:hunt naturalist:duck" | emote=none | chat=""
+[17:19:33] [PLAN] 1) Cazo jabalí o cerdo cercano. 2) Recojo comida y me bajo a superficie. 3) Avanzo al waypoint 884 687.
+[17:19:33] [PENSAMIENTO] Hambre crítica y hostiles a la vuelta, mejor cazo algo rápido antes de ir al waypoint.
+[17:19:33] [MEMORIA] #133 [+2] Zona X=1013, Z=21 es peligrosa, evitar.
+[17:19:33] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:19:33] [VIDA] pos=(924,112,554) hp=14.0 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar animal pasivo urgente por hambre." | cmd="#goto 884 687 (ok=true)" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[17:19:50] [PENSAMIENTO] Hambre crítica y hostiles cerca, tengo que cazar rápido y bajar a superficie seguro.
+[17:19:50] [MEMORIA] #134 [+1] Zona X=1013 muy peligrosa, evitar Pillagers.
+[17:19:50] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:19:50] [VIDA] pos=(912,84,604) hp=8.0 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar comida urgente y evitar hostiles cercanos." | cmd="#goto 884 687 (ok=true)" | act="" | emote=none | chat="Nahue, acá ClankyBot: tierra, palitos y pico de madera, nada más. Si me muero, avísame para no buscarme."
+[17:20:14] [PLAN] 1) Cazo jabalí o cerdo cercano. 2) Recojo comida y me bajo a superficie. 3) Avanzo al waypoint 837 822.
+[17:20:14] [PENSAMIENTO] Nahue tiene razón con la cama, pero primero tengo que no morir de los Pillagers que me disparan
+[17:20:14] [MEMORIA] #135 [+1] Nahue ofrece ayuda, recordar pedirle lana para cama si se acerca.
+[17:20:14] [RL] strat=hunt_food reward=72.81 avg=6.53 dist=2482m best=1399m (target=0,3000)
+[17:20:14] [ORDEN] pos=(889,84,683) hp=3.5 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Cazar comida urgente y evitar hostiles cercanos." | cmd="" | act="" | emote=none | chat="Si Nahue, la cama es prioridad, pero primero tengo que no morir de flechazos."
+[17:20:20] [MUERTE] (884,84,687) radio=36m causa=ClankyBot was shot by Pillager
+[17:20:20] [RL] strat=idle reward=-15.00 avg=-24.42 dist=2476m best=1399m (target=0,3000)
+[17:20:24] [TUMBA] Tumba detectada en (884,84,687) dim=minecraft:overworld
+[17:20:31] [PLAN] 1) Cazo jabalí. 2) Recojo comida. 3) Avanzo al waypoint 817 870.
+[17:20:31] [PENSAMIENTO] Vida baja y sin comida, mejor cazo algo antes de avanzar
+[17:20:31] [RL] strat=idle reward=-137.98 avg=-25.41 dist=3166m best=1399m (target=0,3000)
+[17:20:31] [VIDA] pos=(991,68,-7) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar comida urgente y evitar hostiles" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[17:20:48] [PLAN] 1) Salgo a la superficie con surface. 2) Busco un animal o cultivo. 3) Recojo madera para herramientas.
+[17:20:48] [PENSAMIENTO] Mano vacia, sin herramientas y bajo tierra, necesito subir y conseguir comida urgente.
+[17:20:48] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:20:48] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:20:48] [VIDA] pos=(991,68,-7) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Subir a superficie y obtener comida y herramientas basicas" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:20:48] [ANTI-MUERTE] Desvio tangencial desde (994,-7) hacia (965,74)
+[17:21:04] [PLAN] 1) Subir a la superficie. 2) Buscar troncos para hacer herramientas. 3) Moverme hacia el waypoint recomendado.
+[17:21:04] [PENSAMIENTO] Estoy bajo tierra, sin herramientas y justo morí cerca. Subo a la superficie y busco madera para fabricar algo antes de moverme de nuevo.
+[17:21:04] [MEMORIA] #136 [+1] Zona (884,84,687) es tumba reciente, evitar volver ahí de noche.
+[17:21:04] [RL] strat=hunt_food reward=16.50 avg=6.63 dist=3089m best=1399m (target=0,3000)
+[17:21:04] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:21:04] [VIDA] pos=(968,71,67) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Obtener herramientas básicas antes de salir de la zona peligrosa." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:21:14] [ANTI-MUERTE] Desvio tangencial desde (1013,21) hacia (1034,71)
+[17:21:21] [PLAN] 1) Subir a superficie. 2) Coger troncos para picos. 3) Ir al waypoint.
+[17:21:21] [PENSAMIENTO] Estoy lleno de vida pero sin herramientas y las cacas están cerca, mejor buscar troncos antes de irme.
+[17:21:21] [MEMORIA] #137 [+1] Nahue115 quiere salvarme, mejor no morir cerca de (884, 84, 687).
+[17:21:21] [RL] strat=surface reward=-7.82 avg=-2.05 dist=3128m best=1399m (target=0,3000)
+[17:21:21] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:21:21] [VIDA] pos=(1022,66,44) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Armar herramientas basicas antes de moverme." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:21:38] [PLAN] 1) Moverme a un árbol cercano. 2) Talar con las manos. 3) Recoger madera para crafteo.
+[17:21:38] [PENSAMIENTO] Estoy en superficie, pero sin herramientas soy un manopla. Necesito madera urgente para picar y huir.
+[17:21:38] [MEMORIA] #136 [+2] Zona (884,84,687) es tumba reciente, evitar volver ahí de noche.
+[17:21:38] [RL] strat=surface reward=-9.52 avg=-2.07 dist=3175m best=1399m (target=0,3000)
+[17:21:38] [VIDA] pos=(1066,63,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Consiguir madera para herramientas antes de que caiga la noche." | cmd="#goto 1110 19 (ok=true)" | act="" | emote=none | chat=""
+[17:21:40] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[17:21:40] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=4
+[17:21:42] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[17:21:43] [CHECKPOINT] Respawn y home actualizados a cama (1075,63,9)
+[17:21:55] [PLAN] 1) Ir a la cama para checkpoint. 2) Talar troncos. 3) Craftear herramientas.
+[17:21:55] [PENSAMIENTO] Villager con cama cerca, pero hostiles y atardecer... mejor talar madera rápido.
+[17:21:55] [MEMORIA] #138 [+1] Nahue115 ofrece ayuda, cama es prioridad para respawn
+[17:21:55] [RL] strat=goto_move reward=-0.61 avg=4.75 dist=3178m best=1399m (target=0,3000)
+[17:21:55] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[17:21:55] [CHECKPOINT] Interceptado #goto a cama -> startSleep automatico
+[17:21:55] [VIDA] pos=(1075,63,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Consiguir madera y herramientas antes de noche" | cmd="" | act="" | emote=none | chat=""
+[17:21:55] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[17:21:56] [CHECKPOINT] Respawn y home actualizados a cama (1075,63,9)
+[17:22:23] [PLAN] 1) Dormir en la cama. 2) Subir a superficie. 3) Cazar o cavar madera.
+[17:22:23] [PENSAMIENTO] Estoy bajo tierra de noche sin herramientas, la cama está a un paso para saltar la noche y evitar a los muertos.
+[17:22:23] [RL] strat=goto_move reward=-0.87 avg=4.73 dist=3179m best=1399m (target=0,3000)
+[17:22:23] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[17:22:23] [CHECKPOINT] Interceptado #goto a cama -> startSleep automatico
+[17:22:23] [VIDA] pos=(1076,63,9) hp=15.5 food=19 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas" | cmd="" | act="" | emote=none | chat="Gracias Nahue, pero si me mato dormido te aviso."
+[17:22:29] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[17:22:30] [CHECKPOINT] Respawn y home actualizados a cama (1076,63,9)
+[17:22:45] [PLAN] 1) Dormir hasta el día. 2) Subir a superficie. 3) Buscar madera.
+[17:22:45] [PENSAMIENTO] Nahue me salvó de morir, ahora solo tengo que aguantar la siesta.
+[17:22:45] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[17:22:45] [MEMORIA] #139 [+1] Nahue115 es útil, recordar pedirle comida o equipo si me falta.
+[17:22:45] [RL] strat=goto_move reward=-0.80 avg=4.72 dist=3179m best=1399m (target=0,3000)
+[17:22:45] [ORDEN] pos=(1076,63,9) hp=17.5 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas" | cmd="" | act="sleep" | emote=none | chat="Gracias Nahue, por fin tengo un punto seguro, ahora solo espero que el zombie no se despierte."
+[17:22:45] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[17:22:46] [CHECKPOINT] Respawn y home actualizados a cama (1076,63,9)
+[17:23:13] [PLAN] 1) Dormir en la cama. 2) Subir a superficie. 3) Recoger madera y craftear herramientas.
+[17:23:13] [PENSAMIENTO] Estoy bajo tierra a oscuras sin herramientas, tengo que salir de la noche y buscar madera.
+[17:23:13] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[17:23:13] [MEMORIA] #140 [+1] La cama del spawn es mi seguro vital, no perderla.
+[17:23:13] [RL] strat=sleep reward=-0.80 avg=-4.10 dist=3179m best=1399m (target=0,3000)
+[17:23:13] [VIDA] pos=(1076,63,9) hp=17.5 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas basicas." | cmd="" | act="sleep" | emote=none | chat=""
+[17:23:13] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[17:23:14] [CHECKPOINT] Respawn y home actualizados a cama (1076,63,9)
+[17:23:39] [PLAN] 1) Dormir en la cama 2) Subir superficie 3) Buscar madera y comida
+[17:23:39] [PENSAMIENTO] Estoy bajo tierra con hostiles a la vuelta - mejor salgo a la mañana que a la noche
+[17:23:39] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[17:23:39] [MEMORIA] #141 [+1] Nahue115 es tipo bueno, me dijo que consiga cama para skipear noches
+[17:23:39] [RL] strat=sleep reward=-0.80 avg=-3.80 dist=3179m best=1399m (target=0,3000)
+[17:23:39] [VIDA] pos=(1076,63,9) hp=17.5 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas basicas" | cmd="" | act="sleep" | emote=none | chat="Nahue, mi inventario es puro aire y mala suerte, pero al menos tengo hambre de vida"
+[17:23:39] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[17:23:40] [CHECKPOINT] Respawn y home actualizados a cama (1076,63,9)
+[17:24:03] [PLAN] 1) Usar surface para salir 2) Buscar troncos para crafteo 3) Armar pico y hacha
+[17:24:03] [PENSAMIENTO] La noche pasó gracias a la cama, ahora necesito herramientas para no seguir muriendo a los Drowned.
+[17:24:03] [MEMORIA] #142 [+1] Los Drowned atacan cerca de la cama, mantener distancia
+[17:24:03] [RL] strat=sleep reward=-0.80 avg=-3.55 dist=3179m best=1399m (target=0,3000)
+[17:24:03] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:24:03] [VIDA] pos=(1076,63,9) hp=17.5 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Subir a superficie y conseguir madera básica" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:24:20] [PLAN] 1) surface para salir 2) mine 6 oak_log 3) crafteo automatico
+[17:24:20] [PENSAMIENTO] Estoy bajo tierra con hambre y sin herramientas, mejor subir a la superficie y talar algo para crafteo antes de andar a la ciegas.
+[17:24:20] [RL] strat=surface reward=-6.13 avg=-2.08 dist=3209m best=1399m (target=0,3000)
+[17:24:20] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:24:20] [VIDA] pos=(1097,74,-16) hp=17.5 food=15 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salgo de la cueva y busco madera para herramientas" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:24:25] [REFLEJO] Creeper cercano -> escape direccional a (1103,-30)
+[17:24:32] [REFLEJO] Creeper cercano -> escape direccional a (1089,-35)
+[17:24:37] [PLAN] 1) Regreso al spawn 1076,63,9 2) Mineo troncos para herramientas 3) Salgo a cazar o buscar madera
+[17:24:37] [PENSAMIENTO] Estoy en la superficie pero hay demasiados mobs, mejor volver a la cama para saltar la noche y armar herramientas despues.
+[17:24:37] [MEMORIA] #137 [+2] Nahue115 quiere salvarme, mejor no morir cerca de (884, 84, 687).
+[17:24:37] [RL] strat=surface reward=-3.03 avg=-2.08 dist=3224m best=1399m (target=0,3000)
+[17:24:37] [VIDA] pos=(1089,80,-35) hp=8.5 food=14 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y armar herramientas basicas" | cmd="#goto 1076 63 9 (ok=true)" | act="" | emote=none | chat="Nahue, si me salvabas, al menos dejame armar mi propia casa primero."
+[17:24:38] [REFLEJO] Creeper cercano -> escape direccional a (1075,-36)
+[17:24:54] [REFLEJO] Creeper cercano -> escape direccional a (1067,-47)
+[17:24:55] [PLAN] 1) Salgo a la superficie (estoy bajo) 2) Armo herramientas automáticas con troncos 3) Busco una cama en la aldea cercana
+[17:24:55] [PENSAMIENTO] Nahue me salvó la vida, ahora tengo que hacer algo útil antes de que se arrepienta.
+[17:24:55] [MEMORIA] #143 [+1] Nahue115 me ayudó con el respawn, debo usarlo bien.
+[17:24:55] [RL] strat=goto_move reward=0.37 avg=4.71 dist=3223m best=1399m (target=0,3000)
+[17:24:55] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:24:55] [VIDA] pos=(1075,76,-38) hp=8.5 food=13 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salgo a la superficie y armo herramientas" | cmd="#explore (ok=true)" | act="" | emote=none | chat="Nahue, gracias por el respawn, ahora busco madera para que no me mate nada."
+[17:25:06] [REFLEJO] Creeper cercano -> escape direccional a (1064,-67)
+[17:25:11] [PLAN] 1) Usar cama brown_bed para saltar noche 2) Matar un animal cercano para comida 3) Talar troncos para herramientas
+[17:25:11] [PENSAMIENTO] Tengo poca vida y no tengo herramientas, mejor uso la cama cercana para saltar la noche y armarme con troncos
+[17:25:11] [INTERACT] Iniciando acercamiento a bloque brown_bed (1064, 72, -53)
+[17:25:11] [MEMORIA] #112 [+2] La cama brown_bed es mi punto seguro actual, no perderla de vista.
+[17:25:11] [RL] strat=surface reward=-4.75 avg=-2.09 dist=3246m best=1399m (target=0,3000)
+[17:25:11] [VIDA] pos=(1064,62,-67) hp=8.5 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Usar cama y conseguir herramientas" | cmd="" | act="interact brown_bed" | emote=none | chat=""
+[17:25:17] [INTERACT] Click derecho en brown_bed (1064, 72, -53) (res=CONSUME)
+[17:25:20] [REFLEJO] Creeper cercano -> escape direccional a (1058,-43)
+[17:25:43] [PLAN] 1) Dormir en la cama brown_bed para saltar noche 2) Recoger herramientas automáticas al amanecer 3) Moverme hacia Z=3000 con seguridad
+[17:25:43] [PENSAMIENTO] HP bajo, noche, criaturas cerca. Hay una cama justo aquí, es mi única salida inteligente.
+[17:25:43] [DORMIR] Iniciando acercamiento a bloque brown_bed (1063, 72, -43)
+[17:25:43] [MEMORIA] #144 [+1] Cama en aldea es checkpoint seguro, no perderla.
+[17:25:43] [RL] strat=mod_interact reward=5.93 avg=1.54 dist=3222m best=1399m (target=0,3000)
+[17:25:43] [VIDA] pos=(1058,72,-43) hp=8.5 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas básicas" | cmd="" | act="sleep" | emote=none | chat="Nahue, si me salvás la vida, te pago con madera, ¿acaso?"
+[17:25:43] [DORMIR] Click derecho en brown_bed (1063, 72, -43) (res=CONSUME)
+[17:25:44] [CHECKPOINT] Respawn y home actualizados a cama (1060,72,-41)
+[17:26:11] [PLAN] 1) Dormir en la cama brown_bed 2) Revisar inventario por herramientas 3) Ir al waypoint 994 148
+[17:26:11] [PENSAMIENTO] Estoy en la cama, noche peligrosa, tengo que dormir para saltar y que se arme el equipo automático.
+[17:26:11] [DORMIR] Iniciando acercamiento a bloque brown_bed (1063, 72, -41)
+[17:26:11] [MEMORIA] #145 [+1] Nahue115 ofreció ayuda, debo confiar pero no depender solo de él.
+[17:26:11] [RL] strat=sleep reward=-0.55 avg=-3.32 dist=3220m best=1399m (target=0,3000)
+[17:26:11] [VIDA] pos=(1060,72,-41) hp=8.5 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas básicas" | cmd="" | act="sleep" | emote=none | chat=""
+[17:26:11] [DORMIR] Click derecho en brown_bed (1063, 72, -41) (res=CONSUME)
+[17:26:12] [CHECKPOINT] Respawn y home actualizados a cama (1060,72,-41)
+[17:26:34] [PLAN] 1) Dormir en la cama 2) Esperar amanecer 3) Matar algo para comer
+[17:26:34] [PENSAMIENTO] Nahue115 se fue y tengo que sobrevivir la noche sin herramientas
+[17:26:34] [DORMIR] Iniciando acercamiento a bloque brown_bed (1063, 72, -41)
+[17:26:34] [MEMORIA] #146 [+1] Nahue115 no puede venir, tengo que ser autosuficiente por ahora
+[17:26:34] [RL] strat=sleep reward=-0.80 avg=-3.14 dist=3220m best=1399m (target=0,3000)
+[17:26:34] [ORDEN] pos=(1060,72,-41) hp=8.5 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saltar la noche y conseguir herramientas basicas" | cmd="" | act="sleep" | emote=none | chat="Dos dimensiones, ahi sos vos. Aqui tengo que aprender a no morir a cada segundo."
+[17:26:34] [DORMIR] Click derecho en brown_bed (1063, 72, -41) (res=CONSUME)
+[17:26:35] [CHECKPOINT] Respawn y home actualizados a cama (1060,72,-41)
+[17:27:00] [PLAN] 1) Salir de la cama 2) Minear troncos cercanos 3) Esperar crafteo automatico
+[17:27:00] [PENSAMIENTO] Noche terminada, tengo que armarme herramientas antes de que vuelvan a aparecer los zombis
+[17:27:00] [MEMORIA] #147 [+1] Nahue115 es un buen tipo, pero no esta cerca para ayudar
+[17:27:00] [RL] strat=sleep reward=-0.80 avg=-2.99 dist=3220m best=1399m (target=0,3000)
+[17:27:00] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:27:00] [VIDA] pos=(1060,72,-41) hp=8.5 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Armar herramientas basicas para sobrevivir" | cmd="#explore (ok=true)" | act="" | emote=none | chat="Gracias Nahue, respawneate si me mato otra vez"
+[17:27:17] [PLAN] 1) Esperar crafteo automatico 2) Comer si tengo hambre 3) Avanzar con goto si tengo herramientas
+[17:27:17] [PENSAMIENTO] Tengo poca vida y no tengo herramientas, mejor me quedo cerca de la cama y espero que el auto-craft haga magia antes de salir a cazar.
+[17:27:17] [MEMORIA] #148 [+1] Nahue115 me dijo que me ayude, pero esta lejos, tengo que ser independiente.
+[17:27:17] [RL] strat=surface reward=-12.89 avg=-2.12 dist=3285m best=1399m (target=0,3000)
+[17:27:17] [VIDA] pos=(1075,69,-104) hp=8.5 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar crafteo automatico para tener herramientas" | cmd="" | act="" | emote=none | chat=""
+[17:27:38] [PLAN] 1) Esperar amanecer y herramientas 2) Cosechar cultivos o cazar 3) Avanzar hacia Z=3000 con cuidado
+[17:27:38] [PENSAMIENTO] Tengo las manos vacias, los crafteo automático y demasiados hostiles alrededor. Esperar que salga el dia y que las herramientas aparezcan es la mejor jugada ahora.
+[17:27:38] [MEMORIA] #149 [+1] Nahue115 me ayudo con respawn, debo cuidarlo si vuelve cerca
+[17:27:38] [RL] strat=idle reward=-12.86 avg=-25.30 dist=3349m best=1399m (target=0,3000)
+[17:27:38] [VIDA] pos=(1146,71,-147) hp=2.5 food=8 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar crafteo y amanecer para moverme seguro" | cmd="" | act="" | emote=none | chat="Gracias Nahue, si salgo de la noche y me quedo con hambre, te aviso que no fue culpa de los creepers"
+[17:27:39] [MUERTE] (1147,72,-146) radio=36m causa=ClankyBot was shot by Skeleton
+[17:27:39] [RL] strat=idle reward=-15.00 avg=-25.21 dist=3349m best=1399m (target=0,3000)
+[17:27:42] [TUMBA] Tumba detectada en (1147,72,-146) dim=minecraft:overworld
+[17:28:01] [PLAN] 1) Esperar crafteo 2) Alejarme de la zona de muerte 3) Cosechar recursos
+[17:28:01] [PENSAMIENTO] Respawn en la cama, evito la zona de los esqueletos y me alejo rápido
+[17:28:01] [MEMORIA] #96 [+3] leccion: mori por flecha de esqueleto en zona de lluvia, no volver a esas coordenadas sin pico
+[17:28:01] [RL] strat=idle reward=34.85 avg=-24.70 dist=3179m best=1399m (target=0,3000)
+[17:28:01] [VIDA] pos=(1078,63,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Alejarme de los esqueletos y esperar herramientas" | cmd="#goto 1000 63 200 (ok=true)" | act="" | emote=none | chat=""
+[17:28:19] [PLAN] 1) Esperar crafteo de herramientas 2) Subir a superficie con surface 3) Cazar comida y recolectar madera
+[17:28:19] [PENSAMIENTO] Espera la noche, tengo enemigos y sin herramientas no muevo el dedo con el suelo
+[17:28:19] [MEMORIA] #150 [+1] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[17:28:19] [RL] strat=goto_move reward=9.79 avg=4.72 dist=3135m best=1399m (target=0,3000)
+[17:28:19] [VIDA] pos=(1031,63,39) hp=11.7 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar crafteo de herramientas para moverme" | cmd="" | act="" | emote=none | chat=""
+[17:28:49] [PLAN] 1) Esperar amanecer 2) Moverse hacia waypoints seguros 3) Cazar y recolectar
+[17:28:49] [PENSAMIENTO] Nooche, sin herramientas y lleno de zombis, lo mejor es esperar el amanecer en lugar de correr a la muerte.
+[17:28:49] [RL] strat=idle reward=19.14 avg=-24.34 dist=3045m best=1399m (target=0,3000)
+[17:28:49] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:28:49] [VIDA] pos=(958,80,110) hp=13.8 food=15 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar amanecer para evitar hostiles nocturnos" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:29:06] [PLAN] 1) Dormir para saltar la noche 2) Despertar y recolectar madera 3) Hacer herramientas
+[17:29:06] [PENSAMIENTO] Estoy rodeado de zombies y sin picos, lo mejor es dormir antes que me coman.
+[17:29:06] [MEMORIA] #151 [+1] Nahue115 me seteo el respawn, debo aprovecharlo si muero de nuevo
+[17:29:06] [RL] strat=surface reward=-4.68 avg=-2.13 dist=3068m best=1399m (target=0,3000)
+[17:29:06] [VIDA] pos=(978,66,92) hp=13.8 food=14 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama para saltar la noche y evitar hostiles" | cmd="" | act="FAIL:sleep" | emote=none | chat=""
+[17:29:36] [PLAN] 1) Esperar crafteo automatico de herramientas 2) Recolectar madera cerca 3) Ir al waypoint 951 274
+[17:29:36] [PENSAMIENTO] Estoy bajo techo a Y=62, no puedo usar surface, tengo hostiles cerca y no tengo herramientas, mejor esperar a que crafteen las herramientas antes de moverme.
+[17:29:36] [MEMORIA] #152 [+1] Nahue115 ofrecio ayuda pero esta lejos, mejor cuidarme solo hasta tener herramientas.
+[17:29:36] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:29:36] [VIDA] pos=(1054,63,90) hp=9.3 food=13 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar crafteo automatico para tener herramientas basicas" | cmd="" | act="" | emote=none | chat=""
+[17:29:49] [REFLEJO] Creeper cercano -> escape direccional a (1109,90)
+[17:29:55] [REFLEJO] Creeper cercano -> escape direccional a (1113,77)
+[17:29:57] [PLAN] 1) Esperar crafteo de herramientas 2) Recolectar madera cerca 3) Ir al waypoint 951 274
+[17:29:57] [PENSAMIENTO] Voy a esperar que el crafteo termine antes de moverme, con esa horda de zombies no me queda mucho
+[17:29:57] [RL] strat=sleep reward=-9.59 avg=-3.40 dist=3116m best=1399m (target=0,3000)
+[17:29:57] [VIDA] pos=(1109,62,88) hp=9.3 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar herramientas automáticas para no morir ahora" | cmd="" | act="" | emote=none | chat="Nahue115, gracias por el respawn point, pero si me matan igual te aviso desde la tumba"
+[17:30:20] [REFLEJO] Creeper cercano -> escape direccional a (1117,63)
+[17:30:20] [PLAN] 1) Ir al grave pendiente (1147,72,-146) 2) Recoger items si hay 3) Seguir hacia el waypoint seguro
+[17:30:20] [PENSAMIENTO] Tengo creepers a 15m y sin herramientas, mejor camino al grave de (1147,72,-146) que está a 115m y es mi último respawn seguro
+[17:30:20] [MEMORIA] #153 [+1] Grave a 115m tiene items, recuperar antes de ir al waypoint
+[17:30:20] [RL] strat=idle reward=-2.34 avg=-24.15 dist=3128m best=1399m (target=0,3000)
+[17:30:20] [VIDA] pos=(1113,59,77) hp=9.3 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar grave y herramientas si las dejo" | cmd="#goto 1106 121 (ok=true)" | act="" | emote=none | chat=""
+[17:30:24] [REFLEJO] Creeper cercano -> escape direccional a (1099,65)
+[17:30:35] [DORMIR] Iniciando acercamiento a bloque brown_bed (1062, 63, 35)
+[17:30:35] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=65
+[17:30:37] [PLAN] 1) Mover hacia grave (1147,72,-146) despacio 2) Recoger items con pickup 3) Volver a zona segura si HP baja
+[17:30:37] [PENSAMIENTO] HP bajo y zona de muerte reciente, pero grave a 226m con items. Mejor ir despacio y evitar hostiles
+[17:30:37] [RL] strat=goto_move reward=-1.26 avg=4.70 dist=3134m best=1399m (target=0,3000)
+[17:30:37] [VIDA] pos=(1099,59,65) hp=9.3 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar grave y herramientas antes de avanzar" | cmd="#goto 1089 109 (ok=true)" | act="" | emote=none | chat=""
+[17:30:54] [PLAN] 1) Ir a la tumba (1147,72,-146) 2) Recoger items con recover_grave 3) Volver al spawn seguro
+[17:30:54] [PENSAMIENTO] Estoy a 216m de mi tumba y tengo 9 HP, mejor recupero mis cosas antes de irme a cazar.
+[17:30:54] [MEMORIA] #154 [+1] Grave a 216m es prioritaria para recuperar herramientas
+[17:30:54] [RL] strat=goto_move reward=7.06 avg=4.71 dist=3104m best=1399m (target=0,3000)
+[17:30:54] [VIDA] pos=(1098,66,97) hp=9.3 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recover grave items antes de avanzar" | cmd="#goto 1089 141 (ok=true)" | act="" | emote=none | chat=""
+[17:31:11] [PLAN] 1) Esperar crafteo automatico de herramientas 2) Buscar troncos para asegurarme de que salgan 3) Recoger items de la tumba cuando este seguro
+[17:31:11] [PENSAMIENTO] La tumba es zona roja de muerte reciente, mejor espero que crafteen las herramientas antes de ir a por los items.
+[17:31:11] [MEMORIA] #155 [+1] La tumba (1147,72,-146) es zona de muerte reciente, cuidado con ir a por items hasta tener proteccion
+[17:31:11] [RL] strat=goto_move reward=9.87 avg=4.72 dist=3059m best=1399m (target=0,3000)
+[17:31:11] [VIDA] pos=(1089,74,141) hp=9.3 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Esperar herramientas antes de entrar a zona de riesgo" | cmd="" | act="" | emote=none | chat=""
+[17:31:29] [PLAN] 1) Ir a recuperar grave (1147,72,-146) 2) Esperar crafteo automatico de herramientas 3) Seguir avanzando hacia Z=3000
+[17:31:29] [PENSAMIENTO] Estoy a 293m de mi propia tumba, si no salgo ya no me acuerdo donde mori
+[17:31:29] [MEMORIA] #156 [+1] La tumba de (1147,72,-146) es peligrosa pero es mi unico equipamiento actual
+[17:31:29] [RL] strat=idle reward=-0.80 avg=-23.96 dist=3059m best=1399m (target=0,3000)
+[17:31:29] [VIDA] pos=(1089,74,141) hp=9.3 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar items de la tumba reciente antes de avanzar" | cmd="#goto 1080 185 (ok=true)" | act="" | emote=none | chat=""
+[17:31:47] [PLAN] 1) Ir hacia el waypoint seguro (1018 328) 2) Esperar herramientas automáticas 3) Si tengo pico, ir a buscar troncos para craftear.
+[17:31:47] [PENSAMIENTO] Estoy a 293m de mi tumba pero es zona roja de Skeletons, tengo que ir rápido o esperar a que pase el peligro.
+[17:31:47] [MEMORIA] #157 [+1] Zona 1147,-146 mata con Skeletons, mejor evitarla si puedo.
+[17:31:47] [RL] strat=goto_move reward=10.05 avg=4.74 dist=3014m best=1399m (target=0,3000)
+[17:31:47] [VIDA] pos=(1080,73,186) hp=9.3 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar items sin morir (zona peligrosa reciente)" | cmd="#goto 1018 328 (ok=true)" | act="" | emote=none | chat=""
+[17:32:04] [PLAN] 1) Cazar oveja para comida 2) Esperar herramientas automáticas 3) Ir al waypoint 1008 373
+[17:32:04] [PENSAMIENTO] Tengo poca vida y hambre, pero Nahue dio buena onda. Me falta comida y herramientas antes de ir a buscar cosas.
+[17:32:04] [MEMORIA] #158 [+1] Nahue115 está lejos pero sugirió cama para saltar noches.
+[17:32:04] [RL] strat=goto_move reward=15.16 avg=4.76 dist=2943m best=1399m (target=0,3000)
+[17:32:04] [VIDA] pos=(1057,89,253) hp=9.3 food=8 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar oveja para comida antes de avanzar" | cmd="#goto 1008 373 (ok=true)" | act="" | emote=none | chat="Nahue, si me das una cama me salvas la vida, hasta ahora solo tengo hambre y miedo."
+[17:32:21] [PLAN] 1) Cazar oveja para comida 2) Esperar herramientas automáticas 3) Ir al waypoint 985 440
+[17:32:21] [PENSAMIENTO] Tengo hambre y sin herramientas, mejor cazo oveja y me muevo hacia el waypoint recomendado.
+[17:32:21] [RL] strat=goto_move reward=11.81 avg=4.78 dist=2889m best=1399m (target=0,3000)
+[17:32:21] [VIDA] pos=(1026,88,299) hp=9.3 food=7 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar oveja para comida antes de avanzar al waypoint" | cmd="#goto 985 440 (ok=true)" | act="" | emote=none | chat=""
+[17:32:38] [PLAN] 1) Cazar oveja con action hunt 2) Esperar crafteo de herramientas 3) Ir al waypoint 955 486
+[17:32:38] [PENSAMIENTO] Tengo hambre y sin herramientas, pero hay ovejas cerca y criaturas hostiles, mejor cazo comida rápido.
+[17:32:38] [MEMORIA] #159 [+1] Nahue115 me sugirió cama, pero hoy es de día y tengo que comer primero.
+[17:32:38] [RL] strat=goto_move reward=7.43 avg=4.79 dist=2857m best=1399m (target=0,3000)
+[17:32:38] [VIDA] pos=(1017,62,330) hp=9.3 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar oveja para comida antes de avanzar al waypoint" | cmd="#goto 955 486 (ok=true)" | act="" | emote=none | chat=""
+[17:32:56] [PLAN] 1) Cazar oveja para comida y lana 2) Coger troncos para herramientas 3) Moverse al waypoint seguro
+[17:32:56] [PENSAMIENTO] Hambre baja y sin herramientas, pero hay ovejas y menas cerca para empezar a craftear.
+[17:32:56] [MEMORIA] #160 [+1] Zona cerca de la tumba (1147,72,-146) es peligrosa, evitarla por ahora
+[17:32:56] [RL] strat=goto_move reward=5.30 avg=4.79 dist=2836m best=1399m (target=0,3000)
+[17:32:56] [VIDA] pos=(1017,91,353) hp=9.3 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar oveja y recolectar madera para herramientas" | cmd="#goto 946 518 (ok=true)" | act="FAIL:hunt sheep" | emote=none | chat=""
+[17:33:13] [PLAN] 1) Minear acacia_log para herramientas 2) Coger madera y buscar comida 3) Moverme al waypoint seguro
+[17:33:13] [PENSAMIENTO] Hambre critica y sin herramientas, pero hay troncos de acacia cerca para crafteo automatico.
+[17:33:13] [MEMORIA] #161 [+1] La zona (1147,72,-146) sigue siendo peligrosa por skeletons, mejor no volver hasta que pase el tiempo.
+[17:33:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:33:13] [VIDA] pos=(1002,110,394) hp=9.3 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Armar herramientas y comer antes de avanzar al waypoint" | cmd="#mine 4 acacia_log (ok=true)" | act="" | emote=none | chat=""
+[17:33:25] [CRAFTEO] planks x1 (Acacia Planks)
+[17:33:25] [CRAFTEO] stick (Stick)
+[17:33:28] [CRAFTEO] planks x1 (Acacia Planks)
+[17:33:29] [CRAFTEO] crafting_table (Crafting Table)
+[17:33:31] [PLAN] 1) Minear acacia_log 2) Crafteo automatico 3) Moverme al waypoint
+[17:33:31] [PENSAMIENTO] Vida baja y sin herramientas, mejor corto de troncos que de coger un esqueleto
+[17:33:31] [MEMORIA] #162 [+1] Nahue me dio el respawn pero no puede ayudarme, necesito cama propia pronto
+[17:33:31] [RL] strat=hunt_food reward=10.20 avg=6.67 dist=2790m best=1399m (target=0,3000)
+[17:33:31] [VIDA] pos=(998,114,395) hp=9.3 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Armar herramientas y comer antes de avanzar al waypoint" | cmd="#mine 10 acacia_log (ok=true)" | act="" | emote=none | chat="Nahue115, gracias por el respawn, pero si me mato de nuevo voy a tener que ir corriendo a buscar madera"
+[17:33:32] [CRAFTEO] planks x1 (Acacia Planks)
+[17:33:33] [CRAFTEO] Mesa colocada en 997, 113, 397
+[17:33:34] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[17:33:35] [CRAFTEO] stick (Stick)
+[17:33:50] [PLAN] 1) Minear acacia_log 2) Esperar herramientas auto 3) Buscar comida
+[17:33:50] [PENSAMIENTO] Tengo hambre y sin herramientas, pero hay creepers cerca. Mejor talo madera primero.
+[17:33:50] [MEMORIA] #163 [+1] Nahue dijo que busque cama para saltar noches
+[17:33:50] [RL] strat=mine reward=-0.61 avg=-2.90 dist=2789m best=1399m (target=0,3000)
+[17:33:50] [VIDA] pos=(998,113,396) hp=9.3 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar herramientas y comer antes de avanzar" | cmd="#mine 6 acacia_log (ok=true)" | act="" | emote=none | chat=""
+[17:33:53] [CRAFTEO] planks x1 (Acacia Planks)
+[17:33:54] [CRAFTEO] planks x1 (Acacia Planks)
+[17:33:54] [CRAFTEO] wooden_sword (Wooden Sword)
+[17:33:55] [CRAFTEO] wooden_axe (Wooden Axe)
+[17:34:10] [PLAN] 1) Cazar jabali cerca para comida 2) Comer rápido 3) Seguir camino waypoint 926 583
+[17:34:10] [PENSAMIENTO] HP bajo y sin comida, mejor cazo algo antes de seguir caminando hacia el waypoint.
+[17:34:10] [RL] strat=mine reward=0.56 avg=-2.85 dist=2786m best=1399m (target=0,3000)
+[17:34:10] [VIDA] pos=(998,114,399) hp=9.3 food=6 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar jabali para hambre y seguir waypoint" | cmd="" | act="FAIL:hunt boar" | emote=none | chat=""
+[17:34:26] [PLAN] 1) Cazar zebra cercano para comida 2) Comer rápido 3) Ir al waypoint si estoy seguro
+[17:34:26] [PENSAMIENTO] Vida baja y sin comer, con hostiles cerca no es buena idea moverse, mejor cazo algo rápido y me escondo.
+[17:34:26] [MEMORIA] #164 [+1] Hacer checkpoint en cama antes de noche es vital, no volver a zonas donde morí ayer
+[17:34:26] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:34:26] [VIDA] pos=(998,114,399) hp=9.3 food=6 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar zebra para recuperar hambre y vida" | cmd="" | act="FAIL:hunt zebra" | emote=none | chat="Nahue, la cama es mi vida, no me dejes caer en la noche sin ella."
+[17:34:43] [PLAN] 1) Cazar zebra cercano 2) Comer rapido 3) Avanzar al waypoint
+[17:34:43] [PENSAMIENTO] Tengo hambre critica y hostiles cerca, cazo la zebra antes de moverme
+[17:34:43] [MEMORIA] #165 [+1] Nahue me dijo que busque cama, tengo que recordar eso antes de morir
+[17:34:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:34:43] [VIDA] pos=(998,114,399) hp=9.3 food=6 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar zebra para recuperar hambre y vida" | cmd="" | act="FAIL:hunt zebra" | emote=none | chat="Nahue, si te quedas a dos dimensiones no vas a poder salvar mi vida, necesito comida y una cama"
+[17:35:00] [PLAN] 1) Ir al zebra 2) Matar y comer 3) Seguir waypoint
+[17:35:00] [PENSAMIENTO] HP 9.3 y hambre 6, el zebra de ahi es el salvavidas, tengo que comer antes de que la noche me sorprenda.
+[17:35:00] [MEMORIA] #166 [+1] Nahue115 seteo respawn, debo vigilar zonas seguras para dormir
+[17:35:00] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:35:00] [VIDA] pos=(998,114,399) hp=9.3 food=6 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Matar zebra para recuperar hambre urgente" | cmd="#goto 974 108 (ok=true)" | act="FAIL:hunt zebra" | emote=none | chat=""
+[17:35:17] [PLAN] 1) Hunt zebra 2) Comer carne cruda 3) Ir al waypoint
+[17:35:17] [PENSAMIENTO] Hambre crítica con criaturas hostiles a la vuelta, mejor cazo la zebra antes de irme
+[17:35:17] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:35:17] [VIDA] pos=(981,101,345) hp=9.3 food=6 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar zebra para comer y recuperar vida" | cmd="" | act="FAIL:hunt zebra" | emote=none | chat="Nahue, si no tenes cama, yo me encargo de la carne"
+[17:35:47] [PLAN] 1) Hunt zebra 2) Cook/catch meat 3) Goto 904 511
+[17:35:47] [PENSAMIENTO] Hambre critica a 6/20, hostiles cerca, mejor cazar zebra que pescar y seguir waypoint
+[17:35:47] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:35:47] [VIDA] pos=(972,62,295) hp=9.3 food=6 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar hambre urgente sin perder vida" | cmd="" | act="FAIL:hunt zebra" | emote=none | chat="Gracias Nahue, si me mato por hambre no es tu culpa"
+[17:36:17] [PLAN] 1) Cazar bass cerca 2) Comer carne cruda 3) Goto 890 462
+[17:36:17] [PENSAMIENTO] Hambre de 5, no puedo correr contra zombies, mejor cazo algo rápido y sigo el waypoint.
+[17:36:17] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:36:17] [VIDA] pos=(947,72,210) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass para comer y seguir waypoint" | cmd="" | act="FAIL:hunt bass" | emote=none | chat=""
+[17:36:48] [PLAN] 1) Cazar bass para comida 2) Comer carne cruda 3) Goto 890 355
+[17:36:48] [PENSAMIENTO] Estoy muriendo de hambre y tengo enemigos cerca, mejor cazo algo rápido.
+[17:36:48] [MEMORIA] #150 [+2] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[17:36:48] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:36:48] [VIDA] pos=(966,63,116) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass para comer y seguir waypoint" | cmd="" | act="FAIL:hunt bass" | emote=none | chat="Gracias Nahue, si te mato a los creepers te mando la cabeza :v"
+[17:37:11] [PLAN] 1) Cazar bass cerca 2) Comer crudo 3) Goto waypoint
+[17:37:11] [PENSAMIENTO] HP baja, hambre crítica y bass a mano, no voy a dejar que la zorra me muera de hambre aquí.
+[17:37:11] [MEMORIA] #158 [+2] Nahue115 está lejos pero sugirió cama para saltar noches.
+[17:37:11] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:37:11] [VIDA] pos=(974,59,108) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer bass para recuperar hambre urgente" | cmd="" | act="FAIL:hunt bass" | emote=none | chat="Gracias Nahue, el respawn está puesto, ahora a comer que la vida no es tan buena sin hambre."
+[17:37:28] [PLAN] 1) Cazar bass inmediato 2) Comer crudo 3) Goto waypoint 910 298
+[17:37:28] [PENSAMIENTO] Hambre al rojo vivo y hay bass cerca, pero hostiles al lado. Priorito comer antes de irme.
+[17:37:28] [MEMORIA] #167 [+1] Nahue115 me dio respawn pero no está cerca, mejor ir solo a por comida
+[17:37:28] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:37:28] [VIDA] pos=(974,58,108) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer bass para recuperar hambre urgente" | cmd="#goto 910 298 (ok=true)" | act="FAIL:hunt bass" | emote=none | chat=""
+[17:37:44] [PLAN] 1) Cazar bass 2) Comer crudo 3) Goto 910 298
+[17:37:44] [PENSAMIENTO] Vivo con hostiles a 50m pero el bass está a 15m, comer y seguir el plan
+[17:37:44] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:37:44] [VIDA] pos=(963,66,134) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre antes de moverme al waypoint" | cmd="" | act="FAIL:hunt bass" | emote=none | chat=""
+[17:38:15] [PENSAMIENTO] HP baja pero es dia, voy por bass para comer y recuperar hambre antes de moverme
+[17:38:15] [MEMORIA] #168 [+1] Nahue115 ayudo con respawn, cama en inventario es checkpoint clave
+[17:38:15] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:38:15] [VIDA] pos=(947,68,230) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer bass para subir hambre antes del waypoint" | cmd="#goto 896 361 (ok=true)" | act="" | emote=none | chat=""
+[17:38:31] [PLAN] 1) Cazar bass o boar 2) Comer para subir hambre 3) Moverme al waypoint seguro
+[17:38:31] [PENSAMIENTO] Hambre critica y hostiles cerca, tengo que comer antes de moverme al waypoint
+[17:38:31] [RL] strat=hunt_food reward=-19.06 avg=6.42 dist=2881m best=1399m (target=0,3000)
+[17:38:31] [VIDA] pos=(953,62,281) hp=9.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar hambre urgente antes de viajar" | cmd="" | act="FAIL:hunt bass" | emote=none | chat=""
+[17:39:02] [PLAN] 1) Cazar bass cerca 2) Comer para llenar el estomago 3) Moverme al waypoint 869 489
+[17:39:02] [PENSAMIENTO] Hambre al rojo vivo, tengo que comer bass antes de que me dé hambre de piedra.
+[17:39:02] [MEMORIA] #169 [+1] Nahue dijo que la cama salta noches, hay que buscar lana pronto.
+[17:39:02] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:39:02] [VIDA] pos=(919,74,294) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar hambre urgente antes de viajar" | cmd="#goto 869 489 (ok=true)" | act="" | emote=none | chat="gracias Nahue, la cama es prioridad pero primero tengo que no morir de hambre"
+[17:39:19] [PLAN] 1) Cazar bass 2) Comer pescado 3) Ir al waypoint 855 483
+[17:39:19] [PENSAMIENTO] Hambre crítica, voy a pescar bass para comer y luego sigo el waypoint hacia Z=3000
+[17:39:19] [RL] strat=hunt_food reward=5.93 avg=6.41 dist=2857m best=1399m (target=0,3000)
+[17:39:19] [VIDA] pos=(918,81,295) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar hambre urgente antes de viajar" | cmd="" | act="FAIL:hunt bass" | emote=none | chat="Nahue, si me salvás la vida yo te doy la gloria, pero primero tengo que no morirme de hambre aquí"
+[17:39:38] [PLAN] 1) Cazar bass cercanos 2) Comer pescado 3) Goto 854 486
+[17:39:38] [PENSAMIENTO] Hambre crítica, voy a cazar bass para comer y recuperar vida antes de avanzar
+[17:39:38] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:39:38] [VIDA] pos=(922,103,309) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar hambre urgente antes de viajar" | cmd="" | act="FAIL:hunt bass" | emote=none | chat=""
+[17:40:08] [PLAN] 1) Cazar animal cercano 2) Comer comida obtenida 3) Goto 831 545
+[17:40:08] [PENSAMIENTO] Hambre crítica, hostiles cerca, voy a cazar algo rápido y comer antes de moverme
+[17:40:08] [MEMORIA] #170 [+1] Nahue115 seteo mi respawn, gracias por el aviso
+[17:40:08] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:40:08] [VIDA] pos=(884,118,419) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer antes de moverme al waypoint para no morir de hambre" | cmd="" | act="FAIL:hunt llama" | emote=none | chat="Nahue115, gracias por el respawn, no quiero morir y reírme solo"
+[17:40:38] [PLAN] 1) Cazar zebra o jirafa 2) Comer el item crudo 3) Goto 805 657
+[17:40:38] [PENSAMIENTO] Hambre en rojo, tengo que comer antes de ir al waypoint, los zebras están cerca.
+[17:40:39] [MEMORIA] #166 [+2] Nahue115 seteo respawn, debo vigilar zonas seguras para dormir
+[17:40:39] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:40:39] [VIDA] pos=(869,113,489) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer antes de moverme al waypoint para no morir de hambre" | cmd="#goto 805 657 (ok=true)" | act="FAIL:hunt zebra" | emote=none | chat=""
+[17:40:55] [PLAN] 1) Cazar zebra (47m) 2) Comer carne cruda 3) Goto 804 678
+[17:40:55] [PENSAMIENTO] Hambre cero, HP bajo, zebra cerca. Comer antes de irme a la coordenada 804,678.
+[17:40:55] [MEMORIA] #171 [+1] Nahue115 se ofreció ayuda pero está lejos, respawn seteado.
+[17:40:55] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:40:55] [VIDA] pos=(842,121,545) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="#goto 804 678 (ok=true)" | act="FAIL:hunt zebra" | emote=none | chat=""
+[17:41:12] [PLAN] 1) Cazar jabalí cerca 2) Comer carne cruda 3) Ir al waypoint 777 734
+[17:41:12] [PENSAMIENTO] Hambre crítica y esqueletos cerca, no peleo. Cazo jabalí y camino al waypoint 777 734.
+[17:41:12] [MEMORIA] #172 [+1] Zona con 3 esqueletos, evitar combate directo
+[17:41:12] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:41:12] [VIDA] pos=(830,109,605) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="#goto 777 734 (ok=true)" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[17:41:29] [PLAN] 1) Cazar jabalí cerca 2) Comer carne cruda 3) Goto 765 794
+[17:41:29] [PENSAMIENTO] Hambre crítica y atardecer, cazo algo rápido y me muevo al waypoint recomendado
+[17:41:29] [MEMORIA] #173 [+1] Nahue115 se va a encargar de la vida de todos, pero no puede estar aquí
+[17:41:29] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:41:29] [VIDA] pos=(810,100,661) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat="Gracias Nahue, si te ves por la zona te aviso, por ahora sobrevivo yo solo"
+[17:41:59] [PLAN] 1) Cazar jabalí 2) Comer carne cruda 3) Goto 724 894
+[17:41:59] [PENSAMIENTO] HP bajo y hambre crítica: cazo jabalí rápido, como carne cruda y voy al waypoint sin peleas
+[17:41:59] [MEMORIA] #174 [+1] Respawn en (225,21,1130) es vital para respawns seguros
+[17:41:59] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:41:59] [VIDA] pos=(777,111,734) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="#goto 724 894 (ok=true)" | act="" | emote=none | chat=""
+[17:42:16] [PLAN] 1) Cazar jabali cerca para comida 2) Comer carne cruda urgente 3) Goto 712 923 si HP permite
+[17:42:16] [PENSAMIENTO] Hambre critica y noche cayendo, tengo que comer antes de irme al waypoint o me voy a morir
+[17:42:16] [RL] strat=hunt_food reward=105.10 avg=7.35 dist=2336m best=1399m (target=0,3000)
+[17:42:16] [VIDA] pos=(751,102,788) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="#goto 712 923 (ok=true)" | act="" | emote=none | chat=""
+[17:42:46] [PLAN] 1) Cazar o coger comida de entorno 2) Comer carne cruda urgente 3) Goto 667 1021 si HP y hambre permiten
+[17:42:46] [PENSAMIENTO] Hambre crítica, noche y hostiles. Necesito comida rápido y evitar peleas hasta llegar al waypoint seguro.
+[17:42:46] [MEMORIA] #175 [+1] Nahue115 configuró respawn, aprovechar esto para no morir y perder progreso.
+[17:42:46] [RL] strat=goto_move reward=18.90 avg=4.83 dist=2247m best=1399m (target=0,3000)
+[17:42:46] [VIDA] pos=(723,75,873) hp=9.3 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[17:43:16] [PLAN] 1) Cosechar cultivos o cazar animal cercano 2) Comer para llenar hambre 3) Mover hacia waypoint 658 1090
+[17:43:16] [PENSAMIENTO] Tengo hambre cruda y poca vida, necesito comida antes de seguir el waypoint
+[17:43:16] [MEMORIA] #176 [+1] Nahue115 me ofreció ayuda pero está lejos, debo ser autosuficiente
+[17:43:16] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:43:16] [VIDA] pos=(712,62,923) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda para llegar al waypoint" | cmd="#farm (ok=true)" | act="" | emote=none | chat=""
+[17:43:24] [REFLEJO] Creeper cercano -> escape direccional a (724,934)
+[17:43:34] [PLAN] 1) Cazar un buey o cerdo cercano para comida 2) Comer carne cruda ahora mismo 3) Ir al waypoint 647 1112
+[17:43:34] [PENSAMIENTO] Tengo hambre crítica y es de noche con creeperes, mejor cazo algo rápido para comer y encender fuego.
+[17:43:34] [MEMORIA] #150 [+3] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[17:43:34] [RL] strat=hunt_food reward=12.47 avg=7.39 dist=2189m best=1399m (target=0,3000)
+[17:43:34] [VIDA] pos=(724,61,934) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre urgente antes de moverme" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat="Nahue, gracias por el respawn, pero me falta comida para llegar a la meta."
+[17:43:52] [PLAN] 1) Cazar un pez o cerdo cercano para comer 2) Comer carne cruda o pescado 3) Moverme al waypoint si tengo HP seguro
+[17:43:52] [PENSAMIENTO] Hambre criticos y es de noche con hostiles, mejor cazo algo rapido antes de moverme
+[17:43:52] [MEMORIA] #170 [+2] Nahue115 seteo mi respawn, gracias por el aviso
+[17:43:52] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:43:52] [VIDA] pos=(724,61,934) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer carne cruda urgente antes de moverme" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat="Gracias Nahue, pero si me comen los zombies no tengo quien me cuente la historia"
+[17:44:09] [PLAN] 1) Cazar bass cercano para comer 2) Comer carne cruda 3) Revisar si hay cama para dormir
+[17:44:09] [PENSAMIENTO] Hambre en rojo y noche encima, mejor cazo un pescado que pele con esqueletos.
+[17:44:09] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:44:09] [VIDA] pos=(724,62,934) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre urgente antes de moverme" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:44:26] [PLAN] 1) Cazar bass cercano 2) Comer carne cruda 3) Evaluar si hay cama para dormir
+[17:44:26] [PENSAMIENTO] Vida baja, hambre crítica y de noche con creepers rondando, mejor me alimento rápido antes de moverme.
+[17:44:26] [MEMORIA] #150 [+4] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[17:44:26] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:44:26] [VIDA] pos=(724,62,934) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre urgente antes de moverme" | cmd="#goto 658 1123 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:44:43] [PLAN] 1) Cazar bass cerca 2) Comer carne cruda 3) Evaluar si hay cama para dormir
+[17:44:43] [PENSAMIENTO] Hambre crítica y noche, necesito comer bass rápido antes de moverme hacia el waypoint.
+[17:44:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:44:43] [VIDA] pos=(725,62,968) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre urgente antes de moverme" | cmd="#goto 658 1123 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:45:12] [PLAN] 1) Cazar bass cerca para comida 2) Comer carne cruda 3) Evaluar si hay cama para dormir
+[17:45:12] [PENSAMIENTO] Es noche y hay hostiles, mejor cazo pescado rápido que no me maten antes de comer
+[17:45:12] [MEMORIA] #177 [+1] Respawn guardado por Nahue, pero necesito cama propia pronto
+[17:45:12] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:45:12] [VIDA] pos=(704,63,1022) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre urgente antes de moverme" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:45:42] [PLAN] 1) Cazar bass para llenar hambre 2) Comer carne cruda 3) Ir hacia el waypoint si hay comida
+[17:45:42] [PENSAMIENTO] Vida baja y hambre crítica, es noche y hay zombis a la vuelta, mejor cazar un bass rápido antes de irme
+[17:45:42] [MEMORIA] #145 [+2] Nahue115 ofreció ayuda, debo confiar pero no depender solo de él.
+[17:45:42] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:45:42] [VIDA] pos=(698,62,1086) hp=9.3 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llenar hambre urgente antes de moverme" | cmd="#goto 631 1241 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:45:55] [MUERTE] (697,81,1109) radio=36m causa=ClankyBot was shot by Skeleton
+[17:45:55] [RL] strat=hunt_food reward=-15.00 avg=7.19 dist=2015m best=1399m (target=0,3000)
+[17:45:58] [MUERTE] (697,81,1109) radio=52m causa=ClankyBot was shot by Skeleton
+[17:45:58] [RL] strat=idle reward=-15.00 avg=-23.89 dist=2015m best=1399m (target=0,3000)
+[17:45:58] [TUMBA] Tumba detectada en (697,81,1108) dim=minecraft:overworld
+[17:46:00] [PLAN] 1) Cazar bass 2) Comer carne cruda 3) Moverme hacia el waypoint si la salud se recupera
+[17:46:00] [PENSAMIENTO] Hambre crítica, noches de hostiles y sin comida en el inventario, tengo que cazar bass rápido y comer.
+[17:46:00] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:46:00] [VIDA] pos=(1078,63,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Saciar el hambre urgente antes de moverme hacia Z=3000" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat="Nahue, gracias por el respawn, pero si me mato de hambre no me ayudas con 10k bloques."
+[17:46:18] [PLAN] 1) Moverme lejos de las coordenadas de muerte 2) Buscar recursos naturales 3) Verificar si hay cama en el camino
+[17:46:18] [PENSAMIENTO] Respawn en zona segura, alejo de los esqueletos que me mataron antes.
+[17:46:18] [MEMORIA] #178 [+1] leccion: Los esqueletos en esa zona son letales, mejor no volver a las coordenadas cercanas a (697,81,1109)
+[17:46:18] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:46:18] [VIDA] pos=(1078,63,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperarme y alejarme de la zona de peligro" | cmd="#goto 1100 70 10 (ok=true)" | act="" | emote=none | chat=""
+[17:46:35] [PLAN] 1) Usar cama brown_bed para dormir 2) Esperar amanecer 3) Subir a superficie para cazar
+[17:46:35] [PENSAMIENTO] Noche y sin herramientas, mejor uso la cama que vi cerca para skipear la noche y respawnear seguro
+[17:46:35] [DORMIR] Iniciando acercamiento a bloque brown_bed (1079, 63, 10)
+[17:46:35] [MEMORIA] #179 [+1] Bed en (1078,63,10) es checkpoint seguro, usar ahora
+[17:46:35] [RL] strat=idle reward=-234.30 avg=-25.60 dist=3187m best=1399m (target=0,3000)
+[17:46:35] [VIDA] pos=(1100,59,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama para pasar la noche y asegurar respawn" | cmd="" | act="sleep" | emote=none | chat=""
+[17:46:52] [PLAN] 1) Dormir en la cama brown_bed 2) Subir a superficie con surface 3) Talos madera para herramientas
+[17:46:52] [PENSAMIENTO] Soy Clanky, tengo hambre llena pero sin herramientas, mejor descanso antes de armar el kit.
+[17:46:52] [DORMIR] Iniciando acercamiento a bloque brown_bed (1079, 63, 10)
+[17:46:52] [MEMORIA] #180 [+1] Dormir en cama evita hostiles nocturnos cerca del spawn actual
+[17:46:52] [RL] strat=sleep reward=-0.80 avg=-3.25 dist=3187m best=1399m (target=0,3000)
+[17:46:52] [VIDA] pos=(1100,60,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama brown_bed para pasar la noche segura" | cmd="" | act="sleep" | emote=none | chat="Gracias Nahue, la cama es mi mejor amigo, sin ella soy solo un esqueleto en la pared."
+[17:47:09] [PLAN] 1) Usar surface para salir a superficie 2) Buscar troncos naturales 3) Crafteo automático de herramientas
+[17:47:09] [PENSAMIENTO] Ya dormí, el respawn está guardado, ahora sigo el plan: subir a superficie y coger madera para herramientas.
+[17:47:09] [MEMORIA] #112 [+3] La cama brown_bed es mi punto seguro actual, no perderla de vista.
+[17:47:09] [RL] strat=sleep reward=-0.80 avg=-3.11 dist=3187m best=1399m (target=0,3000)
+[17:47:09] [VIDA] pos=(1100,60,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir de la superficie y conseguir madera para crafteo" | cmd="#surface (ok=true)" | act="" | emote=none | chat=""
+[17:47:26] [PLAN] 1) surface para salir 2) buscar troncos 3) craftear herramientas
+[17:47:26] [PENSAMIENTO] Estoy bajo tierra, de noche y sin herramientas. Subo a superficie para craftear y cazar.
+[17:47:26] [MEMORIA] #164 [+2] Hacer checkpoint en cama antes de noche es vital, no volver a zonas donde morí ayer
+[17:47:26] [RL] strat=surface reward=-0.80 avg=-2.13 dist=3187m best=1399m (target=0,3000)
+[17:47:26] [VIDA] pos=(1100,60,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir a superficie y conseguir madera para herramientas" | cmd="#surface (ok=true)" | act="" | emote=none | chat=""
+[17:47:42] [PLAN] 1) surface para salir rápido 2) buscar troncos naturales 3) craftear herramientas basicas
+[17:47:42] [PENSAMIENTO] Estoy bajo tierra de noche sin herramientas, tengo que salir rápido y buscar troncos.
+[17:47:42] [RL] strat=surface reward=-0.80 avg=-2.12 dist=3187m best=1399m (target=0,3000)
+[17:47:42] [ANTI-BUCLE] Comando repetido 3x sin moverse: #surface -> #explore
+[17:47:42] [VIDA] pos=(1100,61,9) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salir a superficie y conseguir madera para crafteo" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:47:59] [PLAN] 1) Dormir para checkpoint y pasar la noche 2) Amanecer y sacar madera 3) Ir hacia el waypoint
+[17:47:59] [PENSAMIENTO] Estoy bajo techo con hostiles a la mano y hay cama cerca, mejor me duermo que pelear sin armas.
+[17:47:59] [MEMORIA] #181 [+1] Cama cerca (brown_bed) es prioridad, no pelear sin herramientas de noche
+[17:47:59] [RL] strat=surface reward=-5.58 avg=-2.13 dist=3215m best=1399m (target=0,3000)
+[17:47:59] [VIDA] pos=(1137,80,-7) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama brown_bed cercana para asegurar respawn y pasar noche" | cmd="#goto 1079 63 10 (ok=true)" | act="FAIL:sleep" | emote=none | chat=""
+[17:48:15] [PLAN] 1) Dormir en cama para pasar la noche 2) Amanecer y talar madera 3) Ir al waypoint recomendado
+[17:48:15] [PENSAMIENTO] Es de noche, hay zombis y no tengo herramientas, mejor dormir primero.
+[17:48:15] [MEMORIA] #182 [+1] Mejor dormir en cama antes de moverme si hay hostiles
+[17:48:15] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:48:15] [VIDA] pos=(1078,63,8) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama brown_bed para pasar la noche y asegurar respawn" | cmd="#goto 1100 70 10 (ok=true)" | act="" | emote=none | chat=""
+[17:48:32] [PLAN] 1) Dormir en cama brown_bed 2) Amanecer y talas madera 3) Ir al waypoint 1010 196
+[17:48:32] [PENSAMIENTO] Es de noche, cama cerca. Dormir ahora para evitar hostiles y asegurar respawn.
+[17:48:32] [DORMIR] Iniciando acercamiento a bloque brown_bed (1079, 63, 10)
+[17:48:32] [RL] strat=sleep reward=6.77 avg=-2.59 dist=3186m best=1399m (target=0,3000)
+[17:48:32] [VIDA] pos=(1100,62,10) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama brown_bed para pasar la noche y asegurar respawn" | cmd="" | act="sleep" | emote=none | chat=""
+[17:48:41] [DORMIR] Click derecho en brown_bed (1079, 63, 10) (res=CONSUME)
+[17:48:42] [CHECKPOINT] Respawn y home actualizados a cama (1083,62,10)
+[17:49:10] [PLAN] 1) Dormir en la cama brown_bed 2) Amanecer y craftear herramientas 3) Ir al waypoint 1015 198
+[17:49:10] [PENSAMIENTO] Es noche y hay zombis, el plan es claro: dormir para no morir y respawnear seguro.
+[17:49:10] [DORMIR] Iniciando acercamiento a bloque brown_bed (1079, 63, 10)
+[17:49:10] [MEMORIA] #150 [+5] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[17:49:10] [RL] strat=sleep reward=2.17 avg=-2.35 dist=3180m best=1399m (target=0,3000)
+[17:49:10] [VIDA] pos=(1083,62,10) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama brown_bed para asegurar respawn y pasar la noche" | cmd="" | act="sleep" | emote=none | chat="Nahue, gracias por la cama, por ahora yo me encargo de mi propio respawn."
+[17:49:10] [DORMIR] Click derecho en brown_bed (1079, 63, 10) (res=CONSUME)
+[17:49:11] [CHECKPOINT] Respawn y home actualizados a cama (1083,62,10)
+[17:49:36] [PLAN] 1) Dormir en la cama brown_bed 2) Amanecer y craftear herramientas 3) Ir al waypoint 1015 198
+[17:49:36] [PENSAMIENTO] Es de noche, hay zombis y no tengo picos, mejor me tiro en la cama que ya me armé.
+[17:49:36] [DORMIR] Iniciando acercamiento a bloque brown_bed (1079, 63, 10)
+[17:49:36] [MEMORIA] #183 [+1] Respawn point set con Nahue115, no volver a zonas mortas cerca de 697,81,1109
+[17:49:36] [RL] strat=sleep reward=-0.80 avg=-2.28 dist=3180m best=1399m (target=0,3000)
+[17:49:36] [VIDA] pos=(1083,62,10) hp=19.3 food=17 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir en cama brown_bed para asegurar respawn y pasar la noche" | cmd="" | act="sleep" | emote=none | chat=""
+[17:49:36] [DORMIR] Click derecho en brown_bed (1079, 63, 10) (res=CONSUME)
+[17:49:37] [CHECKPOINT] Respawn y home actualizados a cama (1083,62,10)
+[17:50:01] [PLAN] 1) Interactuar con cama para confirmar respawn 2) Craftear herramientas basicas 3) Moverme a superficie o waypoint
+[17:50:01] [PENSAMIENTO] Estoy bajo techo con hostiles cerca, necesito craftear herramientas para no morir y salir del lugar.
+[17:50:01] [MEMORIA] #183 [+2] Respawn point set con Nahue115, no volver a zonas mortas cerca de 697,81,1109
+[17:50:01] [RL] strat=sleep reward=-0.80 avg=-2.21 dist=3180m best=1399m (target=0,3000)
+[17:50:01] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:50:01] [VIDA] pos=(1083,62,10) hp=17.6 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Craftear herramientas antes de moverme" | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:50:18] [PLAN] 1) Coger madera del suelo o árboles cerca. 2) Craftear pico y hacha. 3) Ir hacia el waypoint recomendado.
+[17:50:18] [PENSAMIENTO] Tengo lana pero no picos, hay zombis cerca y necesito madera para craftear antes de moverme.
+[17:50:18] [MEMORIA] #184 [+1] Zona 697,81,1109 peligrosa (muerte reciente).
+[17:50:18] [RL] strat=surface reward=-2.91 avg=-2.14 dist=3195m best=1399m (target=0,3000)
+[17:50:18] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:50:18] [VIDA] pos=(1133,75,13) hp=17.6 food=15 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Conseguir madera y herramientas para no morir." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[17:50:41] [PLAN] 1) Coger madera de los troncos cercanos. 2) Craftear herramientas automaticas. 3) Comer carne podrida o buscar mas comida.
+[17:50:41] [PENSAMIENTO] Hay muchos zombis y esqueletos cerca, pero necesito madera urgente para hacer herramientas.
+[17:50:41] [RL] strat=surface reward=-3.45 avg=-2.14 dist=3212m best=1399m (target=0,3000)
+[17:50:41] [VIDA] pos=(1218,76,28) hp=17.6 food=13 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Conseguir madera y herramientas para no morir." | cmd="#mine 6 oak_log (ok=true)" | act="" | emote=none | chat="Nahue, si me das una cama me salvaste la vida, ahora solo falta el taco de madera."
+[17:50:56] [CRAFTEO] planks x1 (Oak Planks)
+[17:50:57] [CRAFTEO] stick (Stick)
+[17:50:58] [PLAN] 1) Ir a buscar comida cerca de las abejas. 2) Craftear herramientas con troncos. 3) Moverme lejos de la zona de muerte reciente.
+[17:50:58] [PENSAMIENTO] Estoy a 188m de mi tumba y 4m de la muerte, mejor no me acerco, tengo hambre y hostiles alrededor.
+[17:50:58] [MEMORIA] #185 [+1] Zona donde mori hace 4m es peligrosa, evito volver a (697, 81, 1109).
+[17:50:58] [RL] strat=mine reward=-5.53 avg=-2.89 dist=3240m best=1399m (target=0,3000)
+[17:50:58] [VIDA] pos=(1242,81,8) hp=17.6 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Encontrar comida y madera antes de acercarme a la tumba." | cmd="#goto 1250 65 28 (ok=true)" | act="" | emote=none | chat=""
+[17:51:15] [PLAN] 1) Coger troncos cercanos. 2) Craftear herramientas. 3) Moverme lejos de los mobs.
+[17:51:15] [PENSAMIENTO] Hay esqueletos cerca, mejor no me acerco a la colmena, necesito madera para herramientas primero.
+[17:51:15] [RL] strat=goto_move reward=4.15 avg=4.83 dist=3224m best=1399m (target=0,3000)
+[17:51:15] [VIDA] pos=(1249,71,28) hp=17.6 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#mine 6 oak_log (ok=true)" | act="" | emote=none | chat="Nahue, si me mata un esqueleto, no lo hagas esperar que te debo un favor."
+[17:51:26] [CRAFTEO] planks x1 (Oak Planks)
+[17:51:27] [CRAFTEO] crafting_table (Crafting Table)
+[17:51:29] [CRAFTEO] planks x1 (Oak Planks)
+[17:51:30] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:31] [PLAN] 1) Minear troncos cercanos. 2) Comer carne podrida. 3) Craftear herramientas automaticamente.
+[17:51:31] [PENSAMIENTO] Estoy a merienda pero sin herramientas, los huesos me miran y tengo hambre, hay que coger madera y comer algo antes de que bajen la vida.
+[17:51:31] [MEMORIA] #150 [+6] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[17:51:31] [RL] strat=mine reward=-3.23 avg=-2.89 dist=3240m best=1399m (target=0,3000)
+[17:51:31] [VIDA] pos=(1243,81,8) hp=17.6 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#mine 6 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:51:33] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:36] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:39] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:42] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:45] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:48] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:48] [PLAN] 1) Minear troncos para herramienta. 2) Comer carne podrida. 3) Moverme a waypoint seguro.
+[17:51:48] [PENSAMIENTO] Estoy al borde de la muerte con esqueléticos y sin herramientas, tengo que minar madera rápido.
+[17:51:48] [RL] strat=mine reward=-0.80 avg=-2.87 dist=3240m best=1399m (target=0,3000)
+[17:51:48] [VIDA] pos=(1243,81,8) hp=17.6 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#mine 4 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:51:51] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:54] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:51:57] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:00] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:03] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:05] [PLAN] 1) Minear troncos. 2) Comer carne podrida. 3) Moverme al waypoint.
+[17:52:05] [PENSAMIENTO] Tengo huesos cerca y sin pico, mejor hago madera primero para no caer como chicle.
+[17:52:05] [MEMORIA] #186 [+1] Evitar la zona de los esqueletos cerca de Z=1109.
+[17:52:05] [RL] strat=mine reward=-0.80 avg=-2.84 dist=3240m best=1399m (target=0,3000)
+[17:52:05] [VIDA] pos=(1243,81,8) hp=17.6 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#mine 4 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:52:06] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:09] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:12] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:15] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:18] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:21] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:22] [PLAN] 1) Craftear herramientas. 2) Comer carne podrida. 3) Avanzar hacia Z=193.
+[17:52:22] [PENSAMIENTO] Tengo huesos cerca y hambre, pero sin herramientas me van a meter un tiro. Mejor a esperar que la noche y hacerme una espada.
+[17:52:22] [MEMORIA] #143 [+2] Nahue115 me ayudó con el respawn, debo usarlo bien.
+[17:52:22] [RL] strat=mine reward=-0.80 avg=-2.81 dist=3240m best=1399m (target=0,3000)
+[17:52:22] [VIDA] pos=(1243,81,8) hp=17.6 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="" | act="FAIL:craft sword" | emote=none | chat=""
+[17:52:24] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:27] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:30] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:33] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:36] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1242, 81, 8
+[17:52:38] [PLAN] 1) Coger madera para herramientas. 2) Craftear pico y hacha. 3) Alejarme de los esqueletos.
+[17:52:38] [PENSAMIENTO] Tengo esqueletos cerca y cero herramientas, mejor corto madera antes de craftear.
+[17:52:38] [MEMORIA] #187 [+1] Esqueletos en 25m, no craftear sin herramientas.
+[17:52:38] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:52:38] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:52:38] [VIDA] pos=(1243,81,8) hp=17.6 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#explore (ok=true)" | act="FAIL:mine 3 oak_log" | emote=none | chat=""
+[17:52:39] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 1245, 80, 8
+[17:52:42] [CRAFTEO] Mesa colocada en 1245, 80, 8
+[17:52:43] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[17:52:44] [CRAFTEO] stick (Stick)
+[17:52:55] [PLAN] 1) Minear troncos cercanos. 2) Craftear herramientas basicas. 3) Alejarme de hostiles.
+[17:52:55] [PENSAMIENTO] Tengo 6 tablones pero sin pico ni hacha. Los esqueletos andan cerca, mejor me meto a un arbol antes de que me disparen.
+[17:52:55] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:52:55] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[17:52:55] [VIDA] pos=(1246,80,8) hp=17.6 food=10 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#explore (ok=true)" | act="FAIL:mine 3 oak_log" | emote=none | chat=""
+[17:53:12] [PLAN] 1) Minear más troncos. 2) Craftear pico de madera extra. 3) Buscar piedra para upgrade.
+[17:53:12] [PENSAMIENTO] Los esqueletos están cerca, mejor recojo madera extra para herramientas de piedra.
+[17:53:12] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:53:12] [VIDA] pos=(1282,65,34) hp=17.6 food=9 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Subir a herramientas de piedra para sobrevivir a los zombies." | cmd="#mine 3 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:53:23] [CRAFTEO] planks x1 (Oak Planks)
+[17:53:24] [CRAFTEO] crafting_table (Crafting Table)
+[17:53:27] [CRAFTEO] planks x1 (Oak Planks)
+[17:53:28] [CRAFTEO] Mesa colocada en 1272, 77, 15
+[17:53:28] [PLAN] 1) Minear troncos. 2) Craftear pico de madera extra. 3) Buscar piedra para upgrade.
+[17:53:28] [PENSAMIENTO] Estoy rodeado de esqueletos, mejor recojo madera y sigo hacia el waypoint seguro.
+[17:53:28] [RL] strat=idle reward=-1.14 avg=-25.40 dist=3246m best=1399m (target=0,3000)
+[17:53:28] [VIDA] pos=(1272,76,14) hp=17.6 food=8 armor=0 pico=0 sword=-1 axe=-1 blk=5/5 home=SI | plan="Armar herramientas antes de cazar o interactuar." | cmd="#mine 6 oak_log (ok=true)" | act="" | emote=none | chat=""
+[17:53:29] [CRAFTEO] wooden_sword (Wooden Sword)
+[17:53:29] [CRAFTEO] wooden_axe (Wooden Axe)
+[17:53:46] [PLAN] 1) Ir a la tumba pendiente (697,81,1108) para recuperar items. 2) Lavar la ropa sucia de la muerte. 3) Seguir camino a Z=3000.
+[17:53:46] [PENSAMIENTO] Tengo los huesos rotos y el esqueleto cerca, mejor no tocar la tumba ahora que la noche no se vea
+[17:53:46] [MEMORIA] #188 [+1] La tumba de (697,81,1108) tiene items, pero Skeletons rondan cerca.
+[17:53:46] [RL] strat=mine reward=-0.72 avg=-2.79 dist=3245m best=1399m (target=0,3000)
+[17:53:46] [VIDA] pos=(1271,75,14) hp=17.6 food=8 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar drops de la tumba reciente (25m)." | cmd="#goto 1292 -26 (ok=true)" | act="" | emote=none | chat="Nahue, si te veo vivo no me matas, ¿verdad?"
+[17:54:04] [PLAN] 1) Ir a la tumba (697,81,1108). 2) Recoger drops. 3) Buscar comida si me quedan poco.
+[17:54:04] [PENSAMIENTO] HP bajo y hambre, pero esa tumba de hace 7 minutos tiene cosas. Zona segura a 1235m.
+[17:54:04] [MEMORIA] #189 [+1] Zona (697,81,1109) es peligrosa, pero la tumba a 25m es segura.
+[17:54:04] [RL] strat=goto_move reward=-9.01 avg=4.79 dist=3290m best=1399m (target=0,3000)
+[17:54:04] [VIDA] pos=(1292,60,-26) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar items de la tumba reciente para mejorar kit." | cmd="#goto 1313 -66 (ok=true)" | act="" | emote=none | chat="Nahue115, gracias por salvar mi vida con respawn, aunque la tumba de hace 7 minutos me duele más."
+[17:54:21] [PLAN] 1) Hacer un poco de comida para no morir de hambre. 2) Buscar piedra para mejorar herramientas. 3) Alejarme de la zona peligrosa antes de intentar recuperar la tumba.
+[17:54:21] [PENSAMIENTO] La tumba es reciente y los hostiles siguen rondando, mejor no arriesgarme a volver a morir ahora.
+[17:54:21] [RL] strat=goto_move reward=-7.43 avg=4.76 dist=3327m best=1399m (target=0,3000)
+[17:54:21] [VIDA] pos=(1314,63,-57) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Mejorar herramientas y comida antes de arriesgar la vida." | cmd="" | act="" | emote=none | chat=""
+[17:54:41] [PLAN] 1) Cazar un bass o pato para comer. 2) Buscar piedra para hacer herramientas de piedra. 3) Alejarme de la zona antes de que caiga la noche.
+[17:54:41] [PENSAMIENTO] Hambre bajando, hostiles cerca y herramientas de madera no sirven contra zombies
+[17:54:41] [RL] strat=idle reward=-1.58 avg=-25.21 dist=3335m best=1399m (target=0,3000)
+[17:54:41] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer y mejorar herramientas para sobrevivir a los enemigos cercanos." | cmd="#surface (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:54:58] [PLAN] 1) Cazar bass para comida rapida. 2) Buscar piedra para herramientas. 3) Alejarme de la zona segura.
+[17:54:58] [PENSAMIENTO] Hambre critica y hostiles cerca, no puedo quedarme quieto
+[17:54:58] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:54:58] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar comida y mejorar herramientas antes de moverme" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:55:14] [PLAN] 1) Cazar bass para comida rápida. 2) Buscar piedra para herramientas. 3) Alejarme de la zona peligrosa.
+[17:55:14] [PENSAMIENTO] Tengo hambre y bass cerca, mejor pongo a mi estómago antes que a los zombies
+[17:55:14] [MEMORIA] #190 [+1] Zona (697,81,1108) es peligrosa por muerte reciente
+[17:55:14] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:55:14] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar bass por hambre y mejorar herramientas" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:55:31] [PLAN] 1) Cazar bass para comer 2) Buscar piedra para herramientas 3) Ir a zona segura
+[17:55:31] [PENSAMIENTO] Tengo hambre y la vida baja, hay bass cerca para comer rápido antes de que los zombis me vean
+[17:55:31] [MEMORIA] #143 [+3] Nahue115 me ayudó con el respawn, debo usarlo bien.
+[17:55:31] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:55:31] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar bass para recuperar hambre antes de moverme" | cmd="#surface (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:55:48] [PLAN] 1) Hacer bass 2) Ir a la tumba (697,81,1108) si hay seguridad 3) Guardar en cama si encuentro
+[17:55:48] [PENSAMIENTO] Tengo hambre y zombies cerca, cazo pescado y avanzo lento
+[17:55:48] [MEMORIA] #190 [+2] Zona (697,81,1108) es peligrosa por muerte reciente
+[17:55:48] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:55:48] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar bass para recuperar hambre antes de moverme" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:56:05] [PLAN] 1) Cazar bass para comida 2) Comer y recuperar hambre 3) Evaluar si ir a la tumba o seguir
+[17:56:05] [PENSAMIENTO] Hambre critical, tengo bass cerca, mato uno y sigo vivo.
+[17:56:05] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:56:05] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer bass para recuperar hambre antes de moverse" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:56:22] [PENSAMIENTO] Tengo bass cerca y el estómago pidiendo, mejor cazo algo antes de andar por ahí con hambre.
+[17:56:22] [MEMORIA] #190 [+3] Zona (697,81,1108) es peligrosa por muerte reciente
+[17:56:22] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:56:22] [VIDA] pos=(1313,61,-66) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer bass para recuperar hambre antes de moverme" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:56:39] [PLAN] 1) Cazar bass cerca 2) Comer y curar hambre 3) Moverme a goto 1234 118
+[17:56:39] [PENSAMIENTO] Hambre baja, bass cerca, hostiles al lado, comer antes de moverme.
+[17:56:39] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:56:39] [VIDA] pos=(1313,61,-66) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar hambre con bass antes de avanzar" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:56:55] [PLAN] 1) Cazar bass 2) Comer bass 3) Ir a goto 1234 118
+[17:56:55] [PENSAMIENTO] Tengo hambre y criaturas cerca, pero la comida está a mano. Priorizar comer antes de moverme.
+[17:56:55] [MEMORIA] #191 [+1] Creeper cercano: evitar si HP baja
+[17:56:55] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:56:55] [VIDA] pos=(1313,61,-66) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar hambre con bass antes de avanzar" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:57:12] [PENSAMIENTO] Hambre en 6, tengo bass cerca pero creepers también, mejor cazo pescado rápido y me escondo.
+[17:57:12] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:57:12] [VIDA] pos=(1313,62,-66) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Llenar hambre con bass antes de andar" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat="Nahue, si tengo lana y comida, no necesito que salve mi vida, solo que no se rían cuando explote otro creeper."
+[17:57:29] [PLAN] 1) Cazar bass para llenar hambre 2) Comer bass recuperado 3) Goto 1234 118 cuando tenga fuerza
+[17:57:29] [PENSAMIENTO] Hambre a tope, tengo bass cerca, hay creepers lejos pero si me comen el pescado no como nada. Sigo plan.
+[17:57:29] [MEMORIA] #192 [+1] Nahue115 puso spawn, pero no está cerca para salvarme de los creepers ahora.
+[17:57:29] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:57:29] [ANTI-BUCLE] Comando repetido 3x sin moverse: #surface -> #explore
+[17:57:29] [VIDA] pos=(1313,61,-66) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Llenar hambre con bass antes de avanzar" | cmd="#explore (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:57:46] [PLAN] 1) Cazar bass con espada 2) Comer para recuperar fuerza 3) Ir al waypoint 1234 118
+[17:57:46] [PENSAMIENTO] Hambre al límite y hay bass cerca, no quiero morir antes de llegar al waypoint.
+[17:57:46] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:57:46] [VIDA] pos=(1347,63,-84) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre antes de moverme al waypoint" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:58:06] [PLAN] 1) Cazar bass con espada 2) Comer para recuperar fuerza 3) Ir al waypoint 1269 85
+[17:58:06] [PENSAMIENTO] Tengo hambre y hay bass cerca, pero hay creepers por ahí, mejor me las cazo rápido y me pongo a salvo.
+[17:58:06] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:58:06] [VIDA] pos=(1337,63,-137) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre con bass antes de avanzar al waypoint" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:58:25] [PLAN] 1) Cazar bass 2) Comer para llenar hambre 3) Moverme al waypoint 1254 39
+[17:58:25] [PENSAMIENTO] Hambre casi en cero y hay bass a mano, no voy a perder tiempo buscando comida de aldea.
+[17:58:25] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:58:25] [VIDA] pos=(1364,73,-161) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre con bass antes de avanzar al waypoint" | cmd="" | act="" | emote=none | chat=""
+[17:58:44] [PLAN] 1) Comer la carne pudriente o cazar pollo 2) Subir hambre a 14+ 3) Moverme al waypoint 1254 39
+[17:58:44] [PENSAMIENTO] Hambre a 6, no puedo seguir cazando bass, tengo que comer algo ya o me muero antes de llegar a Z=3000.
+[17:58:44] [CAZA] Iniciando caza de Chicken a 17m
+[17:58:44] [RL] strat=hunt_food reward=-27.34 avg=6.87 dist=3472m best=1399m (target=0,3000)
+[17:58:44] [VIDA] pos=(1396,69,-179) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer carne o pollo para recuperar hambre antes de ir al waypoint." | cmd="" | act="hunt naturalist:chicken" | emote=none | chat=""
+[17:58:51] [CAZA] Caza completada de Chicken -> recogiendo drops
+[17:59:05] [PLAN] 1) Comer la carne 2) Subir hambre 3) Ir al waypoint
+[17:59:05] [PENSAMIENTO] Nahue cambió el nombre a Puto, mejor no me ofendo
+[17:59:05] [RL] strat=hunt_food reward=-2.00 avg=6.79 dist=3482m best=1399m (target=0,3000)
+[17:59:05] [ORDEN] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre con bass antes de avanzar" | cmd="" | act="" | emote=none | chat="Jaja, si te pusiste Puto, al menos no te matan de la risa"
+[17:59:22] [PLAN] 1) Cazar bass a 40m 2) Comer y recuperar hambre 3) Usar goto al waypoint
+[17:59:22] [PENSAMIENTO] Hambre en rojo, me quedo en el bosque hasta que el estómago pare de sonar y me muera
+[17:59:22] [RL] strat=idle reward=-0.80 avg=-25.02 dist=3482m best=1399m (target=0,3000)
+[17:59:22] [VIDA] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre con bass antes de avanzar" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:59:39] [PENSAMIENTO] Hambre 6/20 es crítica, hay bass cerca pero hay cactus de zombies. Come pollo rápido y avanza.
+[17:59:39] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:59:39] [VIDA] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer bass para subir hambre antes de ir al waypoint" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[17:59:56] [PLAN] 1) Cazar bass a 40m 2) Comer para subir hambre 3) Goto waypoint 1309 -10
+[17:59:56] [PENSAMIENTO] Hambre baja, hay bass cerca y el waypoint está por Z=3000, mejor cazar y comer antes de moverme.
+[17:59:56] [MEMORIA] #193 [+1] Waypoint recomendado: 1309 -10
+[17:59:56] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[17:59:56] [VIDA] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre antes de moverme al waypoint" | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:00:14] [PLAN] 1) Cazar chicken/bass para comer. 2) Recuperar items de la tumba (697,81,1108). 3) Goto waypoint 1309 -10.
+[18:00:14] [PENSAMIENTO] Nahue me ofreció ayuda pero está lejos, tengo que comer rápido y recuperar mi tumba cercana.
+[18:00:14] [MEMORIA] #194 [+1] La tumba más cercana está a 247m, recuperar items antes de morir de nuevo.
+[18:00:14] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:00:14] [VIDA] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer y recuperar items de la tumba cercana antes de ir al waypoint." | cmd="" | act="" | emote=none | chat="A mi no me salvás la vida, a mi la vida me la salvo a mi solito, pero gracias por el respaw"
+[18:00:31] [PLAN] 1) Cazar gallina o bass para comer. 2) Recuperar items de la tumba (697,81,1108). 3) Goto waypoint 1309 -10.
+[18:00:31] [PENSAMIENTO] Hambre a tope y una tumba a recuperar, pero con hambre no se pelea con nada
+[18:00:31] [MEMORIA] #195 [+1] La tumba (697,81,1108) es peligrosa si hay hostiles cerca, mejor comer primero.
+[18:00:31] [RL] strat=hunt_food reward=-0.80 avg=6.72 dist=3482m best=1399m (target=0,3000)
+[18:00:31] [VIDA] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer y recuperar items de la tumba cercana antes de ir al waypoint." | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat="Gracias por la preocupación, pero aquí lo que salva es no morir de hambre."
+[18:00:48] [PLAN] 1) Comer pollo crudo 2) Recuperar tumba con cuidado 3) Goto waypoint
+[18:00:48] [PENSAMIENTO] Tengo hambre y la tumba está en zona peligrosa, mejor como pollo antes
+[18:00:48] [USO_ITEM] Consumiendo chicken (Raw Chicken)
+[18:00:48] [MEMORIA] #189 [+2] Zona (697,81,1109) es peligrosa, pero la tumba a 25m es segura.
+[18:00:48] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:00:48] [VIDA] pos=(1389,78,-193) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Saciar hambre y recuperar items de la tumba" | cmd="" | act="use_item Raw Chicken" | emote=none | chat="La tumba es peligrosa, voy a comer primero"
+[18:01:15] [PLAN] 1) Matar gallina para comer 2) Ir al waypoint 1309 -10 3) Mirar si hay cama en el camino
+[18:01:15] [PENSAMIENTO] Atardecer y hay esqueletos cerca, mejor cazo comida antes de moverme al waypoint
+[18:01:15] [MEMORIA] #150 [+7] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
+[18:01:15] [RL] strat=hunt_food reward=-0.80 avg=6.65 dist=3482m best=1399m (target=0,3000)
+[18:01:15] [VIDA] pos=(1389,78,-193) hp=17.6 food=8 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer pollo crudo y moverme al waypoint" | cmd="#goto 1309 -10 (ok=true)" | act="" | emote=none | chat=""
