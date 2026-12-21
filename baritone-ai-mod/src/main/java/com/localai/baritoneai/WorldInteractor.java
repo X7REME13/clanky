@@ -207,10 +207,16 @@ public class WorldInteractor {
         return beginWalkToBlock(baritone, best, ModKnowledge.formatBlockId(bid), "INTERACT");
     }
 
+    /** Cama segura mas cercana (48 bloques). null si no hay, o si en esta dimension las camas explotan. */
+    public BlockPos findNearestBed(MinecraftClient client, BiPredicate<Integer, Integer> isDangerXZ) {
+        if (client == null || client.player == null || client.world == null) return null;
+        if (!client.world.getDimension().bedWorks()) return null;
+        return findNearestMatchingBlock(client.world, client.player, "_bed", 48, isDangerXZ);
+    }
+
     public boolean startSleep(MinecraftClient client, BaritoneBridge baritone,
                               BiPredicate<Integer, Integer> isDangerXZ) {
-        if (client == null || client.player == null || client.world == null) return false;
-        BlockPos bed = findNearestMatchingBlock(client.world, client.player, "_bed", 48, isDangerXZ);
+        BlockPos bed = findNearestBed(client, isDangerXZ);
         if (bed == null) return false;
         Identifier bid = Registries.BLOCK.getId(client.world.getBlockState(bed).getBlock());
         return beginWalkToBlock(baritone, bed, ModKnowledge.formatBlockId(bid), "DORMIR");

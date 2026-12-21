@@ -1,0 +1,46 @@
+package com.localai.baritoneai;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class NightRestTest {
+
+    @Test
+    void sleepWindowMatchesVanilla() {
+        assertFalse(NightRest.canSleepNow(6000, false, false), "Mediodia");
+        assertFalse(NightRest.canSleepNow(12541, false, false), "Un tick antes de poder dormir");
+        assertTrue(NightRest.canSleepNow(12542, false, false));
+        assertTrue(NightRest.canSleepNow(18000, false, false), "Medianoche");
+        assertFalse(NightRest.canSleepNow(23460, false, false), "Ya amanecio");
+        assertTrue(NightRest.canSleepNow(12010, true, false), "Con lluvia se puede antes");
+        assertTrue(NightRest.canSleepNow(6000, false, true), "Con tormenta siempre");
+        assertTrue(NightRest.canSleepNow(24000L * 5 + 18000, false, false), "Dias siguientes");
+    }
+
+    @Test
+    void bedRefusalsAreExplained() {
+        assertEquals("hay monstruos cerca de la cama", NightRest.bedRefusalReason("block.minecraft.bed.not_safe"));
+        assertEquals("solo se puede dormir de noche o con tormenta", NightRest.bedRefusalReason("block.minecraft.bed.no_sleep"));
+        assertNull(NightRest.bedRefusalReason("multiplayer.player.joined"));
+        assertNull(NightRest.bedRefusalReason(null));
+    }
+
+    @Test
+    void promptLinePushesSleepAtNight() {
+        String withBed = NightRest.promptLine(true, true, "red_bed", 23, null);
+        assertTrue(withBed.contains("red_bed a 23m"), withBed);
+        assertTrue(withBed.contains("PRIORIDAD"), withBed);
+        String noBed = NightRest.promptLine(true, true, null, -1, "hay monstruos cerca de la cama");
+        assertTrue(noBed.contains("No hay camas"), noBed);
+        assertTrue(noBed.contains("monstruos"), noBed);
+        assertTrue(NightRest.promptLine(true, false, null, -1, null).contains("EXPLOTAN"));
+    }
+
+    @Test
+    void rlDoesNotPunishSleeping() {
+        assertEquals(0.0, StrategyRL.computeReward("sleep", 0.0, 2000, false), 1e-9);
+        assertEquals(-0.8, StrategyRL.computeReward("idle", 0.0, 2000, false), 1e-9);
+        assertEquals(-15.0, StrategyRL.computeReward("sleep", 0.0, 2000, true), 1e-9, "Morir sigue castigado");
+    }
+}
