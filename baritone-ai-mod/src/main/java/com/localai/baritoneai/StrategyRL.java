@@ -81,10 +81,7 @@ public class StrategyRL {
         double dist = Math.hypot(px - state.targetX, pz - state.targetZ);
         if (state.lastDist >= 0.0 && !state.lastStrategy.isEmpty()) {
             double delta = state.lastDist - dist; // positivo = se acerco
-            double reward = died ? -15.0 : (delta * 0.2);
-            if (!died && delta >= 3.0) reward += 1.0;
-            if (!died && dist <= 16.0) reward += 100.0;
-            if (!died && Math.abs(delta) < 1.5) reward -= 0.8; // penaliza quedarse quieto
+            double reward = computeReward(state.lastStrategy, delta, dist, died);
             state.lastReward = reward;
             state.totalSteps++;
             StratStats s = state.stats.computeIfAbsent(state.lastStrategy, k -> new StratStats());
@@ -100,6 +97,21 @@ public class StrategyRL {
         state.lastDist = dist;
         state.lastStrategy = (nextStrategy == null || nextStrategy.isBlank()) ? "idle" : nextStrategy;
         save();
+    }
+
+    /** Estrategias que no son para avanzar: no se castigan por quedarse quieto. */
+    static boolean isRestStrategy(String strategy) {
+        return "sleep".equals(strategy);
+    }
+
+    static double computeReward(String strategy, double delta, double dist, boolean died) {
+        if (died) return -15.0;
+        double reward = delta * 0.2;
+        if (delta >= 3.0) reward += 1.0;
+        if (dist <= 16.0) reward += 100.0;
+        // penaliza quedarse quieto, salvo al dormir (antes dormir promediaba -3.2 y el LLM lo evitaba)
+        if (Math.abs(delta) < 1.5 && !isRestStrategy(strategy)) reward -= 0.8;
+        return reward;
     }
 
     public static String classifyStrategy(String baritoneCmd, String actionCmd) {
@@ -118,7 +130,7 @@ public class StrategyRL {
         return "idle";
     }
 
-    public synchronized String formatForPrompt(int px, int pz) {
+    public synchronized String formatForPrompt(int px, int pz, boolean nightCanSleep) {
         double dist = Math.hypot(px - state.targetX, pz - state.targetZ);
         double dx = state.targetX - px;
         double dz = state.targetZ - pz;
@@ -128,7 +140,9 @@ public class StrategyRL {
         StringBuilder sb = new StringBuilder();
         sb.append(String.format(Locale.US,
                 "- OBJETIVO FINAL RL: (X=%d, Z=%d) | dist=%dm | mejor=%dm | ultimo_reward=%.1f (%s)\n"
-                        + "- SIGUIENTE WAYPOINT RECOMENDADO (usa exactamente este comando para avanzar): goto %d %d\n",
+                        + (nightCanSleep
+                                ? "- SIGUIENTE WAYPOINT (para cuando amanezca; de noche primero dormir o refugiarse): goto %d %d\n"
+                                : "- SIGUIENTE WAYPOINT RECOMENDADO (usa exactamente este comando para avanzar): goto %d %d\n"),
                 state.targetX, state.targetZ, Math.round(dist),
                 state.bestDist == Double.MAX_VALUE ? Math.round(dist) : Math.round(state.bestDist),
                 state.lastReward, state.lastStrategy.isEmpty() ? "ninguna" : state.lastStrategy,
@@ -139,6 +153,7 @@ public class StrategyRL {
             sb.append("  Estrategias RL (mejor -> peor): ");
             int shown = 0;
             for (Map.Entry<String, StratStats> e : ranked) {
+                if (isRestStrategy(e.getKey())) continue; // dormir no compite con las estrategias de avance
                 if (shown > 0) sb.append(", ");
                 sb.append(String.format(Locale.US, "%s=%.1f(n=%d)", e.getKey(), e.getValue().avgReward, e.getValue().count));
                 if (++shown >= 5) break;

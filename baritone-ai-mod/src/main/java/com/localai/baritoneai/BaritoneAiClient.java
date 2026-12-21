@@ -108,6 +108,9 @@ public class BaritoneAiClient implements ClientModInitializer {
     private int lastIssuedZ = 0;
     private int lastBedCheckpointZ = Integer.MIN_VALUE;
     private long lastBedScanMs = 0L;
+    private long lastNightSleepAttemptMs = 0L;
+    private volatile String lastBedRefusal = null;
+    private volatile long lastBedRefusalMs = 0L;
     private boolean lastActionFailed = false;
     private int offHeadingWalkTicks = 0;
 
@@ -584,6 +587,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         });
 
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
+            onBedRefusalMessage(message); // los rechazos de cama llegan como overlay (barra de accion)
             if (overlay) return;
             onPlayerJoinMessage(message);
             onIncomingMessage(message.getString(), "", true);
@@ -695,6 +699,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                     if (needCheckpoint && worldInteractor.startSleep(client, baritone,
                             (x, z) -> isInsideDangerZone(bedDim, x, z))) {
                         DecisionLogger.log("CHECKPOINT", "Auto-checkpoint: yendo a cama cercana en Z=" + curZ);
+                    } else {
+                        tryNightSleep(client, bedDim);
                     }
                 }
             }
@@ -1084,6 +1090,43 @@ public class BaritoneAiClient implements ClientModInitializer {
             default -> {
             }
         }
+    }
+
+    private void rememberLife(String summary) {
+        synchronized (lifeMemory) {
+            lifeMemory.addLast(summary);
+            while (lifeMemory.size() > 6) lifeMemory.removeFirst();
+        }
+    }
+
+    /**
+     * De noche (o con tormenta) va solo a la cama segura mas cercana, sin esperar a que el LLM lo elija.
+     * Antes el LLM planeaba dormir en ~28% de los planes pero lo eligio 14 veces y durmio 4 en todo el log.
+     */
+    private void tryNightSleep(MinecraftClient client, String dim) {
+        ClientWorld w = client.world;
+        ClientPlayerEntity p = client.player;
+        if (w == null || p == null || p.isSleeping()) return;
+        if (!NightRest.canSleepNow(w.getTimeOfDay(), w.isRaining(), w.isThundering())) return;
+        long now = System.currentTimeMillis();
+        // Si la cama se rechazo hace poco (monstruos, ocupada...) o ya se intento, esperar antes de reintentar
+        if ((now - lastNightSleepAttemptMs) < 45000L || (now - lastBedRefusalMs) < 45000L) return;
+        lastNightSleepAttemptMs = now;
+        if (worldInteractor.startSleep(client, baritone, (x, z) -> isInsideDangerZone(dim, x, z))) {
+            DecisionLogger.log("DORMIR", "Es de noche (" + Math.floorMod(w.getTimeOfDay(), 24000L)
+                    + "t): yendo a dormir a la cama segura mas cercana");
+        }
+    }
+
+    /** Guarda el motivo cuando el server rechaza la cama (de dia, monstruos cerca, ocupada...). */
+    private void onBedRefusalMessage(Text message) {
+        if (message == null || !(message.getContent() instanceof TranslatableTextContent tc)) return;
+        String reason = NightRest.bedRefusalReason(tc.getKey());
+        if (reason == null) return;
+        lastBedRefusal = reason;
+        lastBedRefusalMs = System.currentTimeMillis();
+        DecisionLogger.log("DORMIR", "No pude dormir: " + reason);
+        rememberLife("No pude dormir: " + reason + ".");
     }
 
     private void handleInteractionEvent(MinecraftClient client, WorldInteractor.InteractionEvent ev) {
@@ -1857,6 +1900,11 @@ public class BaritoneAiClient implements ClientModInitializer {
                 if (worldInteractor.startSleep(client, baritone, (x, z) -> isInsideDangerZone(curDim, x, z))) {
                     return "sleep";
                 }
+                // Antes fallaba en silencio y el LLM creia que estaba durmiendo
+                rememberLife(client.world.getDimension().bedWorks()
+                        ? "Quise dormir pero no hay ninguna cama segura a 48 bloques."
+                        : "Quise dormir pero en esta dimension las camas explotan.");
+                DecisionLogger.log("DORMIR", "Pedido de dormir sin cama segura cerca");
             }
             case "recover_grave", "grave", "tumba" -> {
                 GraveEntry g = findLatestGrave(curDim, System.currentTimeMillis(), false);
@@ -1981,6 +2029,17 @@ public class BaritoneAiClient implements ClientModInitializer {
         String biome = w.getBiome(p.getBlockPos()).getKey().map(k -> k.getValue().toString()).orElse("desconocido");
         sb.append("- Entorno: ").append(phase).append(" (").append(tod).append("t), clima ").append(weather)
                 .append(", ").append(sky ? "exterior" : (p.getBlockY() < 58 ? "bajo tierra" : "bajo arbol/techo")).append(", bioma ").append(biome).append("\n");
+        boolean canSleep = NightRest.canSleepNow(tod, w.isRaining(), w.isThundering());
+        boolean bedsWork = w.getDimension().bedWorks();
+        if (canSleep || !bedsWork || tod >= 11000L) {
+            String bedDim = w.getRegistryKey().getValue().toString();
+            BlockPos bed = worldInteractor.findNearestBed(client, (x, z) -> isInsideDangerZone(bedDim, x, z));
+            String bedLabel = (bed == null) ? null
+                    : ModKnowledge.formatBlockId(Registries.BLOCK.getId(w.getBlockState(bed).getBlock()));
+            int bedDist = (bed == null) ? -1 : (int) Math.round(Math.sqrt(bed.getSquaredDistance(p.getBlockPos())));
+            String refusal = (System.currentTimeMillis() - lastBedRefusalMs) < 120000L ? lastBedRefusal : null;
+            sb.append(NightRest.promptLine(canSleep, bedsWork, bedLabel, bedDist, refusal));
+        }
 
         if (config.hasHome) {
             double hDist = Math.hypot(p.getBlockX() - config.homeX, p.getBlockZ() - config.homeZ);
@@ -2070,7 +2129,8 @@ public class BaritoneAiClient implements ClientModInitializer {
 
         String memBlock = memoryStore.formatForPrompt(p.getBlockX(), p.getBlockZ(), 5);
         if (!memBlock.isEmpty()) sb.append(memBlock);
-        sb.append(strategyRL.formatForPrompt(p.getBlockX(), p.getBlockZ()));
+        sb.append(strategyRL.formatForPrompt(p.getBlockX(), p.getBlockZ(),
+                w.getDimension().bedWorks() && NightRest.canSleepNow(tod, w.isRaining(), w.isThundering())));
 
         sb.append("- Recursos naturales cercanos (r20): ").append(scanNearbyResources(w, p.getBlockPos())).append("\n");
         sb.append("- Bloques interactivos/mods cercanos (r24): ").append(scanNearbyInteractiveBlocks(w, p.getBlockPos())).append("\n");
