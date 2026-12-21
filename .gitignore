@@ -19,5 +19,7 @@ baritone-ai-mod/logs/
 
 # Logs y configuracion legacy
 *.log
+# Excepcion: el log de decisiones si se sube (para depurar y mejorar al bot)
+!clanky_decisions.log
 baritone_ai_config.json
 hs_err_pid*.log
