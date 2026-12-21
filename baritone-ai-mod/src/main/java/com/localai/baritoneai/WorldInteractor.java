@@ -1,5 +1,6 @@
 package com.localai.baritoneai;
 
+import com.localai.baritoneai.game.skills.SkillLogic;
 import net.minecraft.block.BedBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
@@ -122,6 +123,16 @@ public class WorldInteractor {
 
     public boolean isRecoveringGrave() {
         return state != State.IDLE && activeActionTag.equals("TUMBA");
+    }
+
+    /** El animal ya murio y solo falta juntar los drops. */
+    public boolean isCollectingHuntLoot() {
+        return state == State.COLLECTING_HUNT_LOOT;
+    }
+
+    /** Ya hizo click en la tumba y esta esperando que se vacie. */
+    public boolean isClaimingGrave() {
+        return state == State.RECOVERING_GRAVE;
     }
 
     public BlockPos getActiveTargetPos() {
@@ -524,7 +535,7 @@ public class WorldInteractor {
         ClientWorld world = client.world;
 
         Entity best = null;
-        double bestDist = 28.0;
+        double bestDist = 48.0;
         for (Entity e : world.getEntities()) {
             if (!ModKnowledge.isHuntableEdibleAnimal(e)) continue;
             if (isDangerXZ != null && isDangerXZ.test(e.getBlockX(), e.getBlockZ())) continue;
@@ -543,7 +554,7 @@ public class WorldInteractor {
         targetPos = null;
         targetLabel = ModKnowledge.formatEntityLabel(best);
         activeActionTag = "CAZA";
-        deadlineMs = System.currentTimeMillis() + 20000L;
+        deadlineMs = System.currentTimeMillis() + SkillLogic.huntDeadlineMs(bestDist);
         lastRepathMs = 0L;
         repathCount = 0;
         followingEntity = false;
