@@ -19,14 +19,12 @@
   "autonomousChatCooldownSeconds": 180,
   "maxHomeRadius": 120,
   "hasHome": true,
-  "homeX": 1083,
-  "homeY": 62,
+  "homeX": 1079,
+  "homeY": 63,
   "homeZ": 10,
   "temperature": 0.7,
   "maxTokens": 400,
   "timeoutSeconds": 60,
   "enableThinking": false,
-  "reasoningBudget": 0,
-  "topP": 0.8,
-  "topK": 20
+  "reasoningBudget": 0
 }

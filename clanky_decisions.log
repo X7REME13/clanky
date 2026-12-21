@@ -9123,3 +9123,196 @@
 [18:01:15] [VIDA] pos=(1389,78,-193) hp=17.6 food=8 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer pollo crudo y moverme al waypoint" | cmd="#goto 1309 -10 (ok=true)" | act="" | emote=none | chat=""
 [18:01:32] [LLM_ERR] HTTP 503
 [18:01:45] [LLM_ERR] ConnectException: timeout/conexion
+[18:31:46] [INICIO] v1.4.8 modelo=Qwen3-14B-Q4_K_M.gguf persona=realista vidaAutonoma=true hasHome=true mods=37 mainGoal="SOBREVIVIR y llegar a las coordenadas X=0, Z=3000. Aprende de tus recompensas RL y prioriza las estrategias con mayor reward promedio." shortGoal="Avanzar hacia X=0, Z=3000 con seguridad (ej. goto en tramos hacia Z mayor), asegurando comida y equipo." mediumGoal="Mantener equipo y comida suficientes mientras reduces tu distancia a X=0, Z=3000."
+[18:32:17] [PLAN] 1) Retroceder lejos de la manada de zombies. 2) Buscar madera para arma si la espada falla. 3) Moverse hacia Z positivo despacio.
+[18:32:17] [PENSAMIENTO] Vida baja y muchos hostiles, mejor huyo seguro antes de que me coman o me exploten.
+[18:32:17] [RL] strat=goto_move reward=14.12 avg=4.78 dist=3416m best=1399m (target=0,3000)
+[18:32:17] [ORDEN] pos=(1392,63,-120) hp=17.6 food=8 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Huir de hostiles y buscar recursos básicos para no morir." | cmd="" | act="" | emote=none | chat="Llegué al bosque, hay demasiados zombis cerca y voy a ir directo a Z=3000 como manda el plan."
+[18:32:24] [PLAN] 1) Huir lejos de los hostiles. 2) Buscar una cama en una casa cercana. 3) Dormir para guardar el respawn.
+[18:32:24] [PENSAMIENTO] Estoy rodeado de zombies y criperos, tengo que huir rápido y buscar una cama antes de que caiga la noche.
+[18:32:24] [RL] strat=idle reward=-0.80 avg=-24.82 dist=3416m best=1399m (target=0,3000)
+[18:32:24] [VIDA] pos=(1392,63,-120) hp=17.6 food=8 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Seguro antes de que caiga la noche" | cmd="#goto 1311 63 (ok=true)" | act="" | emote=none | chat="Si los zombies son tan rápidos, mejor me voy antes de que empiecen a escribir en el chat."
+[18:32:54] [PLAN] 1) Seguir moviendome lejos de los hostiles. 2) Buscar una casa con cama cerca. 3) Dormir para guardar el respawn.
+[18:32:54] [PENSAMIENTO] Huir de estos zombis y buscar una cama para no morir en la noche
+[18:32:54] [MEMORIA] #196 [+1] Necesito encontrar una cama urgente, no puedo quedarme en el campo abierto de noche.
+[18:32:54] [RL] strat=goto_move reward=18.79 avg=4.82 dist=3328m best=1399m (target=0,3000)
+[18:32:54] [VIDA] pos=(1362,70,-36) hp=17.6 food=7 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Dormir en una cama para guardar el respawn antes de que caiga la noche." | cmd="#goto 1287 114 (ok=true)" | act="" | emote=none | chat=""
+[18:33:25] [PLAN] 1) Huir del creeper y bajar de altura. 2) Ir a la tumba (697,81,1108) para recuperar mi cama. 3) Dormir y guardar el respawn.
+[18:33:25] [PENSAMIENTO] Tengo un creeper cerca y la noche cae; debo huir rápido y revisar si esa tumba cercana tiene mi cama.
+[18:33:25] [MEMORIA] #197 [+1] La tumba en (697,81,1108) está a solo 230m y podría tener mi cama para salvar la noche.
+[18:33:25] [RL] strat=goto_move reward=16.83 avg=4.85 dist=3248m best=1399m (target=0,3000)
+[18:33:25] [VIDA] pos=(1302,62,24) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar cama de tumba para dormir y guardar respawn antes de que caiga la noche." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:33:55] [PLAN] 1) Ir a la tumba (697,81,1108). 2) Recuperar cama. 3) Dormir si es noche.
+[18:33:55] [PENSAMIENTO] Tengo hambre, hostiles a la redonda y una tumba con cama a 1km: voy a recuperar mi respawn.
+[18:33:55] [MEMORIA] #188 [+2] La tumba de (697,81,1108) tiene items, pero Skeletons rondan cerca.
+[18:33:55] [RL] strat=goto_move reward=19.69 avg=4.89 dist=3155m best=1399m (target=0,3000)
+[18:33:55] [VIDA] pos=(1247,68,102) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar cama de tumba (697,81,1108) para guardar respawn." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:34:24] [PLAN] 1) Ir a la tumba. 2) Recuperar cama. 3) Dormir si es noche.
+[18:34:24] [PENSAMIENTO] A 48m, la tumba es prioridad: recuperar cama para no morir en la noche.
+[18:34:24] [MEMORIA] #195 [+2] La tumba (697,81,1108) es peligrosa si hay hostiles cerca, mejor comer primero.
+[18:34:24] [RL] strat=goto_move reward=22.08 avg=4.93 dist=3049m best=1399m (target=0,3000)
+[18:34:24] [VIDA] pos=(1187,64,191) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar cama de tumba (697,81,1108) para guardar respawn." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:34:55] [PLAN] 1) recover_grave (697,81,1108). 2) Dormir si es noche. 3) Seguir avanzando a Z=3000.
+[18:34:55] [PENSAMIENTO] Voy a la tumba a por la cama, no puedo morir de nuevo sin guardar punto seguro.
+[18:34:55] [MEMORIA] #188 [+3] La tumba de (697,81,1108) tiene items, pero Skeletons rondan cerca.
+[18:34:55] [RL] strat=goto_move reward=21.36 avg=4.98 dist=2948m best=1399m (target=0,3000)
+[18:34:55] [VIDA] pos=(1124,70,275) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar cama de tumba para guardar respawn seguro." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:35:25] [PENSAMIENTO] Tengo criaturas cerca pero HP decente; voy a recuperar mi cama de la tumba para no morir al caer la noche.
+[18:35:25] [MEMORIA] #198 [+1] Cama en (697,81,1108) es vital para no respawnear lejos de aquí.
+[18:35:25] [RL] strat=goto_move reward=16.72 avg=5.01 dist=2869m best=1399m (target=0,3000)
+[18:35:25] [VIDA] pos=(1090,62,346) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar cama de tumba para guardar respawn seguro antes de que caiga la noche." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:35:55] [PLAN] 1) Hunt naturalist:boar (46m) x4. 2) Come rotten_flesh. 3) Evaluar si ir a la tumba o seguir huyendo.
+[18:35:55] [PENSAMIENTO] Tengo 1 comida y poca vida, mejor cazo jabalíes que ir a recuperar la tumba en la nada.
+[18:35:55] [RL] strat=goto_move reward=15.81 avg=5.03 dist=2795m best=1399m (target=0,3000)
+[18:35:55] [VIDA] pos=(1080,91,422) hp=17.6 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer jabalíes antes de que baje la vida" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[18:36:25] [PLAN] 1) Hunt naturalist:boar x4. 2) Come rotten_flesh. 3) Evaluar si ir a la tumba o seguir huyendo.
+[18:36:25] [PENSAMIENTO] HP bajo y noche cayendo, priorizo cazar jabalis para comer rápido sin pelear con zombis.
+[18:36:25] [MEMORIA] #199 [+1] Savanna de día, pero hostiles a la vista: mejor comer rápido que pelear.
+[18:36:25] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:36:25] [VIDA] pos=(1035,112,519) hp=17.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer jabalíes antes de que baje la vida" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[18:36:55] [PLAN] 1) Cazo al jabalí que tengo a la vista. 2) Como la carne podrida que tengo. 3) Me meto en una cueva o detrás de un árbol si bajan mis HP.
+[18:36:55] [PENSAMIENTO] Tengo 17 HP y un montón de zombis cerca, mejor hago rápido el jabalí y me escondo.
+[18:36:55] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:36:55] [VIDA] pos=(951,94,571) hp=17.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Matar al jabalí naturalist:boar rápido" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[18:37:25] [PLAN] 1) Matar jabalí con espada. 2) Comer carne si tengo. 3) Buscar cueva o árbol para cubrirme.
+[18:37:25] [PENSAMIENTO] Estoy rodeado de Pillagers y tengo poca vida, mejor cazo al jabalí rápido y me escondo antes de que baje la noche.
+[18:37:25] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:37:25] [VIDA] pos=(901,79,664) hp=17.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar jabalí y sobrevivir a los hostiles cercanos." | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat="Pillagers, no vayan por aquí que la comida está en el menú."
+[18:37:35] [PLAN] 1) Matar pillager cercano. 2) Comer carne del jabalí. 3) Buscar cobertura contra otros hostiles.
+[18:37:35] [PENSAMIENTO] Me lastimó un pillager, tengo que matarlo y comer rápido antes de que baje la vida.
+[18:37:35] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:37:35] [ORDEN] pos=(901,82,703) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Sobrevivir a los hostiles y recuperar vida." | cmd="" | act="FAIL:hunt naturalist:mauler" | emote=none | chat="Jaja, el pillager me quiso enseñar que no soy un villager, pero ahora le voy a enseñar que no tiene piedad."
+[18:37:54] [PLAN] 1) Comer la carne del jabalí. 2) Matar los pillagers cercanos. 3) Avanzar hacia el waypoint recomendado.
+[18:37:54] [PENSAMIENTO] Tengo hambre y hostiles a rededor, hay que comer y limpiar la zona antes de moverme.
+[18:37:54] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:37:54] [VIDA] pos=(885,86,769) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Recuperar salud y eliminar amenazas inmediatas" | cmd="" | act="FAIL:hunt naturalist:boar" | emote=none | chat=""
+[18:38:25] [PLAN] 1) Correr hacia la zebra para distraer a los hostiles. 2) Buscar un escondite rápido o huir. 3) Recuperar la tumba cuando la zona esté segura.
+[18:38:25] [PENSAMIENTO] Tengo 11 de vida y una horda de creepers y zombies cerca, no puedo esperar a ir a la tumba sin morir de nuevo.
+[18:38:25] [MEMORIA] #200 [+1] Las zonas cercanas a la tumba (697, 81, 1108) suelen tener hostiles, hay que limpiarla antes de entrar.
+[18:38:25] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:38:25] [VIDA] pos=(772,98,802) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Evitar morir con hostiles a 50m y recuperar la tumba." | cmd="#goto 790 89 780 (ok=true)" | act="" | emote=panic | chat=""
+[18:38:42] [PLAN] 1) Inspeccionar ovejas para obtener lana. 2) Dormir en cama si encuentro una. 3) Recuperar tumba cuando esté seguro.
+[18:38:42] [PENSAMIENTO] Hay corderos cerca, necesito lana para hacer cama y salvar mi culo.
+[18:38:42] [RL] strat=hunt_food reward=88.74 avg=7.38 dist=2356m best=1399m (target=0,3000)
+[18:38:42] [VIDA] pos=(790,89,780) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Obtener lana para cama y guardar respawn." | cmd="" | act="FAIL:inspect naturalist:sheep" | emote=none | chat=""
+[18:38:58] [PLAN] 1) Moverme un poco hacia Z=3000 para ganar distancia. 2) Buscar ovejas si no hay hostiles. 3) Cargar cama en primera oportunidad.
+[18:38:58] [PENSAMIENTO] Tengo hostiles a 30m y poca vida, mejor hago un poco de distancia antes de buscar ovejas.
+[18:38:58] [MEMORIA] #201 [+1] Priorizar moverse antes de interactuar cuando hay 10+ hostiles cercanos.
+[18:38:58] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:38:58] [VIDA] pos=(790,89,780) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Ganar distancia a Z=3000 y evitar hostiles inmediatos." | cmd="#goto 723 968 (ok=true)" | act="" | emote=none | chat=""
+[18:39:28] [PLAN] 1) Ir al waypoint seguro (665 1015) para alejarme de hostiles. 2) Buscar cama en la zona nueva. 3) Recuperar tumba si queda a mano después.
+[18:39:28] [PENSAMIENTO] Hay esqueletos y zombis cerca, mi vida es baja y necesito ganar distancia hacia Z=3000 rápido.
+[18:39:28] [RL] strat=mod_interact reward=18.61 avg=3.24 dist=2268m best=1399m (target=0,3000)
+[18:39:28] [VIDA] pos=(708,106,845) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Ganar distancia segura a Z=3000 y evitar hostiles." | cmd="#goto 665 1015 (ok=true)" | act="" | emote=none | chat=""
+[18:39:57] [PLAN] 1) Ir al waypoint 697 81 1108. 2) Recuperar la tumba y los items. 3) Dormir si es noche o buscar cama.
+[18:39:57] [PENSAMIENTO] Voy al waypoint recomendado para ganar seguridad antes de recuperar mi tumba.
+[18:39:57] [MEMORIA] #202 [+1] Recuperar tumba en (697,81,1108) mejora seguridad y items.
+[18:39:57] [RL] strat=goto_move reward=24.21 avg=5.08 dist=2152m best=1399m (target=0,3000)
+[18:39:57] [VIDA] pos=(674,107,956) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Ir al waypoint seguro y recuperar tumba cercana." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:40:28] [PLAN] 1) Ir al waypoint 697 81 1108. 2) Recuperar la tumba y los items. 3) Dormir si es noche o buscar cama.
+[18:40:28] [PENSAMIENTO] Tengo hostiles cerca y poca vida, mejor me va al waypoint seguro antes de hacerme un sandwich.
+[18:40:28] [MEMORIA] #203 [+1] Waypoint 697,81,1108 tiene tumba y es seguro.
+[18:40:28] [RL] strat=goto_move reward=19.36 avg=5.12 dist=2060m best=1399m (target=0,3000)
+[18:40:28] [VIDA] pos=(680,82,1055) hp=11.6 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Ir al waypoint seguro y recuperar tumba cercana." | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:40:57] [PLAN] 1) goto 624 1276 2) recover_grave si es seguro 3) buscar cama o cazar
+[18:40:57] [PENSAMIENTO] Atardecer y zombies cerca, me falta comida y cama, voy directo al waypoint seguro.
+[18:40:57] [RL] strat=goto_move reward=8.14 avg=5.13 dist=2025m best=1399m (target=0,3000)
+[18:40:57] [VIDA] pos=(697,71,1099) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Llegar al waypoint seguro y recuperar tumba." | cmd="#goto 624 1276 (ok=true)" | act="" | emote=none | chat=""
+[18:41:14] [PLAN] 1) recover_grave 2) comer rotten flesh 3) buscar cama urgente
+[18:41:14] [PENSAMIENTO] Estoy a 1m de mi tumba, con hambre y hostiles alrededor, mejor recupero mis items primero que seguir muriendo.
+[18:41:14] [RL] strat=goto_move reward=4.31 avg=5.13 dist=2008m best=1399m (target=0,3000)
+[18:41:14] [VIDA] pos=(698,88,1117) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar tumba en 697,81,1108 y comer" | cmd="#goto 697 81 1108 (ok=true)" | act="" | emote=none | chat=""
+[18:41:22] [TUMBA] Iniciando acercamiento a bloque yigd:grave (697, 81, 1108)
+[18:41:22] [CONTROL] /ai grave -> (697,81,1108)
+[18:41:31] [PLAN] 1) Ir al waypoint seguro para ganar distancia. 2) Buscar una cama en el camino o cazar ovejas. 3) Dormir para guardar el respawn antes de que caiga la noche.
+[18:41:31] [PENSAMIENTO] La tumba desapareció, los zombies se acercan y mi hambre es crítica, tengo que moverme rápido.
+[18:41:31] [MEMORIA] #204 [+1] La tumba en 697,81,1108 desapareció al llegar, probablemente fue borrada o es un glitch del mod YIGD.
+[18:41:31] [RL] strat=goto_move reward=-1.62 avg=5.11 dist=2016m best=1399m (target=0,3000)
+[18:41:31] [VIDA] pos=(697,81,1108) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Recuperar tumba en 697,81,1108 y comer" | cmd="#goto 628 1296 (ok=true)" | act="" | emote=none | chat="Ahh, la tumba se evaporó justo cuando llegué, no sé si fue un glitch o el server me jugó una. Mejor me muevo antes de que un zombie me dé una tumba propia."
+[18:41:59] [PLAN] 1) Esperar a que caiga la noche en mi punto actual. 2) Si hay ovejas cerca, cazar una para conseguir lana. 3) Dormir en una cama si encuentro una o ir al waypoint seguro.
+[18:41:59] [PENSAMIENTO] Hay zombis cerca y poca comida, mejor me quedo quieto hasta que baje el sol.
+[18:41:59] [RL] strat=goto_move reward=19.23 avg=5.14 dist=1925m best=1399m (target=0,3000)
+[18:41:59] [VIDA] pos=(664,97,1193) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Esperar a que baje el sol y buscar comida o lana." | cmd="" | act="" | emote=none | chat=""
+[18:42:30] [PLAN] 1) Moverme al waypoint 570 1464 para llegar a zona segura. 2) Dormir en cama si encuentro una para guardar respawn. 3) Buscar comida o lana si encuentro ovejas.
+[18:42:30] [PENSAMIENTO] Es de noche y hay zombies cerca, mejor corro hacia el waypoint seguro para no morir ahora.
+[18:42:30] [MEMORIA] #205 [+1] Recuperé la tumba en 697,81,1108 pero ya no estaba ahí, mejor usar waypoints.
+[18:42:30] [RL] strat=idle reward=22.82 avg=-24.45 dist=1816m best=1399m (target=0,3000)
+[18:42:30] [VIDA] pos=(628,107,1296) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llegar al waypoint seguro y dormir para guardar respawn." | cmd="" | act="" | emote=none | chat=""
+[18:42:44] [PLAN] 1) Ir al waypoint 559 1484. 2) Dormir si encuentro cama. 3) Cazar o minar comida.
+[18:42:44] [PENSAMIENTO] HP bajo y es de noche con hostiles; voy al waypoint recomendado y busco cama.
+[18:42:44] [MEMORIA] #204 [+2] La tumba en 697,81,1108 desapareció al llegar, probablemente fue borrada o es un glitch del mod YIGD.
+[18:42:44] [RL] strat=idle reward=-0.80 avg=-24.27 dist=1816m best=1399m (target=0,3000)
+[18:42:44] [VIDA] pos=(628,107,1296) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Ir al waypoint y dormir para respawn." | cmd="#goto 559 1484 (ok=true)" | act="" | emote=none | chat=""
+[18:43:14] [PLAN] 1) Cazar bass o oveja. 2) Ir a casa si hay cama. 3) Dormir para checkpoint.
+[18:43:14] [PENSAMIENTO] Tengo hambre y es de noche, necesito comida y guardar respawn.
+[18:43:14] [RL] strat=goto_move reward=20.71 avg=5.18 dist=1717m best=1399m (target=0,3000)
+[18:43:14] [VIDA] pos=(576,98,1382) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Comer y guardar respawn antes de avanzar" | cmd="#goto 595 96 1365 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:43:30] [PLAN] 1) Cazar bass para comerr. 2) Buscar oveja para lana y cama. 3) Dormir si encuentro cama o ir al waypoint seguro.
+[18:43:30] [PENSAMIENTO] Soy Clanky, estoy en medio de la nada y tengo que comermel o me como a los zombies
+[18:43:30] [MEMORIA] #206 [+1] Las tumbas aparecen y desaparecen, mejor guardar respawn en camas reales.
+[18:43:30] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:43:30] [VIDA] pos=(595,96,1365) hp=11.6 food=4 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass y conseguir lana para cama" | cmd="#goto 527 1553 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:44:00] [PLAN] 1) Cazar bass con espada. 2) Buscar oveja para lana. 3) Dormir en cama si encuentro.
+[18:44:00] [PENSAMIENTO] Voy a cazar bass para comer y luego a buscar una cama para guardar el respawn antes de seguir.
+[18:44:00] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:44:00] [VIDA] pos=(576,62,1410) hp=11.6 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass y conseguir lana para cama" | cmd="#goto 576 61 1399 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:44:15] [PLAN] 1) Cazar bass con espada. 2) Buscar cama o oveja para respawn. 3) Goto waypoint seguro.
+[18:44:15] [PENSAMIENTO] HP bajo y hambre crítica, mejor cazo bass que pelear con zombis antes de dormir.
+[18:44:15] [MEMORIA] #207 [+1] Zona con muchos hostiles no es segura para cazar si HP < 10.
+[18:44:15] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:44:15] [VIDA] pos=(576,58,1399) hp=11.6 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass y conseguir cama para respawn urgente." | cmd="" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:44:29] [PLAN] 1) Cazar bass cerca. 2) Subir al waypoint. 3) Buscar cama para dormir.
+[18:44:29] [PENSAMIENTO] Noche, muchos enemigos y poca vida: cazo bass rápido y huyo a dormir.
+[18:44:29] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:44:29] [VIDA] pos=(576,60,1399) hp=11.6 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass y conseguir cama para respawn urgente." | cmd="#goto 508 1587 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:44:59] [PLAN] 1) Cazar bass en el agua. 2) Buscar cama o lana. 3) Dormir en checkpoint.
+[18:44:59] [PENSAMIENTO] Necesito cazar el bass cercano para comida y buscar cama antes de que el sol suba
+[18:44:59] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:44:59] [VIDA] pos=(563,75,1452) hp=11.6 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Cazar bass y conseguir cama para respawn urgente." | cmd="#goto 540 1427 1439 (ok=true)" | act="FAIL:hunt naturalist:bass" | emote=none | chat=""
+[18:45:23] [PLAN] 1) Ir al waypoint seguro para huir de hostiles. 2) Buscar una cama o cazar ovejas para cama. 3) Dormir para guardar respawn.
+[18:45:23] [PENSAMIENTO] Estoy rodeado de zombies y creepers con hambre crítica, tengo que buscar comida y un checkpoint rápido antes de que el sol se ponga.
+[18:45:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[18:45:23] [VIDA] pos=(547,100,1469) hp=11.6 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llegar al waypoint y conseguir cama urgente." | cmd="#goto 486 1657 (ok=true)" | act="" | emote=none | chat=""
+[18:45:38] [PLAN] 1) Ir al waypoint para alejarme de hostiles. 2) Buscar cama o cazar oveja para lana. 3) Dormir para guardar respawn.
+[18:45:38] [PENSAMIENTO] Voy al waypoint para huir de los zombis y luego a dormir si encuentro cama.
+[18:45:38] [RL] strat=hunt_food reward=19.34 avg=7.48 dist=1626m best=1399m (target=0,3000)
+[18:45:38] [VIDA] pos=(547,100,1469) hp=11.6 food=3 armor=0 pico=0 sword=0 axe=0 blk=4/4 home=SI | plan="Llegar al waypoint y conseguir cama urgente." | cmd="#goto 480 1657 (ok=true)" | act="" | emote=none | chat=""
+[18:45:51] [REFLEJO] Creeper cercano -> escape direccional a (544,1501)
+[18:45:54] [MUERTE] (539,108,1508) radio=36m causa=ClankyBot was slain by Zombie
+[18:45:54] [RL] strat=goto_move reward=-15.00 avg=5.13 dist=1586m best=1399m (target=0,3000)
+[18:45:57] [TUMBA] Tumba detectada en (539,108,1508) dim=minecraft:overworld
+[18:45:57] [DORMIR] Iniciando acercamiento a bloque brown_bed (1078, 63, 10)
+[18:45:57] [CHECKPOINT] Auto-checkpoint: yendo a cama cercana en Z=9
+[18:45:57] [DORMIR] Click derecho en brown_bed (1078, 63, 10) (res=CONSUME)
+[18:45:59] [PLAN] 1) Ir al waypoint 470 1702 para huir de hostiles. 2) Buscar cama en camino o cazar oveja. 3) Dormir para guardar respawn urgente.
+[18:45:59] [PENSAMIENTO] Estoy rodeado de zombis y tengo hambre, mejor corro al waypoint antes de que me coman.
+[18:45:59] [RL] strat=idle reward=-318.47 avg=-26.53 dist=3179m best=1399m (target=0,3000)
+[18:45:59] [VIDA] pos=(1079,63,10) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y conseguir cama urgente." | cmd="#goto 470 1702 (ok=true)" | act="" | emote=panic | chat=""
+[18:46:00] [DORMIR] Desperto tras dormir en brown_bed (1078, 63, 10)
+[18:46:00] [CHECKPOINT] Respawn y home actualizados a cama (1079,63,10)
+[18:46:08] [PLAN] 1) Coger un par de troncos y comida para no andar a pelo. 2) Moverme lento hacia el waypoint recomendado sin prisa. 3) Dormir si vuelvo a ser noche para guardar el punto seguro.
+[18:46:08] [PENSAMIENTO] Respawné en la cama de casa, estoy vivo y lejos de esa zona de zombies locos que me mató.
+[18:46:08] [MEMORIA] #208 [+1] leccion: morir por zombie sin picar ni comida es fatal, mejor volver a casa rápido y no andar solo al caer la noche.
+[18:46:08] [RL] strat=goto_move reward=5.39 avg=5.13 dist=3157m best=1399m (target=0,3000)
+[18:46:08] [VIDA] pos=(1053,63,24) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Reponer recursos básicos y avanzar seguro al waypoint 1011 198." | cmd="#mine 4 oak_log (ok=true)" | act="" | emote=none | chat=""
+[18:46:11] [REFLEJO] Creeper cercano -> escape direccional a (1046,30)
+[18:46:21] [PLAN] 1) Minear troncos cercanos (ojo: no miner casas). 2) Ir al waypoint 967 213 para seguridad. 3) Dormir en la cama del waypoint para guardar respawn.
+[18:46:21] [PENSAMIENTO] Noche, sin herramientas y rodeado de zombies: hay que coger madera rápido y volver al waypoint.
+[18:46:21] [RL] strat=mine reward=2.60 avg=-2.72 dist=3149m best=1399m (target=0,3000)
+[18:46:21] [VIDA] pos=(1046,60,30) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recolectar madera y avanzar al waypoint seguro." | cmd="#mine 6 oak_log (ok=true)" | act="" | emote=none | chat=""
+[18:46:46] [CRAFTEO] planks x1 (Oak Planks)
+[18:46:47] [CRAFTEO] stick (Stick)
+[18:46:47] [MUERTE] (1102,71,-11) radio=36m causa=ClankyBot was shot by Skeleton
+[18:46:47] [RL] strat=mine reward=-15.00 avg=-2.87 dist=3206m best=1399m (target=0,3000)
+[18:46:49] [PLAN] 1) Huir de los enemigos cercanos. 2) Llegar al waypoint 1032 178. 3) Dormir en la cama para respawn seguro.
+[18:46:49] [PENSAMIENTO] Me pegaron un zancadilla y me quedé corto, mejor corro hacia el waypoint antes de que me termine la vida.
+[18:46:51] [TUMBA] Tumba detectada en (1102,71,-11) dim=minecraft:overworld
+[18:46:58] [PLAN] 1) Ir al waypoint 1033 177. 2) Buscar cama en camino. 3) Dormir para guardar respawn.
+[18:46:58] [PENSAMIENTO] Sin cama a la vista, voy directo al waypoint recomendado para asegurarme antes de que se ponga peor.
+[18:46:58] [MEMORIA] #209 [+1] Necesito cama urgente, no puedo morir sin respawn.
+[18:46:58] [RL] strat=idle reward=42.06 avg=-26.01 dist=3001m best=1399m (target=0,3000)
+[18:46:58] [ORDEN] pos=(-9,98,-1) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint seguro y conseguir cama para respawn." | cmd="#goto 1033 177 (ok=true)" | act="" | emote=none | chat=""
+[18:47:05] [PLAN] 1) Guiarse al waypoint -8 199. 2) Esconderse o correr si me atacan. 3) Dormir en cama si encuentro una al llegar.
+[18:47:05] [PENSAMIENTO] Es de noche y tengo hostiles rodeando; tengo que moverme rápido hacia el waypoint recomendado sin quedarme quieto.
+[18:47:05] [RL] strat=goto_move reward=1.79 avg=5.12 dist=2997m best=1399m (target=0,3000)
+[18:47:05] [VIDA] pos=(18,98,3) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint -8 199 y evitar hostiles." | cmd="#goto -8 199 (ok=true)" | act="" | emote=panic | chat=""
