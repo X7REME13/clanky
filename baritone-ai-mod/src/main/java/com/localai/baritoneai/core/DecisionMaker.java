@@ -13,6 +13,10 @@ import java.util.concurrent.CompletableFuture;
 public class DecisionMaker {
     static final int MAX_ATTEMPTS = 3;
     static final long RETRY_AFTER_MS = 60_000L;
+    /** Sin respuesta tras este tiempo se trata como modelo caido. */
+    static final long ANSWER_LIMIT_MS = 90_000L;
+    /** Pasado este tiempo sin volver a una situacion, lo que se probo entonces ya no cuenta. */
+    static final long FORGET_MS = 10 * 60_000L;
 
     private final Advisor advisor;
     private final Journal journal;
@@ -22,6 +26,8 @@ public class DecisionMaker {
     private final List<Order> failedFirst = new ArrayList<>();
     private int attempts = 0;
     private long pauseUntilMs = 0L;
+    private long askedMs;
+    private long lastActiveMs;
     private CompletableFuture<Advisor.Advice> pending;
     private List<Option> pendingOptions = List.of();
     private final Deque<Order> plan = new ArrayDeque<>();
@@ -62,8 +68,9 @@ public class DecisionMaker {
     }
 
     /** Un paso del plan termino. Devuelve true si el plan quedo completo y salio bien. */
-    public boolean stepDone(Order step, SkillResult r) {
+    public boolean stepDone(Order step, SkillResult r, long nowMs) {
         if (firstStep == null) return false;
+        lastActiveMs = nowMs;
         if (!r.isOk()) {
             note(step + " -> fallo: " + r.reason());
             plan.clear();
@@ -87,10 +94,11 @@ public class DecisionMaker {
      * o una orden inmediata si hay que cubrirse hasta poder preguntar de nuevo.
      */
     public Order consult(RuleResult r, WorldState s, Memory m) {
-        if (!r.situation().equals(situation)) {
+        if (!r.situation().equals(situation) || s.nowMs - lastActiveMs > FORGET_MS) {
             reset();
             situation = r.situation();
         }
+        lastActiveMs = s.nowMs;
         if (pending == null) {
             if (s.nowMs < pauseUntilMs) return null;
             if (attempts >= MAX_ATTEMPTS) {
@@ -103,16 +111,21 @@ public class DecisionMaker {
             attempts++;
             pendingOptions = r.options();
             journal.log("CONSULTA", situation + " (intento " + attempts + "): " + r.reason());
+            askedMs = s.nowMs;
             pending = advisor.ask(new Advisor.Question(situation, r.reason(), s, m, r.options(), List.copyOf(tried)));
             return null;
         }
-        if (!pending.isDone()) return null;
-
         Advisor.Advice a;
-        try {
-            a = pending.join();
-        } catch (RuntimeException e) {
-            a = Advisor.Advice.failed(String.valueOf(e.getMessage()));
+        if (!pending.isDone()) {
+            if (s.nowMs - askedMs < ANSWER_LIMIT_MS) return null;
+            pending.cancel(true);
+            a = Advisor.Advice.failed("tardo mas de " + ANSWER_LIMIT_MS / 1000 + "s");
+        } else {
+            try {
+                a = pending.join();
+            } catch (RuntimeException e) {
+                a = Advisor.Advice.failed(String.valueOf(e.getMessage()));
+            }
         }
         pending = null;
         if (!a.error().isEmpty()) {
