@@ -21,10 +21,6 @@
   "walkingCycleSeconds": 30,
   "autonomousChatCooldownSeconds": 180,
   "maxHomeRadius": 120,
-  "hasHome": true,
-  "homeX": 297,
-  "homeY": 76,
-  "homeZ": 853,
   "temperature": 0.7,
   "maxTokens": 400,
   "timeoutSeconds": 60,
@@ -32,5 +28,6 @@
   "reasoningBudget": 0,
   "topP": 0.0,
   "pickUpOwnBed": false,
+  "logFullPrompts": false,
   "topK": 0
 }

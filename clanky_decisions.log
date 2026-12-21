@@ -9746,3 +9746,495 @@
 [19:28:51] [PENSAMIENTO] Estoy rodeado de zombie y creeper con hambre cero y sin herramientas, voy a cazar rápido algo para comer y tallar madera.
 [19:28:51] [RL] strat=goto_move reward=9.50 avg=5.49 dist=2823m best=1399m (target=0,3000)
 [19:28:51] [VIDA] pos=(-103,132,179) hp=7.0 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Comer y equiparme para huir de la noche." | cmd="" | act="FAIL:hunt pig" | emote=none | chat=""
+[19:43:28] [INICIO] v1.4.12 modeloConfig=Qwen3-14B-Q4_K_M.gguf persona=realista vidaAutonoma=true hasHome=true mods=37 mainGoal="SOBREVIVIR y llegar a las coordenadas X=0, Z=3000. Aprende de tus recompensas RL y prioriza las estrategias con mayor reward promedio." shortGoal="Avanzar hacia X=0, Z=3000 con seguridad (ej. goto en tramos hacia Z mayor), asegurando comida y equipo." mediumGoal="Mantener equipo y comida suficientes mientras reduces tu distancia a X=0, Z=3000."
+[19:43:42] [REFLEJO] Creeper cercano -> escape direccional a (-103,197)
+[19:43:43] [MUERTE] (-104,132,183) radio=36m causa=ClankyBot was slain by Spider
+[19:43:43] [RL] strat=hunt_food reward=-15.00 avg=7.35 dist=2819m best=1399m (target=0,3000)
+[19:43:46] [TUMBA] Tumba detectada en (-103,133,183) dim=minecraft:overworld
+[19:43:50] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3368 (cache 0) resp=171 52.9tok/s 7.5s fin=stop
+[19:43:50] [PLAN] 1) Minear 6 troncos de acacia cerca. 2) Hacer un refugio rápido con los moss block. 3) Comer cuando tenga fruta o ir a buscar al amanecer.
+[19:43:50] [PENSAMIENTO] Me puse a rastras por un esqueleto, ahora necesito madera urgente antes de que la lluvia haga un baño de sangre.
+[19:43:50] [RL] strat=idle reward=-37.62 avg=-26.32 dist=3007m best=1399m (target=0,3000)
+[19:43:50] [ORDEN] pos=(5,91,-7) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Sobrevivir la noche y conseguir madera para herramientas." | cmd="#mine 6 acacia_log (ok=true)" | act="" | emote=panic | chat="Otra vez? Si no me matan con un flechazo, me muero de sed de madera."
+[19:43:59] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3563 (cache 2308) resp=149 55.4tok/s 4.2s fin=stop
+[19:43:59] [PLAN] 1) Ir a buscar troncos de acacia. 2) Hacer un refugio rápido. 3) Esperar al amanecer a comer.
+[19:43:59] [PENSAMIENTO] Estoy en un bioma de arbustos con lluvia y hostiles cerca, necesito madera urgente para un refugio.
+[19:43:59] [RL] strat=mine reward=2.96 avg=-3.09 dist=2997m best=1399m (target=0,3000)
+[19:43:59] [ORDEN] pos=(36,96,3) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Consolidar madera para sobrevivir la noche sin morir a un zombie." | cmd="" | act="" | emote=none | chat=""
+[19:44:10] [REFLEJO] Arquero Stray a 12m (hp=14.0) -> huyendo a (104,30)
+[19:44:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3966 (cache 2308) resp=133 55.7tok/s 4.4s fin=stop
+[19:44:14] [PLAN] 1) Buscar cama o talar arbol para taparme. 2) Dormir si hay cama o aguantar hasta amanecer. 3) Recoger madera y herramientas al amanecer.
+[19:44:14] [PENSAMIENTO] Es de noche y hay zombis; tengo que refugiarme rápido o moro antes de lograr nada.
+[19:44:14] [DORMIR] Iniciando acercamiento a bloque orange_bed (134, 95, 54)
+[19:44:14] [MEMORIA] #225 [+1] Priorizar camas o refugio inmediato de noche en lugar de explorar.
+[19:44:14] [RL] strat=idle reward=5.31 avg=-26.10 dist=2976m best=1399m (target=0,3000)
+[19:44:14] [VIDA] pos=(100,101,26) hp=15.8 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Sobrevivir la noche sin morir a hostiles cercanos." | cmd="" | act="sleep" | emote=none | chat=""
+[19:44:24] [DORMIR] Click derecho en orange_bed (134, 95, 54) (res=CONSUME)
+[19:44:29] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3783 (cache 2308) resp=158 56.0tok/s 4.6s fin=stop
+[19:44:29] [PLAN] 1) Esperar amanecer. 2) Minear madera y hacer herramientas. 3) Usar goto para avanzar hacia Z=3000.
+[19:44:29] [PENSAMIENTO] El respawn está guardado, pero sin herramientas no sirvo de nada. A amanecer necesito talar esos 47 acacia para no seguir muriendo.
+[19:44:29] [MEMORIA] #226 [+1] Respawn guardado en cama naranja, priorizar madera al amanecer
+[19:44:29] [RL] strat=sleep reward=6.33 avg=-1.84 dist=2949m best=1399m (target=0,3000)
+[19:44:29] [ORDEN] pos=(134,95,54) hp=17.8 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera y fabricar herramientas al amanecer" | cmd="" | act="" | emote=none | chat="Bien, respawn listo. Ahora solo espero a que el sol salga para no morir de hambre antes de talar madera."
+[19:44:29] [DORMIR] Desperto tras dormir en orange_bed (134, 95, 54)
+[19:44:29] [CHECKPOINT] Respawn y home actualizados a cama (133,95,54)
+[19:44:44] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4073 (cache 0) resp=115 54.8tok/s 6.8s fin=stop
+[19:44:44] [PLAN] 1) Usar surface para salir a buscar comida. 2) Minear madera y hacer herramientas. 3) Comer y avanzar hacia Z=3000.
+[19:44:44] [PENSAMIENTO] Amaneció, tengo hambre y necesito madera para fabricar herramientas y comida.
+[19:44:44] [RL] strat=idle reward=-0.79 avg=-25.91 dist=2949m best=1399m (target=0,3000)
+[19:44:44] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[19:44:44] [VIDA] pos=(133,95,54) hp=17.8 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salgo a superficie para conseguir comida y madera." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[19:45:11] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3969 (cache 2307) resp=95 54.3tok/s 3.7s fin=stop
+[19:45:11] [PLAN] 1) Usar surface para salir. 2) Minear madera y hacer herramientas. 3) Comer y avanzar.
+[19:45:11] [PENSAMIENTO] Salgo a superficie para buscar madera y comida antes de que bajen los hostiles
+[19:45:11] [RL] strat=surface reward=-15.06 avg=-2.30 dist=3024m best=1399m (target=0,3000)
+[19:45:11] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[19:45:11] [VIDA] pos=(43,96,-24) hp=17.8 food=13 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Salgo a superficie para conseguir comida y madera." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[19:45:36] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4001 (cache 2307) resp=167 54.6tok/s 5.1s fin=stop
+[19:45:36] [PLAN] 1) Volver al spawn de la casa con goto. 2) Talar madera y craftear herramientas. 3) Comer y volver a la superficie con seguridad.
+[19:45:36] [PENSAMIENTO] Tengo 35m de creepers y 0 herramientas, salir a la superficie con la cabeza es suicidio
+[19:45:36] [RL] strat=surface reward=-15.36 avg=-2.34 dist=3101m best=1399m (target=0,3000)
+[19:45:36] [VIDA] pos=(-28,99,-101) hp=17.8 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Huir de la nada y armar una hacha antes de que me explote la cabeza" | cmd="#goto 133 95 54 (ok=true)" | act="" | emote=panic | chat="Los creepers van a ser mis pesadillas si sigo con las manos vacías"
+[19:46:05] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4060 (cache 2307) resp=126 55.6tok/s 4.4s fin=stop
+[19:46:05] [PLAN] 1) Volver al spawn con goto. 2) Talar madera y armar hacha. 3) Comer y volver a cazar.
+[19:46:05] [PENSAMIENTO] Estoy rodeado de esqueletos y zombies sin armas, tengo que volver a la casa para craftear antes de que me coman.
+[19:46:05] [RL] strat=goto_move reward=16.46 avg=5.52 dist=3024m best=1399m (target=0,3000)
+[19:46:05] [VIDA] pos=(70,95,-23) hp=17.8 food=7 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Volver al refugio para fabricar herramientas urgentemente" | cmd="#goto 133 95 54 (ok=true)" | act="" | emote=none | chat=""
+[19:46:36] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4176 (cache 2307) resp=129 55.2tok/s 4.6s fin=stop
+[19:46:36] [PLAN] 1) Cosechar trigo cercano. 2) Comer para recuperar hambre. 3) Talar madera y armar hacha/pico.
+[19:46:36] [PENSAMIENTO] Hambre crítica, no hay comida y los zombis me miran feo, tengo que agarrar algo rápido antes de que me maten.
+[19:46:36] [MEMORIA] #227 [+1] Guardar cama siempre para no perder el spawn en este servidor.
+[19:46:36] [RL] strat=goto_move reward=15.96 avg=5.54 dist=2949m best=1399m (target=0,3000)
+[19:46:36] [VIDA] pos=(133,95,54) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Comer trigo y armar herramientas urgentemente" | cmd="#farm (ok=true)" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:46:52] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4171 (cache 2307) resp=103 55.7tok/s 4.1s fin=stop
+[19:46:52] [PLAN] 1) Cazar pollo para comer. 2) Talar madera para herramientas. 3) Ir al waypoint recomendado.
+[19:46:52] [PENSAMIENTO] Hambre baja y sin herramientas, mejor cazo pollo rápido que caminar hasta la aldea de la muerte.
+[19:46:52] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:46:52] [VIDA] pos=(133,104,73) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo para recuperar hambre y tener comida." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:46:55] [REFLEJO] Auto-comer Melon Slice (hambre=6/20, hp=17.8)
+[19:46:58] [REFLEJO] Auto-comer Melon Slice (hambre=8/20, hp=17.8)
+[19:47:01] [REFLEJO] Auto-comer Melon Slice (hambre=10/20, hp=17.8)
+[19:47:07] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4090 (cache 2307) resp=105 64.1tok/s 3.8s fin=stop
+[19:47:07] [PENSAMIENTO] Tengo hambre, zombis cerca y no tengo herramienta, voy a cazar ese pollo que vi antes de ir a dormir.
+[19:47:07] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:47:07] [VIDA] pos=(136,103,73) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo para recuperar hambre y tener comida." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:47:23] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4081 (cache 2307) resp=164 55.6tok/s 5.1s fin=stop
+[19:47:23] [PLAN] 1) Recupero mi tumba para sacarme el pico. 2) Talo madera para tener stock de herramientas. 3) Voy al waypoint recomendado.
+[19:47:23] [PENSAMIENTO] Tengo zombies cerca, pero la tumba de mi equipamiento está a 9m y es la forma más rápida de recuperar herramientas para no volver a estar a mano vacía.
+[19:47:23] [TUMBA] Iniciando acercamiento a bloque yigd:grave (-103, 133, 183)
+[19:47:23] [MEMORIA] #228 [+1] Recuperar tumba propia (-104,132,183) es más rápido que cazar pollo cuando ya no tenes herramientas.
+[19:47:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:47:23] [VIDA] pos=(136,103,73) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar herramientas de tumba cercana para no estar a mano vacía" | cmd="" | act="recover_grave" | emote=none | chat=""
+[19:48:13] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4000 (cache 2307) resp=144 55.9tok/s 4.6s fin=stop
+[19:48:13] [PLAN] 1) Cazo pollo para comer. 2) Talo madera para craftear pico. 3) Avanzo hacia el waypoint.
+[19:48:13] [PENSAMIENTO] Tengo hambre y sin herramientas, la prioridad es comer algo rápido y craftear un pico para sobrevivir.
+[19:48:13] [MEMORIA] #229 [+1] La tumba en (-103,133,183) es segura ahora que es día, pero no tengo pico para abrirla rápido.
+[19:48:13] [RL] strat=hunt_food reward=19.61 avg=7.45 dist=2856m best=1399m (target=0,3000)
+[19:48:13] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar hambre y fabricar herramientas básicas para no morir." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:48:28] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3998 (cache 2307) resp=127 54.5tok/s 4.4s fin=stop
+[19:48:28] [PENSAMIENTO] Zona con hostiles cerca, mejor cazo pollos que arriesguearme ahora sin herramientas.
+[19:48:28] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:48:28] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo urgente para recuperar hambre antes de enfrentarme a nada." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:48:42] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4036 (cache 2307) resp=107 61.9tok/s 3.8s fin=stop
+[19:48:42] [PENSAMIENTO] Tengo hambre y hostiles cerca, mejor cazo pollo rápido antes de que me exploten.
+[19:48:42] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:48:42] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo urgente para recuperar hambre antes de enfrentarme a nada." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:48:58] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4017 (cache 2307) resp=116 55.4tok/s 4.1s fin=stop
+[19:48:58] [PLAN] 1) Cazo pollo para comer rapido. 2) Talo madera con la mano para que craftee. 3) Avanzo hacia el waypoint.
+[19:48:58] [PENSAMIENTO] Tengo hambre y no tengo pico, necesito madera urgente para craftear antes de que el creeper explote.
+[19:48:58] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:48:58] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo y talo madera para fabricar herramientas basicas." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:49:13] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4003 (cache 2307) resp=148 55.2tok/s 4.7s fin=stop
+[19:49:13] [PLAN] 1) Cazo pollo para recuperar hambre urgente. 2) Talé madera con la mano para que craftee auto. 3) Avanzo con goto a 68 345.
+[19:49:13] [PENSAMIENTO] Estoy a 40m de pollos y sin herramientas, necesito comer rápido y craftear antes de que el esqueleto llegue.
+[19:49:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:49:13] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar hambre y armar herramientas básicas antes de moverme." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:49:28] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4010 (cache 2307) resp=115 55.1tok/s 4.1s fin=stop
+[19:49:28] [PLAN] 1) Cazó pollo hasta llenar hambre. 2) Talo troncos con la mano. 3) Goto a 68 345 cuando tenga picos.
+[19:49:28] [PENSAMIENTO] Voy a cazar pollo para recuperar hambre y luego coger madera para que me arme las herramientas.
+[19:49:28] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:49:28] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo urgente para recuperar hambre antes de moverme." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:49:43] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3990 (cache 2307) resp=154 55.4tok/s 4.8s fin=stop
+[19:49:43] [PLAN] 1) Cazo pollo hasta llenar hambre. 2) Talo troncos con la mano para que crafteo picos. 3) Goto a 68 345 con equipo listo.
+[19:49:43] [PENSAMIENTO] Hambre crítica, mano vacía y esqueleto cerca: cazo pollo primero, luego talo madera para armar picos.
+[19:49:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:49:43] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo urgente para recuperar hambre y fabricar herramientas antes de moverme." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:49:57] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4006 (cache 2307) resp=124 66.4tok/s 3.9s fin=stop
+[19:49:57] [PENSAMIENTO] Hambre baja, tengo pollos cerca y necesito herramientas antes de ir a la tumba
+[19:49:57] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:49:57] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo urgente para recuperar hambre y fabricar herramientas antes de moverme." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:50:13] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4012 (cache 2307) resp=121 61.3tok/s 4.0s fin=stop
+[19:50:13] [PLAN] 1) Cazar pollo para llenar el hambre. 2) Talar troncos a mano para que craftee el pico. 3) Ir a 68 345 con equipo listo.
+[19:50:13] [PENSAMIENTO] Hambre crítica y sin pico, necesito carne y madera rápido antes de irme.
+[19:50:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:50:13] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo urgente para recuperar hambre y fabricar herramientas antes de moverme." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:50:28] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4013 (cache 2307) resp=127 56.8tok/s 4.3s fin=stop
+[19:50:28] [PENSAMIENTO] Tengo hambre y sin pico, cazo pollo rápido y talo madera para armar herramientas antes de irme.
+[19:50:28] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:50:28] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Sacar hambre y pico antes de avanzar hacia Z=3000" | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:50:43] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4015 (cache 2307) resp=148 53.5tok/s 4.8s fin=stop
+[19:50:43] [PLAN] 1) Cazar pollo urgente. 2) Talar madera para el pico. 3) Goto 68 345 con equipo.
+[19:50:43] [PENSAMIENTO] Hambre al rojo vivo, necesito pollo ya antes de que esos esqueletos me den lo que merecen.
+[19:50:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:50:43] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llenar hambre con pollo antes de armar herramientas" | cmd="" | act="FAIL:hunt chicken" | emote=none | chat="si moris por hambre antes que por esqueletos, al menos te mueres de hambre no de miedo"
+[19:50:57] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3987 (cache 2307) resp=99 53.8tok/s 3.9s fin=stop
+[19:50:57] [PENSAMIENTO] Tengo hambre y sin pico, primero cazo pollo para comer.
+[19:50:57] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:50:57] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo para comer y fabricar herramientas" | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:51:13] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3979 (cache 2307) resp=136 56.8tok/s 4.4s fin=stop
+[19:51:13] [PENSAMIENTO] Hambre al 12, sin pico ni herramientas, hay pollos cerca y skeletos lejos, cazo pollo primero.
+[19:51:13] [MEMORIA] #230 [+1] Zona (-104, 132, 183) es de muerte, evitarla.
+[19:51:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:51:13] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo para comer y fabricar herramientas" | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:51:27] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3970 (cache 2307) resp=109 63.6tok/s 3.7s fin=stop
+[19:51:27] [PENSAMIENTO] Tengo hambre, no tengo herramientas y hay pollos cerca; cazo uno para comer y luego talo madera.
+[19:51:27] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:51:27] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo para comer y fabricar herramientas" | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:51:43] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3976 (cache 2307) resp=125 50.9tok/s 4.5s fin=stop
+[19:51:43] [PLAN] 1) Cazo pollo para comer. 2) Talo madera para herramientas. 3) Goto 68 345.
+[19:51:43] [PENSAMIENTO] Tengo hambre y sin herramientas, mejor cazo pollo rápido antes de irme a la montaña volcánica.
+[19:51:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:51:43] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar pollo para recuperar hambre y fabricar herramientas básicas." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:51:58] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3966 (cache 2307) resp=111 55.7tok/s 4.0s fin=stop
+[19:51:58] [PLAN] 1) Cazo pollo para recuperar hambre. 2) Talos madera para fabricar herramientas. 3) Goto 68 345.
+[19:51:58] [PENSAMIENTO] Hay pollos cerca, cazo uno para comer y armarme el pico antes de irme al waypoint
+[19:51:58] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:51:58] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Recuperar hambre y fabricar herramientas básicas antes de avanzar." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:52:13] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=3951 (cache 2307) resp=112 55.1tok/s 4.0s fin=stop
+[19:52:13] [PLAN] 1) Cazo pollo urgente. 2) Talos troncos para herramienta. 3) Goto 68 345.
+[19:52:13] [PENSAMIENTO] Mato gallina, como y talo madera para sacar el pico antes de irme al waypoint.
+[19:52:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:52:13] [VIDA] pos=(73,166,145) hp=17.8 food=12 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazo pollo y talo madera para tener herramientas antes de moverme." | cmd="#mine 4 oak_log (ok=true)" | act="" | emote=none | chat=""
+[19:52:40] [CRAFTEO] planks x1 (Oak Planks)
+[19:52:41] [CRAFTEO] stick (Stick)
+[19:52:42] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4080 (cache 2307) resp=91 52.0tok/s 3.9s fin=stop
+[19:52:42] [PLAN] 1) Subir a la superficie. 2) Cazar pollo. 3) Talar madera.
+[19:52:42] [PENSAMIENTO] Estoy bajo tierra sin herramientas y con hostiles cerca, hay que salir rápido.
+[19:52:42] [RL] strat=hunt_food reward=-1.04 avg=7.38 dist=2857m best=1399m (target=0,3000)
+[19:52:43] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[19:52:43] [VIDA] pos=(-25,121,143) hp=17.8 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la cueva y conseguir herramientas básicas." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[19:52:43] [CRAFTEO] planks x1 (Oak Planks)
+[19:52:44] [CRAFTEO] crafting_table (Crafting Table)
+[19:53:03] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4013 (cache 2307) resp=120 53.3tok/s 4.3s fin=stop
+[19:53:03] [PLAN] 1) Salir a la superficie. 2) Cazar pollo. 3) Talar madera para herramientas.
+[19:53:03] [PENSAMIENTO] Tengo hambre y dos creepers cerca, mejor subo a la superficie para cazar pollo antes de tocar nada.
+[19:53:03] [RL] strat=surface reward=-6.80 avg=-2.35 dist=2891m best=1399m (target=0,3000)
+[19:53:03] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[19:53:03] [VIDA] pos=(-110,124,111) hp=17.8 food=9 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la cueva y conseguir herramientas básicas." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[19:53:21] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4148 (cache 2307) resp=108 51.2tok/s 4.3s fin=stop
+[19:53:21] [PLAN] 1) Salir a la superficie con goto. 2) Cazar pollo si aparece. 3) Talar madera para herramientas.
+[19:53:21] [PENSAMIENTO] Estoy en alpina, tengo hambre y sin herramientas, debo salir de la cueva rápido.
+[19:53:21] [RL] strat=surface reward=-2.69 avg=-2.35 dist=2905m best=1399m (target=0,3000)
+[19:53:21] [VIDA] pos=(-179,100,101) hp=17.8 food=8 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la cueva y conseguir herramientas básicas." | cmd="#goto -150 299 (ok=true)" | act="" | emote=none | chat=""
+[19:53:42] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4173 (cache 2307) resp=116 52.1tok/s 4.5s fin=stop
+[19:53:42] [PLAN] 1) Salir a la superficie con goto. 2) Cazar pollo para comer. 3) Talar madera si es necesario.
+[19:53:42] [PENSAMIENTO] Tengo hambre, sin herramientas y una cueva llena de zombis detrás; mejor a la superficie a cazar pollo rápido.
+[19:53:42] [RL] strat=goto_move reward=-3.65 avg=5.52 dist=2923m best=1399m (target=0,3000)
+[19:53:42] [VIDA] pos=(-239,94,87) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la cueva y conseguir herramientas básicas." | cmd="#goto -232 273 (ok=true)" | act="" | emote=none | chat=""
+[19:53:59] [SALUDO] Nahue115 entro al servidor; saludo en 10s
+[19:54:12] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4176 (cache 2307) resp=118 52.2tok/s 4.5s fin=stop
+[19:54:12] [PLAN] 1) goto -229 375 2) farm wild_tomatoes 3) craft basic tools
+[19:54:12] [PENSAMIENTO] Salgo de la cueva y voy al waypoint, la muerte en las arañas fue por no tener nada, ahora tengo huesos y sigo vivo.
+[19:54:12] [RL] strat=goto_move reward=21.41 avg=5.56 dist=2821m best=1399m (target=0,3000)
+[19:54:12] [VIDA] pos=(-246,118,190) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la cueva y conseguir herramientas básicas." | cmd="#goto -229 375 (ok=true)" | act="" | emote=none | chat=""
+[19:54:42] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4221 (cache 2307) resp=129 53.0tok/s 4.7s fin=stop
+[19:54:42] [PLAN] 1) Moverse hacia -216 482 2) Verificar si hay comida en el camino 3) Preparar herramientas si cayo madera
+[19:54:42] [PENSAMIENTO] Estoy rodeado de zombies y creepers con hambre, mejor me muevo rápido hacia el waypoint recomendado antes de que explote algo.
+[19:54:42] [RL] strat=goto_move reward=22.99 avg=5.60 dist=2711m best=1399m (target=0,3000)
+[19:54:42] [VIDA] pos=(-230,117,299) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Salir de la zona segura de hostiles y avanzar hacia el waypoint recomendado." | cmd="#goto -216 482 (ok=true)" | act="" | emote=none | chat=""
+[19:55:12] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4225 (cache 2307) resp=115 53.5tok/s 4.4s fin=stop
+[19:55:12] [PLAN] 1) Cazo algo rápido para no morir de hambre 2) Busco una cama o aldea para dormir 3) Avanzo hacia el waypoint mañana
+[19:55:12] [PENSAMIENTO] Es de noche y tengo hambre, mejor bajo a buscar comida antes de irme a morir.
+[19:55:12] [RL] strat=goto_move reward=21.67 avg=5.64 dist=2607m best=1399m (target=0,3000)
+[19:55:12] [VIDA] pos=(-233,89,403) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Comer algo y dormir para guardar respawn" | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
+[19:55:39] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4204 (cache 2307) resp=138 51.4tok/s 4.9s fin=stop
+[19:55:39] [PLAN] 1) Cazo oveja para carne. 2) Busco cama o me refugio. 3) Dormir para checkpoint.
+[19:55:39] [PENSAMIENTO] Hambre crítica y noche: necesito comida rápido y refugiarme antes de que los zombis vengan.
+[19:55:39] [MEMORIA] #231 [+1] Hambre baja urgente: cazar ovejas es más eficiente que buscar cultivos de día.
+[19:55:39] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:55:39] [VIDA] pos=(-216,78,482) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Comer carne y guardar respawn en cama." | cmd="" | act="FAIL:hunt sheep" | emote=none | chat="si la oveja no corre hoy voy a tener que comer huesos con gusto"
+[19:55:53] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4185 (cache 2307) resp=106 52.6tok/s 4.3s fin=stop
+[19:55:53] [PLAN] 1) Talar troncos cercanos. 2) Craftear herramientas y comida. 3) Buscar cama o dormir.
+[19:55:53] [PENSAMIENTO] Hambre crujiente, sin herramientas y noche: necesito madera urgente y luego una cama para no resucitar en la nada.
+[19:55:53] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:55:53] [VIDA] pos=(-216,78,482) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Madera y herramientas para cazar y dormir seguro." | cmd="" | act="" | emote=none | chat=""
+[19:56:08] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4174 (cache 2307) resp=117 55.2tok/s 4.4s fin=stop
+[19:56:08] [PLAN] 1) Cazo oveja cerca para carne y lana. 2) Crafteo herramientas y cama. 3) Me despiento en la cama para guardar respawn.
+[19:56:08] [PENSAMIENTO] Es de noche y tengo hambre, mejor busco una oveja para comer y craftear lana para cama urgente.
+[19:56:08] [RL] strat=hunt_food reward=17.04 avg=7.46 dist=2527m best=1399m (target=0,3000)
+[19:56:08] [VIDA] pos=(-216,78,482) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Cazar oveja, hacer cama y dormir para salvar el respawn." | cmd="" | act="FAIL:hunt sheep" | emote=none | chat=""
+[19:56:23] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4200 (cache 2307) resp=103 64.4tok/s 3.8s fin=stop
+[19:56:23] [PLAN] 1) cazo oveja cerca. 2) crafteo cama. 3) duermo para checkpoint.
+[19:56:23] [PENSAMIENTO] Es de noche y tengo hambre, mejor cazo oveja para comer y hacer cama antes de moverme.
+[19:56:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:56:23] [VIDA] pos=(-216,78,482) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Cazar oveja, hacer cama y dormir para salvar el respawn." | cmd="" | act="FAIL:hunt sheep" | emote=none | chat=""
+[19:56:39] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4171 (cache 2307) resp=136 56.2tok/s 4.7s fin=stop
+[19:56:39] [PLAN] 1) Cazo oveja para lana. 2) Crafteo cama. 3) Duermo para no morir de nuevo.
+[19:56:39] [PENSAMIENTO] Espera, soy Clanky, no soy una máquina de chat. Pero si tenés que preguntarlo: ¿por qué morís si sos tan listo?
+[19:56:39] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:56:39] [VIDA] pos=(-216,78,482) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Cazar oveja, hacer cama y dormir para salvar el respawn." | cmd="" | act="FAIL:hunt sheep" | emote=none | chat=""
+[19:56:53] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4183 (cache 2307) resp=126 53.0tok/s 4.6s fin=stop
+[19:56:53] [PLAN] 1) Mineo troncos para herramientas. 2) Cazo ave o cerdo para comer. 3) Crafteo cama si tengo lana o busco aldea.
+[19:56:53] [PENSAMIENTO] Hambre baja, noche y sin herramientas: necesito madera rápido y comida antes de quedarme solo.
+[19:56:53] [MEMORIA] #232 [+1] Nunca viajar de noche sin cama o refugio cerca.
+[19:56:53] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:56:53] [VIDA] pos=(-216,78,482) hp=17.8 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=2/2 home=SI | plan="Madera y comida urgente antes de amanecer." | cmd="#mine 8 oak_log (ok=true)" | act="" | emote=none | chat=""
+[19:57:09] [CRAFTEO] planks x1 (Oak Planks)
+[19:57:09] [CRAFTEO] Mesa colocada en -249, 93, 466
+[19:57:10] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[19:57:11] [CRAFTEO] stick (Stick)
+[19:57:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4167 (cache 2307) resp=132 53.2tok/s 4.7s fin=stop
+[19:57:14] [PLAN] 1) mine 4 oak_log para herramientas. 2) mine 4 acacia_log para madera extra. 3) Cazo ave o cerdo cuando tenga comida.
+[19:57:14] [PENSAMIENTO] Estoy a oscuras con hambre y zombies cerca, necesito madera urgente antes de amanecer o morir.
+[19:57:14] [MEMORIA] #233 [+1] No usar goto de noche sin camas cercanas; refugiarse primero.
+[19:57:14] [RL] strat=hunt_food reward=-3.77 avg=7.37 dist=2546m best=1399m (target=0,3000)
+[19:57:14] [VIDA] pos=(-248,92,466) hp=17.8 food=6 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Madera y comida urgente antes de amanecer para sobrevivir." | cmd="#mine 4 oak_log (ok=true)" | act="" | emote=none | chat=""
+[19:57:30] [CRAFTEO] planks x1 (Oak Planks)
+[19:57:31] [CRAFTEO] crafting_table (Crafting Table)
+[19:57:34] [CRAFTEO] planks x1 (Oak Planks)
+[19:57:34] [CRAFTEO] Mesa colocada en -230, 91, 447
+[19:57:35] [CRAFTEO] wooden_sword (Wooden Sword)
+[19:57:36] [CRAFTEO] wooden_axe (Wooden Axe)
+[19:57:37] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4229 (cache 2307) resp=108 54.9tok/s 4.2s fin=stop
+[19:57:37] [PLAN] 1) Cazo cerdo o elefante para comida. 2) Busco cama o recolecto lana. 3) Dormo para guardar respawn.
+[19:57:37] [PENSAMIENTO] Es noche, tengo hambre y hostiles cerca, mejor cazo algo rápido antes de ir a dormir.
+[19:57:37] [RL] strat=mine reward=-3.65 avg=-3.10 dist=2564m best=1399m (target=0,3000)
+[19:57:37] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer y dormir para no morir de noche." | cmd="" | act="FAIL:hunt pig" | emote=none | chat=""
+[19:57:53] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4258 (cache 2307) resp=130 53.4tok/s 4.8s fin=stop
+[19:57:53] [PLAN] 1) Cazo cerdo o elefante cercano para comer. 2) Busco un árbol para taparme si algo aparece. 3) Si amanece, avanzo hacia el waypoint.
+[19:57:53] [PENSAMIENTO] Es de noche, tengo hambre y criaturas cerca, necesito comida rápida o refugiarme.
+[19:57:53] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:57:53] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar animal para aliviar hambre antes de amanecer." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:58:08] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4277 (cache 2307) resp=148 51.6tok/s 5.2s fin=stop
+[19:58:08] [PLAN] 1) Cazo elefante para comida urgente. 2) Reúno madera para cubrirme si suelta humo. 3) Camino a la cama más cercana al amanecer.
+[19:58:08] [PENSAMIENTO] Hambre crítica, es de noche y los creepers rondan, mejor cazo un elefante antes de que el sol salga.
+[19:58:08] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:58:08] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para aliviar hambre antes de amanecer." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:58:23] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4288 (cache 2307) resp=127 55.5tok/s 4.6s fin=stop
+[19:58:23] [PLAN] 1) Cazo elefante cercano. 2) Recojo comida que caiga. 3) Me refugio si baja el sol.
+[19:58:23] [PENSAMIENTO] Hambre crítica y criaturas volando; cazo elefante antes de que me coman.
+[19:58:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:58:23] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para no morir de hambre antes de amanecer." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:58:38] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4272 (cache 2307) resp=154 55.5tok/s 5.1s fin=stop
+[19:58:38] [PLAN] 1) Cazo elefante. 2) Recojo drops. 3) Voy a mi tumba (-103,133,183) para recuperar items.
+[19:58:38] [PENSAMIENTO] Hambre crítica y noche, cazo ese elefante y si cae lana, me voy a la tumba a por mis cosas.
+[19:58:38] [MEMORIA] #234 [+1] Recuperar items de (-103,133,183) antes de dormir si tengo lana.
+[19:58:38] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:58:38] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante y recuperar items de tumba cercana." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:58:53] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4305 (cache 2307) resp=141 55.7tok/s 4.9s fin=stop
+[19:58:53] [PLAN] 1) Cazo elefante. 2) Recojo meat/drops. 3) Me refugio o avanzo si amaneció.
+[19:58:53] [PENSAMIENTO] HP bajo y hambre crítica, cazo elefante para comer rápido y no morir antes de amanecer.
+[19:58:53] [MEMORIA] #235 [+1] Zona (-103,133,183) mata rápido con arañas, evitar a toda costa.
+[19:58:53] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:58:53] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para recuperar vida y hambre antes de la noche." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:59:09] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4321 (cache 2307) resp=159 54.5tok/s 5.3s fin=stop
+[19:59:09] [PLAN] 1) Matar elefante. 2) Comer carne. 3) Buscar cama o volver a casa antes de que salga el sol.
+[19:59:09] [PENSAMIENTO] Estoy rodeado de muertos y hambriento, el elefante es la única salida lógica.
+[19:59:09] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:59:09] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante urgente para no morir de hambre y hostiles." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat="Si el elefante no cae, le hago el último favor y le corto la cabeza con la espada."
+[19:59:23] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4309 (cache 2307) resp=131 53.2tok/s 4.9s fin=stop
+[19:59:23] [PLAN] 1) Matar elefante cercano. 2) Comer carne. 3) Buscar cama o volver a casa antes de amanecer.
+[19:59:23] [PENSAMIENTO] Tengo hambre y es de noche, tengo que matar al elefante antes de que los zombies me coman.
+[19:59:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:59:23] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante urgente para no morir de hambre y hostiles." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:59:38] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4301 (cache 2307) resp=133 53.5tok/s 4.9s fin=stop
+[19:59:38] [PLAN] 1) Cazar elefante naturalista. 2) Comer carne cruda. 3) Ir a casa o buscar cama si hay luz.
+[19:59:38] [PENSAMIENTO] Hambre crítica, elefante cerca y noche: cazo para comer antes de que el zombi me pique.
+[19:59:38] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:59:38] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para no morir de hambre y hostiles." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[19:59:53] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4321 (cache 2307) resp=116 55.1tok/s 4.5s fin=stop
+[19:59:53] [PLAN] 1) Cazar elefante naturalista. 2) Comer carne cruda. 3) Ir a casa o buscar cama si hay luz.
+[19:59:53] [PENSAMIENTO] Es de noche, tengo hambre y hostiles cerca, mejor cazo ese elefante antes de ir a dormir.
+[19:59:53] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[19:59:53] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para no morir de hambre y hostiles." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[20:00:09] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4306 (cache 2307) resp=161 51.3tok/s 5.6s fin=stop
+[20:00:09] [PLAN] 1) Moverse hacia los elefantes para cazarlos. 2) Comer la carne cruda ganada. 3) Buscar una cama o aldea para dormir y guardar el respawn.
+[20:00:09] [PENSAMIENTO] Tengo hambre, es de noche y hay elefantes cercanos que parecen la solución más rápida, pero tengo que tener cuidado con los esqueletos.
+[20:00:09] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:00:09] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para no morir de hambre y hostiles." | cmd="#goto -230 91 446 (ok=true)" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[20:00:23] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4331 (cache 2307) resp=111 54.3tok/s 4.5s fin=stop
+[20:00:23] [PLAN] 1) Hunt naturalist:elephant. 2) Comer carne cruda. 3) Buscar cama o refugio.
+[20:00:23] [PENSAMIENTO] Tengo hambre y hostiles cerca; voy a cazar el elefante rápido y luego me refugio.
+[20:00:23] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:00:23] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante urgente para no morir de hambre y hostiles." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[20:00:38] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4350 (cache 2307) resp=125 53.7tok/s 4.7s fin=stop
+[20:00:38] [PLAN] 1) Buscar cama o refugio urgente. 2) Si no hay cama, refugiarme con bloques. 3) Cazar elefante al amanecer.
+[20:00:38] [PENSAMIENTO] Es de noche, estoy muriendo de hambre y tengo zombis cerca, no puedo cazar elefante ahora.
+[20:00:38] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:00:38] [VIDA] pos=(-230,91,446) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Sobrevivir a la noche y recuperar comida." | cmd="#goto -230 65 446 (ok=true)" | act="" | emote=none | chat=""
+[20:01:08] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4387 (cache 2307) resp=116 51.3tok/s 4.8s fin=stop
+[20:01:08] [PLAN] 1) Cazar elefante ahora mismo. 2) Comer carne. 3) Buscar cama o refugiarme con bloques.
+[20:01:08] [PENSAMIENTO] Hambre crítica y noche, necesito comida urgente y un refugio antes de moverme.
+[20:01:08] [RL] strat=hunt_food reward=-1.00 avg=7.30 dist=2565m best=1399m (target=0,3000)
+[20:01:08] [VIDA] pos=(-230,68,445) hp=17.8 food=6 armor=0 pico=0 sword=0 axe=0 blk=5/5 home=SI | plan="Cazar elefante para recuperar hambre y vida urgente." | cmd="#goto -212 644 (ok=true)" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[20:01:38] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4382 (cache 2307) resp=109 61.2tok/s 4.3s fin=stop
+[20:01:38] [PLAN] 1) Cazar elefante ahora. 2) Comer carne. 3) Buscar cama o refugiarme con bloques.
+[20:01:38] [PENSAMIENTO] Hambre crítica y es de noche: cazo elefante rápido y luego me tapo con bloques.
+[20:01:38] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:01:38] [VIDA] pos=(-223,81,445) hp=17.8 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar elefante para recuperar hambre y vida urgente." | cmd="" | act="FAIL:hunt naturalist:elephant" | emote=none | chat=""
+[20:02:09] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4273 (cache 2307) resp=153 53.7tok/s 5.2s fin=stop
+[20:02:09] [PLAN] 1) Taparse con los Coarse Dirt para evitar hostiles. 2) Esperar amanecer sin moverse. 3) Cazar elefante o coger cultivos al día.
+[20:02:09] [PENSAMIENTO] Es de noche y hay hostiles cerca; no cazo elefante, me refugio con bloques para sobrevivir la noche.
+[20:02:09] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:02:09] [VIDA] pos=(-202,89,482) hp=17.8 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Refugiarse con bloques para sobrevivir la noche y evitar hostiles cercanos." | cmd="" | act="FAIL:mine 4 Coarse Dirt" | emote=none | chat=""
+[20:02:23] [REFLEJO] Arquero Draining Yeeter Thorny Skeleton a 12m (hp=11.8) -> huyendo a (-223,555)
+[20:02:26] [REFLEJO] Arquero Skeleton a 8m (hp=5.8) -> huyendo a (-202,528)
+[20:02:28] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4016 (cache 2307) resp=178 55.5tok/s 5.2s fin=stop
+[20:02:28] [PLAN] 1) Colocar los 4 Coarse Dirt para cubrirme. 2) Esperar amanecer sin moverme. 3) Buscar comida o ir a la aldea si hay gente.
+[20:02:28] [PENSAMIENTO] Duchito de sangre y me tapo con tierra, que los esqueletos no me vean hasta que salga el sol.
+[20:02:28] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:02:28] [ORDEN] pos=(-212,91,539) hp=1.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Refugiarse con bloques para sobrevivir la noche y evitar hostiles cercanos." | cmd="" | act="" | emote=none | chat="Uf, casi me quitan la vida, mejor me tapo y espero a que salga el sol para no ser un meme más."
+[20:02:29] [REFLEJO] Arquero Skeleton a 15m (hp=1.3) -> huyendo a (-199,518)
+[20:02:32] [REFLEJO] Arquero Draining Yeeter Thorny Skeleton a 14m (hp=1.3) -> huyendo a (-211,504)
+[20:02:35] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4366 (cache 2307) resp=178 54.9tok/s 5.7s fin=stop
+[20:02:35] [PLAN] 1) Poner los 4 Coarse Dirt encima para cubrirme. 2) Esperar al amanecer sin moverme ni hacer ruido. 3) Revisar si el villager sigue ahí para comer o hablar.
+[20:02:35] [PENSAMIENTO] Estoy a un paso de morir, me tapo rápido con el barro y espero a que el sol salte.
+[20:02:35] [MEMORIA] #236 [+1] El villager está muy cerca, podría ser una fuente de comida o items si sobrevivo la noche.
+[20:02:35] [RL] strat=hunt_food reward=15.33 avg=7.36 dist=2494m best=1399m (target=0,3000)
+[20:02:35] [VIDA] pos=(-208,91,515) hp=1.3 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Refugiarse con bloques para sobrevivir la noche y evitar hostiles cercanos." | cmd="" | act="FAIL:mine 4 Coarse Dirt" | emote=none | chat="Si me mato ahora, el server se va a reír tanto que se quiebra el chat."
+[20:02:37] [REFLEJO] Creeper cercano -> escape direccional a (-208,521)
+[20:02:41] [REFLEJO] Arquero Skeleton a 12m (hp=1.3) -> huyendo a (-206,499)
+[20:02:42] [REFLEJO] Creeper cercano -> escape direccional a (-206,534)
+[20:02:44] [MUERTE] (-202,91,526) radio=36m causa=ClankyBot was shot by Skeleton
+[20:02:44] [RL] strat=idle reward=-15.00 avg=-25.84 dist=2482m best=1399m (target=0,3000)
+[20:02:47] [TUMBA] Tumba detectada en (-202,91,526) dim=minecraft:overworld
+[20:02:54] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4169 (cache 2307) resp=143 56.1tok/s 4.8s fin=stop
+[20:02:54] [PLAN] 1) Dormir en la cama naranja. 2) Juntar madera cerca. 3) Alejarme hacia Z positivo.
+[20:02:54] [PENSAMIENTO] Muri por flecha de esqueleto, mejor dormir y alejarme de ese punto para no repetir el error.
+[20:02:54] [DORMIR] Iniciando acercamiento a bloque orange_bed (134, 95, 54)
+[20:02:54] [MEMORIA] #237 [+1] leccion: morir por flecha de esqueleto cerca de (-202, 91, 526) es fatal, hay que alejarse inmediatamente.
+[20:02:54] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:02:54] [VIDA] pos=(133,95,54) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Dormir para fijar spawn lejos de la muerte." | cmd="" | act="sleep" | emote=none | chat=""
+[20:02:54] [DORMIR] Click derecho en orange_bed (134, 95, 54) (res=CONSUME)
+[20:02:59] [DORMIR] Desperto tras dormir en orange_bed (134, 95, 54)
+[20:02:59] [CHECKPOINT] Respawn y home actualizados a cama (133,95,54)
+[20:02:59] [DORMIR] Iniciando acercamiento a bloque orange_bed (134, 95, 54)
+[20:02:59] [DORMIR] Es de noche (22198t): yendo a dormir a la cama segura mas cercana
+[20:02:59] [DORMIR] Click derecho en orange_bed (134, 95, 54) (res=CONSUME)
+[20:02:59] [DORMIR] No pude dormir: solo se puede dormir de noche o con tormenta
+[20:03:00] [CHECKPOINT] Respawn y home actualizados a cama (133,95,54)
+[20:03:12] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4293 (cache 2307) resp=121 52.7tok/s 4.6s fin=stop
+[20:03:12] [PLAN] 1) Subir a la superficie con surface. 2) Buscar madera y comida. 3) Hacer herramientas básicas.
+[20:03:12] [PENSAMIENTO] Estoy abajo sin comida y sin herramientas, mejor subir a buscar algo antes de que vuelvan los zombis.
+[20:03:12] [RL] strat=idle reward=-93.35 avg=-26.31 dist=2949m best=1399m (target=0,3000)
+[20:03:12] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[20:03:12] [VIDA] pos=(133,95,54) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Subir a la superficie para conseguir madera y comida urgente." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[20:03:43] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4206 (cache 2307) resp=139 54.0tok/s 4.9s fin=stop
+[20:03:43] [PLAN] 1) Surface para explotar madera. 2) Crafteo auto de herramientas. 3) Cazar o buscar comida.
+[20:03:43] [PENSAMIENTO] Estoy en la superficie, tengo madera cerca y debo hacer herramientas para sobrevivir a los hostiles.
+[20:03:43] [MEMORIA] #238 [+1] Hay 83 troncos de roble cerca, aprovechemos eso antes de que caiga la noche.
+[20:03:43] [RL] strat=surface reward=-25.62 avg=-2.41 dist=3077m best=1399m (target=0,3000)
+[20:03:43] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[20:03:43] [VIDA] pos=(177,97,-72) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Hacer herramientas basicas con los troncos de oak_log que hay cerca." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[20:04:08] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4187 (cache 2307) resp=120 54.7tok/s 4.5s fin=stop
+[20:04:08] [PLAN] 1) Ir a superficie con goto. 2) Talas oak_log para herramientas. 3) Cazo comida si puedo.
+[20:04:08] [PENSAMIENTO] Voy a la superficie urgente, sin herramientas y con zombies cerca no es ideal, pero necesito madera para crafteo auto.
+[20:04:08] [RL] strat=surface reward=-25.12 avg=-2.48 dist=3203m best=1399m (target=0,3000)
+[20:04:08] [ANTI-BUCLE] Bloqueado #surface en exterior/Y>=62 -> #explore
+[20:04:08] [VIDA] pos=(191,95,-197) hp=20.0 food=19 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Subir a superficie para conseguir madera y herramientas básicas." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[20:04:25] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4202 (cache 2307) resp=135 53.1tok/s 4.8s fin=stop
+[20:04:25] [PLAN] 1) Ir a la superficie con goto. 2) Tallar troncos para herramienta. 3) Cazar oveja para lana y comida.
+[20:04:25] [PENSAMIENTO] Tengo que subir rápido a la superficie, coger madera y hacerme herramientas antes de que esos creepers me den la bienvenida eterna.
+[20:04:25] [RL] strat=surface reward=-15.57 avg=-2.51 dist=3281m best=1399m (target=0,3000)
+[20:04:25] [VIDA] pos=(191,92,-275) hp=20.0 food=17 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Subir a superficie y hacer herramientas básicas urgentemente." | cmd="#goto 183 -57 (ok=true)" | act="" | emote=none | chat=""
+[20:04:55] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4138 (cache 2307) resp=137 55.9tok/s 4.7s fin=stop
+[20:04:55] [PLAN] 1) Ir a la superficie con goto 175 48. 2) Talar los troncos de roble cercanos automaticamente. 3) Esperar que el crafteo haga pico y hacha.
+[20:04:55] [PENSAMIENTO] Tengo hostiles al rededor y no tengo herramientas, tengo que subir a la superficie rapido para talar madera antes de que me coman.
+[20:04:55] [RL] strat=goto_move reward=30.80 avg=5.69 dist=3132m best=1399m (target=0,3000)
+[20:04:55] [VIDA] pos=(187,92,-126) hp=20.0 food=14 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Subir a superficie y conseguir madera urgente para herramientas." | cmd="#goto 175 48 (ok=true)" | act="" | emote=none | chat=""
+[20:05:25] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4146 (cache 2307) resp=118 55.8tok/s 4.3s fin=stop
+[20:05:25] [PLAN] 1) Goto 161 197. 2) Talar madera con la mano. 3) Crafteo auto hace pico.
+[20:05:25] [PENSAMIENTO] Tengo hueso, zombies cerca y sin herramientas; mejor ir al waypoint recomendado antes de que se oscurezca.
+[20:05:25] [RL] strat=goto_move reward=30.13 avg=5.75 dist=2986m best=1399m (target=0,3000)
+[20:05:25] [VIDA] pos=(172,91,19) hp=20.0 food=10 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y talar madera urgente." | cmd="#goto 161 197 (ok=true)" | act="" | emote=none | chat=""
+[20:05:53] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4104 (cache 2307) resp=40 53.7tok/s 2.9s fin=stop
+[20:05:53] [PENSAMIENTO] Estoy en la savana a la luz del día, tengo hambre y sin pico; voy al waypoint recomendado para talar madera y craftear herramientas.
+[20:05:53] [RL] strat=goto_move reward=25.94 avg=5.80 dist=2861m best=1399m (target=0,3000)
+[20:05:53] [VIDA] pos=(173,111,144) hp=20.0 food=8 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y talar madera urgente." | cmd="" | act="" | emote=none | chat=""
+[20:06:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4174 (cache 2307) resp=129 54.1tok/s 4.6s fin=stop
+[20:06:14] [PLAN] 1) Goto 150 397. 2) Talar madera con la mano. 3) Comer bayas del suelo.
+[20:06:14] [PENSAMIENTO] Tengo hambre y sin herramientas, voy al waypoint a talar madera y comer bayas.
+[20:06:14] [RL] strat=idle reward=11.92 avg=-26.04 dist=2807m best=1399m (target=0,3000)
+[20:06:14] [VIDA] pos=(161,127,198) hp=20.0 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y conseguir madera para herramientas." | cmd="#goto 150 397 (ok=true)" | act="" | emote=none | chat=""
+[20:06:44] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4101 (cache 2307) resp=160 57.5tok/s 4.9s fin=stop
+[20:06:44] [PLAN] 1) Goto 162 469. 2) Talar madera con la mano. 3) Comer bayas del suelo.
+[20:06:44] [PENSAMIENTO] Hay demasiados creepers y zombies cerca, mejor me muevo rápido hacia el waypoint recomendado antes de que exploten.
+[20:06:45] [MEMORIA] #239 [+1] Zona (-202,91,526) muy peligrosa por flechazos.
+[20:06:45] [RL] strat=goto_move reward=18.80 avg=5.83 dist=2718m best=1399m (target=0,3000)
+[20:06:45] [VIDA] pos=(175,118,288) hp=20.0 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y conseguir madera para herramientas." | cmd="#goto 162 469 (ok=true)" | act="" | emote=panic | chat="Mira, si no toco madera pronto voy a ser confeti por culpa de los creepers."
+[20:07:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4116 (cache 2307) resp=116 52.1tok/s 4.4s fin=stop
+[20:07:14] [PLAN] 1) Goto 159 583. 2) Talar madera con la mano. 3) Comer bayas o cazar animal.
+[20:07:14] [PENSAMIENTO] Tengo hambre y sin herramientas, voy al waypoint a talar madera y comer lo que encuentre.
+[20:07:14] [RL] strat=goto_move reward=23.63 avg=5.87 dist=2604m best=1399m (target=0,3000)
+[20:07:14] [VIDA] pos=(169,120,401) hp=20.0 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Ir al waypoint y conseguir madera para herramientas urgentemente." | cmd="#goto 159 583 (ok=true)" | act="" | emote=none | chat=""
+[20:07:44] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4098 (cache 2307) resp=111 52.6tok/s 4.2s fin=stop
+[20:07:44] [PLAN] 1) Goto 156 696. 2) Minear acacia_log. 3) Usar wild_tomatoes.
+[20:07:44] [PENSAMIENTO] Voy al waypoint, talaré madera y comeré bayas para subir hambre antes de seguir.
+[20:07:44] [RL] strat=goto_move reward=23.14 avg=5.91 dist=2494m best=1399m (target=0,3000)
+[20:07:44] [VIDA] pos=(170,94,512) hp=20.0 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Ir al waypoint y conseguir madera urgente." | cmd="#goto 156 696 (ok=true)" | act="" | emote=none | chat=""
+[20:08:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4185 (cache 2307) resp=119 53.6tok/s 4.5s fin=stop
+[20:08:14] [PLAN] 1) Cazar un ciervo para comer. 2) Ir al waypoint 150 801. 3) Talar madera para herramientas.
+[20:08:14] [PENSAMIENTO] Hambre crítica y sin comida, necesito cazar algo rápido antes de ir al waypoint.
+[20:08:14] [RL] strat=goto_move reward=22.63 avg=5.94 dist=2386m best=1399m (target=0,3000)
+[20:08:14] [VIDA] pos=(164,120,620) hp=20.0 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar comida urgente por hambre crítica." | cmd="" | act="FAIL:hunt deer" | emote=none | chat=""
+[20:08:44] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4105 (cache 2307) resp=142 54.1tok/s 4.8s fin=stop
+[20:08:44] [PLAN] 1) Cazar ciervo urgente. 2) Moverme al waypoint 142 896. 3) Talar madera para herramientas.
+[20:08:44] [PENSAMIENTO] Tengo hambre y hay esqueletos cerca, pero el ciervo es la mejor comida rápida para seguir el plan de viaje.
+[20:08:44] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:08:44] [VIDA] pos=(156,153,696) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar ciervo para comer y avanzar al waypoint." | cmd="#goto 156 153 (ok=true)" | act="FAIL:hunt deer" | emote=none | chat=""
+[20:09:13] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4164 (cache 2307) resp=128 55.3tok/s 4.5s fin=stop
+[20:09:13] [PLAN] 1) Cazar ciervo para comida. 2) Ir al waypoint 148 820. 3) Talar madera para herramientas.
+[20:09:13] [PENSAMIENTO] Tengo hambre y hostiles cerca, lo mejor es cazar un ciervo rápido y moverme al waypoint recomendado.
+[20:09:13] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:09:13] [VIDA] pos=(165,119,603) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar ciervo urgente y avanzar al waypoint." | cmd="" | act="FAIL:hunt deer" | emote=none | chat=""
+[20:09:43] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4123 (cache 2307) resp=135 53.6tok/s 4.7s fin=stop
+[20:09:43] [PLAN] 1) Cazar ciervo o animal cercano. 2) Avanzar al waypoint 155 711. 3) Talar madera para herramientas.
+[20:09:43] [PENSAMIENTO] Hambre crítica, sin comida y hostiles cerca: tengo que cazar rápido antes de que me coman.
+[20:09:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:09:43] [VIDA] pos=(169,99,493) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar comida urgente para no morir de hambre." | cmd="#goto 155 711 (ok=true)" | act="FAIL:hunt deer" | emote=none | chat=""
+[20:10:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4240 (cache 2307) resp=128 52.9tok/s 4.7s fin=stop
+[20:10:14] [PLAN] 1) Cazar ciervo o animal cercano. 2) Mover al waypoint 150 784. 3) Talar madera para herramientas.
+[20:10:14] [PENSAMIENTO] Hambre baja y hostiles cerca, necesito comida rapida y llegar al waypoint seguro.
+[20:10:14] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:10:14] [VIDA] pos=(164,119,598) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar comida urgente y avanzar al waypoint recomendado." | cmd="#goto 150 784 (ok=true)" | act="FAIL:hunt deer" | emote=none | chat=""
+[20:10:43] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4167 (cache 2307) resp=113 55.5tok/s 4.2s fin=stop
+[20:10:43] [PLAN] 1) Cazar animal cercano. 2) Avanzar al waypoint 155 884. 3) Talar madera para herramientas.
+[20:10:43] [PENSAMIENTO] Hambre baja y zombies cerca, mejor cazo algo rápido antes de ir al waypoint.
+[20:10:43] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:10:43] [VIDA] pos=(165,148,698) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar comida y avanzar al waypoint recomendado." | cmd="#goto 155 884 (ok=true)" | act="FAIL:hunt chicken" | emote=none | chat=""
+[20:11:14] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4201 (cache 2307) resp=158 55.3tok/s 5.1s fin=stop
+[20:11:14] [PLAN] 1) Cazar Llama para comer. 2) Ir al waypoint 158 981. 3) Talar madera y craftear herramientas.
+[20:11:14] [PENSAMIENTO] Vida 20 pero hambre crítica (5/20) y sin comida; hay una Llama a 51m, intentar cazarla antes de ir al waypoint.
+[20:11:14] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:11:14] [VIDA] pos=(171,131,800) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Cazar Llama urgente para recuperar hambre y seguir avanzando al waypoint." | cmd="" | act="FAIL:hunt llama" | emote=none | chat=""
+[20:11:42] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4231 (cache 2307) resp=115 50.6tok/s 4.6s fin=stop
+[20:11:42] [PLAN] 1) Talar troncos de acacia cercanos. 2) Esperar crafteo automático de herramientas. 3) Avanzar al waypoint.
+[20:11:42] [PENSAMIENTO] Hambre crítica y sin herramientas, necesito talar madera rápido antes de que esos esqueletos me liquiden.
+[20:11:42] [RL] strat=fail_prev reward=-1.50 (accion anterior fallo)
+[20:11:42] [VIDA] pos=(155,110,884) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera urgente para talar herramientas y comer." | cmd="#mine 10 acacia_log (ok=true)" | act="" | emote=none | chat=""
+[20:11:50] [CRAFTEO] planks x1 (Acacia Planks)
+[20:11:51] [CRAFTEO] stick (Stick)
+[20:11:57] [CRAFTEO] planks x1 (Acacia Planks)
+[20:11:57] [CRAFTEO] crafting_table (Crafting Table)
+[20:12:00] [CRAFTEO] planks x1 (Acacia Planks)
+[20:12:01] [CRAFTEO] Mesa colocada en 139, 108, 887
+[20:12:01] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4248 (cache 2307) resp=135 56.9tok/s 4.7s fin=stop
+[20:12:01] [PENSAMIENTO] Hambre crítica sin comida y herramientas, tengo que talar madera urgente para sobrevivir y craftear.
+[20:12:01] [MEMORIA] #240 [+1] Hambre 5/20: necesito comer YA o moriré antes de llegar al waypoint.
+[20:12:01] [RL] strat=hunt_food reward=54.60 avg=7.73 dist=2118m best=1399m (target=0,3000)
+[20:12:01] [VIDA] pos=(140,108,887) hp=20.0 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=6/6 home=SI | plan="Talar madera urgente para talar herramientas y comer." | cmd="#mine 10 acacia_log (ok=true)" | act="" | emote=none | chat=""
+[20:12:02] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[20:12:02] [CRAFTEO] stick (Stick)
+[20:12:16] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4267 (cache 2307) resp=121 61.3tok/s 4.3s fin=stop
+[20:12:16] [PLAN] 1) Talar troncos de acacia cercanos. 2) Esperar crafteo automático de herramientas. 3) Avanzar al waypoint cuando tenga equipo.
+[20:12:16] [PENSAMIENTO] Hay muchisimos esqueletos y creepers cerca, es arriesgado ir a cazar, mejor talar madera rápido.
+[20:12:16] [RL] strat=mine reward=-0.80 avg=-3.07 dist=2118m best=1399m (target=0,3000)
+[20:12:16] [VIDA] pos=(140,108,887) hp=20.0 food=5 armor=0 pico=0 sword=-1 axe=-1 blk=1/1 home=SI | plan="Talar madera urgente para talar herramientas y comer." | cmd="#mine 10 acacia_log (ok=true)" | act="" | emote=none | chat=""
+[20:12:20] [CRAFTEO] planks x1 (Acacia Planks)
+[20:12:20] [CRAFTEO] wooden_sword (Wooden Sword)
+[20:12:21] [CRAFTEO] wooden_axe (Wooden Axe)
+[20:12:31] [LLM] modelo=/mnt/datos-1tb/local-ai-models/Qwen3.5-9B-Q4_K_M.gguf prompt=4268 (cache 2307) resp=133 53.5tok/s 4.8s fin=stop
+[20:12:31] [PLAN] 1) Cazar animal cercano urgente. 2) Comer inmediatamente. 3) Ir al waypoint Z=1087.
+[20:12:31] [PENSAMIENTO] Hambre crítica, hostiles cerca y sin comida: priorizo cazar algo rápido para no morir antes de llegar al waypoint.
+[20:12:31] [RL] strat=mine reward=-0.80 avg=-3.05 dist=2118m best=1399m (target=0,3000)
+[20:12:31] [VIDA] pos=(140,108,887) hp=20.0 food=5 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Cazar comida urgente para no morir de hambre y seguir avanzando." | cmd="" | act="FAIL:hunt chicken" | emote=none | chat=""
