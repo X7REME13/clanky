@@ -80,7 +80,7 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5s). Campos principales:
 | `lifeCycleSeconds` / `walkingCycleSeconds` | Frecuencia de decisión quieto / caminando |
 | `temperature`, `maxTokens`, `timeoutSeconds` | Parámetros del LLM |
 | `enableThinking`, `reasoningBudget` | Razonamiento nativo |
-| `hasHome`, `homeX/Y/Z` | Home (se actualiza solo a la última cama) |
+| *(casa)* | Ya no va acá: el bot la guarda en `clanky_state.json` (se actualiza sola a la última cama; `/ai sethome` o `clanky casa aqui` para fijarla) |
 
 El objetivo del RL (X=0, Z=3000) se persiste en `clanky_rl.json` (`targetX`, `targetZ`).
 
