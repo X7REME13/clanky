@@ -65,6 +65,9 @@ public class AiConfig {
     public int timeoutSeconds = 20;
     public boolean enableThinking = false;
     public int reasoningBudget = 0;
+    /** top_p / top_k por pedido. 0 o menos = no se mandan y vale lo del script de llama-server. */
+    public double topP = 0.0;
+    public int topK = 0;
 
     public static AiConfig load() {
         return loadFrom(CONFIG_PATH, true);
@@ -182,6 +185,8 @@ public class AiConfig {
         if (temperature < 0.0 || temperature > 2.0) temperature = 0.65;
         if (maxTokens < 64) maxTokens = 128;
         if (timeoutSeconds < 5) timeoutSeconds = 15;
+        if (topP > 1.0) topP = 1.0;
+        if (topK > 200) topK = 200;
     }
 
     public boolean isChatController(String playerName) {
