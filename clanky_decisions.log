@@ -9316,3 +9316,91 @@
 [18:47:05] [PENSAMIENTO] Es de noche y tengo hostiles rodeando; tengo que moverme rápido hacia el waypoint recomendado sin quedarme quieto.
 [18:47:05] [RL] strat=goto_move reward=1.79 avg=5.12 dist=2997m best=1399m (target=0,3000)
 [18:47:05] [VIDA] pos=(18,98,3) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint -8 199 y evitar hostiles." | cmd="#goto -8 199 (ok=true)" | act="" | emote=panic | chat=""
+[18:47:35] [PLAN] 1) Talas troncos cercanos con mano vacia. 2) El crafteo auto me da herramientas y equipo. 3) Corro al waypoint -10 226 con seguridad.
+[18:47:35] [PENSAMIENTO] Noche, sin herramientas y rodeado de zombies; lo primero es agarrar madera para no morir.
+[18:47:35] [MEMORIA] #210 [+1] Recordar: sin herramientas talo directo, el crafteo es automatico.
+[18:47:35] [RL] strat=goto_move reward=9.61 avg=5.14 dist=2954m best=1399m (target=0,3000)
+[18:47:35] [VIDA] pos=(-13,148,46) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera urgente para fabricar herramientas y sobrevivir a la noche." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[18:47:51] [PLAN] 1) Talar troncos con mano vacia para activar crafteo auto. 2) Esperar a que aparezca la espada. 3) Correr al waypoint -31 238.
+[18:47:51] [PENSAMIENTO] Noche de perros, necesito madera urgente para que el crafteo me saque una espada y huir de estos esqueletos.
+[18:47:51] [RL] strat=explore reward=-6.45 avg=0.62 dist=2986m best=1399m (target=0,3000)
+[18:47:51] [VIDA] pos=(-39,122,14) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera urgente para fabricar herramientas y sobrevivir a la noche." | cmd="#explore (ok=true)" | act="" | emote=none | chat=""
+[18:48:09] [PLAN] 1) Talé troncos cercanos. 2) Espere a que el auto-crafteo haga la espada. 3) Voy al waypoint -45 183 huyendo de los zombis.
+[18:48:09] [PENSAMIENTO] Estoy a oscuras sin armas y rodeado de criaturas; necesito madera rápido para craftear y moverme.
+[18:48:09] [RL] strat=explore reward=-13.23 avg=0.43 dist=3052m best=1399m (target=0,3000)
+[18:48:09] [VIDA] pos=(-50,95,-52) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera urgente para fabricar herramientas y sobrevivir a la noche." | cmd="#mine 12 oak_log (ok=true)" | act="" | emote=none | chat=""
+[18:48:20] [MUERTE] (-51,92,-69) radio=36m causa=ClankyBot was slain by Spider
+[18:48:20] [RL] strat=mine reward=-15.00 avg=-3.01 dist=3069m best=1399m (target=0,3000)
+[18:48:23] [PLAN] 1) Talé troncos cercanos ahora. 2) Espere a que el auto-crafteo haga la espada. 3) Voy al waypoint seguro huyendo de los zombis.
+[18:48:23] [PENSAMIENTO] Me pegaron y la vida baja, hay que talar madera urgente para armas y huir del sitio.
+[18:48:33] [PLAN] 1) Minear troncos para herramientas. 2) Huir si algo aparece. 3) Llegar al waypoint.
+[18:48:33] [PENSAMIENTO] Respawné en un lugar seguro, ahora a buscar madera antes de que los spiders vuelvan.
+[18:48:33] [MEMORIA] #208 [+2] leccion: morir por zombie sin picar ni comida es fatal, mejor volver a casa rápido y no andar solo al caer la noche.
+[18:48:33] [RL] strat=idle reward=13.28 avg=-25.71 dist=3008m best=1399m (target=0,3000)
+[18:48:33] [VIDA] pos=(4,91,-8) hp=20.0 food=20 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera urgente para sobrevivir a la noche y fabricar herramientas." | cmd="#mine 8 oak_log (ok=true)" | act="" | emote=none | chat="Resucité justo en el otro lado de la araña, buen momento para aprender que correr es gratis."
+[18:48:47] [PLAN] 1) Ir al waypoint 31 194 ya. 2) Buscar madera al llegar. 3) Dormir si toca.
+[18:48:47] [PENSAMIENTO] HP bajo, noche y hordas de stray; huyo antes de que el pico me toque.
+[18:48:47] [MEMORIA] #211 [+1] Evitar zonas cercanas a (-51,92,-69) y (539,108,1508) donde acabo de morir.
+[18:48:47] [RL] strat=mine reward=-0.54 avg=-2.99 dist=3007m best=1399m (target=0,3000)
+[18:48:47] [ORDEN] pos=(65,91,-6) hp=5.7 food=18 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Huir de los hostiles y llegar al waypoint seguro." | cmd="#goto 31 194 (ok=true)" | act="" | emote=panic | chat="Si la vida es tan corta, al menos la muerte será rápida, no lenta."
+[18:48:55] [PLAN] 1) Moverme al waypoint 61 194 ya. 2) Buscar madera al llegar. 3) Dormir si toca.
+[18:48:55] [PENSAMIENTO] HP bajo y sin herramientas, huyo de los stray hacia el waypoint seguro para fabricar equipo.
+[18:48:55] [MEMORIA] #212 [+1] Zona (-51,92,-69) letal por araña, evitar a toda costa.
+[18:48:55] [RL] strat=goto_move reward=5.99 avg=5.14 dist=2982m best=1399m (target=0,3000)
+[18:48:55] [VIDA] pos=(67,98,19) hp=6.7 food=16 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y fabricar herramientas" | cmd="#goto 61 194 (ok=true)" | act="" | emote=none | chat=""
+[18:49:25] [PLAN] 1) Correr al waypoint 68 231 para alejarme de hostiles. 2) Buscar madera al llegar y talar troncos. 3) Craftear herramientas y comida si encuentro cultivos.
+[18:49:25] [PENSAMIENTO] Vida media y no tengo herramientas, mejor huyo de los stray que me van a matar rápido.
+[18:49:25] [RL] strat=goto_move reward=5.15 avg=5.14 dist=2961m best=1399m (target=0,3000)
+[18:49:25] [VIDA] pos=(109,104,41) hp=6.7 food=14 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Huir de hostiles y llegar al waypoint seguro para talar madera." | cmd="#goto 68 231 (ok=true)" | act="" | emote=none | chat=""
+[18:49:55] [PLAN] 1) Correr al waypoint 130 307 para huir de hostiles. 2) Al llegar, talar madera para crafteo. 3) Fabricar pico y hacha urgente.
+[18:49:55] [PENSAMIENTO] HP bajo y sin herramientas: huyo del Mauler y camino al waypoint 130 307 que el RL recomienda.
+[18:49:55] [RL] strat=goto_move reward=16.92 avg=5.17 dist=2881m best=1399m (target=0,3000)
+[18:49:55] [VIDA] pos=(140,125,122) hp=6.7 food=11 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint seguro para talar madera y craftear herramientas." | cmd="#goto 130 307 (ok=true)" | act="" | emote=none | chat=""
+[18:50:25] [PLAN] 1) Correr al waypoint 124 410. 2) Talar madera en zona segura. 3) Craftear herramientas urgentemente.
+[18:50:25] [PENSAMIENTO] Estoy a 6.7 HP rodeado de zombies y creepers; debo correr al waypoint 124 410 para evitar otra muerte absurda.
+[18:50:25] [RL] strat=goto_move reward=25.42 avg=5.22 dist=2759m best=1399m (target=0,3000)
+[18:50:25] [VIDA] pos=(135,144,244) hp=6.7 food=9 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint seguro y talar madera para fabricar pico y hacha." | cmd="#goto 124 410 (ok=true)" | act="" | emote=panic | chat=""
+[18:50:55] [PLAN] 1) Goto waypoint seguro. 2) Buscar cama o cazar comida. 3) Craftear herramientas urgentemente.
+[18:50:55] [PENSAMIENTO] Vida baja y sin herramientas: huir de hostiles antes de pensar en madera o tumbas.
+[18:50:55] [MEMORIA] #213 [+1] Necesito cama ASAP para checkpoint, no puedo perder más HP.
+[18:50:55] [RL] strat=goto_move reward=26.36 avg=5.27 dist=2633m best=1399m (target=0,3000)
+[18:50:55] [VIDA] pos=(115,149,370) hp=6.7 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y conseguir comida/hogar antes de morir." | cmd="#goto 98 545 (ok=true)" | act="" | emote=none | chat=""
+[18:51:25] [PLAN] 1) Goto waypoint 100 652 2) Minear madera para herramientas 3) Dormir si es de noche
+[18:51:25] [PENSAMIENTO] Vida baja y sin comer, voy al waypoint para craftear antes de que caiga el sol.
+[18:51:25] [RL] strat=goto_move reward=20.48 avg=5.31 dist=2535m best=1399m (target=0,3000)
+[18:51:25] [VIDA] pos=(103,137,467) hp=6.7 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y craftear herramientas urgentemente." | cmd="#goto 100 652 (ok=true)" | act="" | emote=none | chat=""
+[18:51:55] [PLAN] 1) Goto 90 732 2) Minear madera natural 3) Craftear herramientas
+[18:51:55] [PENSAMIENTO] HP bajo y sin herramientas, mejor huir de los zombis y llegar al waypoint recomendado antes de que caiga el sol.
+[18:51:55] [RL] strat=goto_move reward=19.23 avg=5.34 dist=2444m best=1399m (target=0,3000)
+[18:51:55] [VIDA] pos=(97,92,558) hp=6.7 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint y craftear herramientas urgentemente." | cmd="#goto 90 732 (ok=true)" | act="" | emote=panic | chat=""
+[18:52:25] [PLAN] 1) Huir hacia el waypoint 70 840. 2) Talar madera automática al llegar. 3) Craftear herramientas y comer si encuentro algo.
+[18:52:25] [PENSAMIENTO] Estoy con 6.7 HP rodeado de zombies y creepers, necesito huir rápido hacia el waypoint seguro y craftear herramientas.
+[18:52:25] [MEMORIA] #214 [+1] Siempre tengo 0 comida, tengo que cazar o cultivar antes de morir.
+[18:52:25] [RL] strat=goto_move reward=22.62 avg=5.38 dist=2336m best=1399m (target=0,3000)
+[18:52:25] [VIDA] pos=(62,100,665) hp=6.7 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Huir de hostiles y llegar al waypoint para craftear." | cmd="#goto 70 840 (ok=true)" | act="" | emote=none | chat=""
+[18:52:36] [ANTI-GRIEF] Bloqueado #mine water
+[18:52:36] [ANTI-GRIEF] Bloqueado #mine roulettecasino:slot_machine
+[18:52:36] [ANTI-GRIEF] Bloqueado #mine ae2:flawless_budding_quartz
+[18:52:36] [ANTI-GRIEF] Bloqueado #mine waystones:waystone
+[18:52:55] [PLAN] 1) Ir al waypoint 51 921. 2) Talar troncos automáticamente. 3) Esperar a que crafteen las herramientas.
+[18:52:55] [PENSAMIENTO] Tengo poca vida y hambre, voy al waypoint para talar madera y craftear herramientas rápido.
+[18:52:55] [RL] strat=goto_move reward=17.64 avg=5.41 dist=2253m best=1399m (target=0,3000)
+[18:52:55] [VIDA] pos=(54,140,748) hp=6.7 food=6 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Huir hacia el waypoint y fabricar herramientas urgentemente" | cmd="#goto 51 921 (ok=true)" | act="" | emote=none | chat=""
+[18:53:26] [PLAN] 1) Ir al waypoint 51 921. 2) Talar troncos automaticamente. 3) Esperar a que crafteen las herramientas.
+[18:53:26] [PENSAMIENTO] HP bajo y sin picos, huyo a waypoint seguro para fabricar herramientas antes de que los creepers me exploten
+[18:53:26] [MEMORIA] #211 [+2] Evitar zonas cercanas a (-51,92,-69) y (539,108,1508) donde acabo de morir.
+[18:53:26] [RL] strat=goto_move reward=22.84 avg=5.46 dist=2143m best=1399m (target=0,3000)
+[18:53:26] [VIDA] pos=(44,109,857) hp=6.7 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint 51 921 para talar madera y craftear picos" | cmd="#goto 51 921 (ok=true)" | act="" | emote=none | chat=""
+[18:53:51] [PLAN] 1) Ir al waypoint 46 1121. 2) Buscar madera para fabricar herramientas. 3) Comer si encuentro algo.
+[18:53:51] [PENSAMIENTO] HP muy bajo y sin armas, huyo al waypoint recomendado antes de que un creeper me explote la cara.
+[18:53:51] [RL] strat=goto_move reward=13.77 avg=5.48 dist=2080m best=1399m (target=0,3000)
+[18:53:51] [VIDA] pos=(51,92,921) hp=6.7 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Llegar al waypoint seguro y talar madera urgente" | cmd="#goto 46 1121 (ok=true)" | act="" | emote=none | chat=""
+[18:54:21] [PLAN] 1) Talar acacia_log. 2) Craftear herramientas auto. 3) Comer si encuentro bayas o cazo.
+[18:54:21] [PENSAMIENTO] Vida baja y sin herramientas, hay acacia cerca, voy a talar madera y craftear antes de moverme.
+[18:54:21] [RL] strat=goto_move reward=24.80 avg=5.52 dist=1961m best=1399m (target=0,3000)
+[18:54:21] [VIDA] pos=(50,92,1040) hp=6.7 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/0 home=SI | plan="Talar madera y craftear herramientas urgentemente." | cmd="#mine 9 acacia_log (ok=true)" | act="" | emote=none | chat=""
+[18:54:41] [PLAN] 1) Moverme lejos de los hostiles. 2) Talar acacia_log para herramientas. 3) Craftear pico y hacha auto.
+[18:54:41] [PENSAMIENTO] HP bajo y sin herramientas, mejor huyo de los zombis y cazo madera antes de que me acaben.
+[18:54:41] [MEMORIA] #215 [+1] Waypoint 28 1238 sigue siendo el objetivo principal para avanzar en Z.
+[18:54:41] [RL] strat=mine reward=-0.32 avg=-2.95 dist=1962m best=1399m (target=0,3000)
+[18:54:41] [VIDA] pos=(31,95,1038) hp=6.7 food=5 armor=0 pico=-1 sword=-1 axe=-1 blk=0/16 home=SI | plan="Talar madera y craftear herramientas urgente" | cmd="#goto 31 1000 (ok=true)" | act="" | emote=none | chat=""
