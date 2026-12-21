@@ -9121,3 +9121,5 @@
 [18:01:15] [MEMORIA] #150 [+7] Nahue115 dijo que cuida la vida de todos, pero se fue lejos
 [18:01:15] [RL] strat=hunt_food reward=-0.80 avg=6.65 dist=3482m best=1399m (target=0,3000)
 [18:01:15] [VIDA] pos=(1389,78,-193) hp=17.6 food=8 armor=0 pico=0 sword=0 axe=0 blk=0/0 home=SI | plan="Comer pollo crudo y moverme al waypoint" | cmd="#goto 1309 -10 (ok=true)" | act="" | emote=none | chat=""
+[18:01:32] [LLM_ERR] HTTP 503
+[18:01:45] [LLM_ERR] ConnectException: timeout/conexion
