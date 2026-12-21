@@ -82,7 +82,8 @@ public class BaritoneBridge {
                 Class<?> builderClass = Class.forName("baritone.api.process.IBuilderProcess");
                 builderIsActive = builderClass.getMethod("isActive");
                 builderBuild = builderClass.getMethod("build", String.class, schematicClass, Vec3i.class);
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
+                ClankyLog.warn("BARITONE", "BuilderProcess no disponible (no se puede construir la casa)", t);
             }
 
             try {
@@ -92,19 +93,21 @@ public class BaritoneBridge {
                 setGoalAndPath = customGoalClass.getMethod("setGoalAndPath", goalClass);
                 Class<?> goalNearClass = Class.forName("baritone.api.pathing.goals.GoalNear");
                 goalNearCtor = goalNearClass.getConstructor(BlockPos.class, int.class);
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
+                ClankyLog.warn("BARITONE", "GoalNear no disponible (se usa goto)", t);
             }
 
             try {
                 getFollowProcess = baritoneClass.getMethod("getFollowProcess");
                 Class<?> followClass = Class.forName("baritone.api.process.IFollowProcess");
                 followEntitiesMethod = followClass.getMethod("follow", Predicate.class);
-            } catch (Throwable ignored) {
+            } catch (Throwable t) {
+                ClankyLog.warn("BARITONE", "FollowProcess no disponible (no puede seguir entidades)", t);
             }
 
             available = true;
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] Baritone no disponible: " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] Baritone no disponible: " + t.getMessage());
             available = false;
         }
     }
@@ -131,6 +134,7 @@ public class BaritoneBridge {
             if (behavior == null) return false;
             return Boolean.TRUE.equals(isPathing.invoke(behavior));
         } catch (Throwable t) {
+            ClankyLog.warnRateLimited("baritone-isPathing", 60000L, "BARITONE", "isPathing fallo", t);
             return false;
         }
     }
@@ -148,9 +152,10 @@ public class BaritoneBridge {
             if (cmdMgr != null) {
                 executeCommand.invoke(cmdMgr, "stop");
             }
+            ClankyLog.info("BARITONE", "cancel (desde " + ClankyLog.caller() + ")");
             return ok;
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] Error cancelando Baritone: " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] Error cancelando Baritone: " + t.getMessage());
             return false;
         }
     }
@@ -165,11 +170,13 @@ public class BaritoneBridge {
                 if (customProc != null) {
                     Object goalNear = goalNearCtor.newInstance(pos, safeRange);
                     setGoalAndPath.invoke(customProc, goalNear);
+                    ClankyLog.info("BARITONE", "gotoNear " + pos.toShortString() + " r=" + safeRange
+                            + " (desde " + ClankyLog.caller() + ")");
                     return true;
                 }
             }
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] Error iniciando GoalNear: " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] Error iniciando GoalNear: " + t.getMessage());
         }
         return executeSafe("goto " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
     }
@@ -183,11 +190,12 @@ public class BaritoneBridge {
                 if (followProc != null) {
                     Predicate<Entity> pred = e -> e != null && e.getId() == entityId;
                     followEntitiesMethod.invoke(followProc, pred);
+                    ClankyLog.info("BARITONE", "follow entidad #" + entityId + " (desde " + ClankyLog.caller() + ")");
                     return true;
                 }
             }
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] Error iniciando followEntityId: " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] Error iniciando followEntityId: " + t.getMessage());
         }
         return false;
     }
@@ -282,12 +290,12 @@ public class BaritoneBridge {
             }
             String resolved = blockResolver.apply(blockRaw);
             if (resolved.isEmpty()) {
-                System.out.println("[BaritoneAI] Bloque desconocido para #mine: " + blockRaw);
+                ClankyLog.out("[BaritoneAI] Bloque desconocido para #mine: " + blockRaw);
                 return "";
             }
             if (resolved.equals("water") || resolved.equals("lava")
                     || ModKnowledge.isProtectedMineTarget(resolved) || ModKnowledge.isProtectedMineTarget(blockRaw)) {
-                System.out.println("[BaritoneAI] Anti-grief bloqueo comando: #mine " + resolved);
+                ClankyLog.out("[BaritoneAI] Anti-grief bloqueo comando: #mine " + resolved);
                 DecisionLogger.log("ANTI-GRIEF", "Bloqueado #mine " + resolved);
                 return "";
             }
@@ -365,7 +373,7 @@ public class BaritoneBridge {
 
     private void applyProtectedBlocksToBaritone() {
         // Protecciones de rotura desactivadas a pedido del usuario (supervivencia libre).
-        System.out.println("[BaritoneAI] Protecciones anti-grief de Baritone desactivadas (modo supervivencia libre).");
+        ClankyLog.out("[BaritoneAI] Protecciones anti-grief de Baritone desactivadas (modo supervivencia libre).");
     }
 
     @SuppressWarnings("unchecked")
@@ -407,15 +415,18 @@ public class BaritoneBridge {
                 Item it = b.asItem();
                 map.putIfAbsent(b, it != Items.AIR ? List.of(it) : List.of());
             }
-            System.out.println("[BaritoneAI] Cache de drops de Baritone precargada (" + map.size() + " bloques) para evitar conflicto con mods.");
+            ClankyLog.out("[BaritoneAI] Cache de drops de Baritone precargada (" + map.size() + " bloques) para evitar conflicto con mods.");
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] No se pudo precargar drops de Baritone: " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] No se pudo precargar drops de Baritone: " + t.getMessage());
         }
     }
 
     public boolean executeSafe(String rawCmd) {
         String cmd = sanitizeCommand(rawCmd);
-        if (cmd.isEmpty()) return false;
+        if (cmd.isEmpty()) {
+            ClankyLog.info("BARITONE", "comando descartado al sanear: '" + rawCmd + "' (desde " + ClankyLog.caller() + ")");
+            return false;
+        }
         try {
             Object baritone = getPrimary();
             if (baritone == null) return false;
@@ -426,9 +437,13 @@ public class BaritoneBridge {
             Object cmdMgr = getCommandManager.invoke(baritone);
             if (cmdMgr == null) return false;
             Object res = executeCommand.invoke(cmdMgr, cmd);
-            return Boolean.TRUE.equals(res);
+            boolean ok = Boolean.TRUE.equals(res);
+            ClankyLog.info("BARITONE", "#" + cmd + " -> " + (ok ? "ok" : "rechazado")
+                    + (cmd.equals(rawCmd == null ? "" : rawCmd.trim()) ? "" : " (pedido: '" + rawCmd + "')")
+                    + " (desde " + ClankyLog.caller() + ")");
+            return ok;
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] Error ejecutando '" + cmd + "': " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] Error ejecutando '" + cmd + "': " + t.getMessage());
             return false;
         }
     }
@@ -441,6 +456,7 @@ public class BaritoneBridge {
             if (builder == null) return false;
             return Boolean.TRUE.equals(builderIsActive.invoke(builder));
         } catch (Throwable t) {
+            ClankyLog.warnRateLimited("baritone-isBuilding", 60000L, "BARITONE", "isBuilding fallo", t);
             return false;
         }
     }
@@ -508,10 +524,10 @@ public class BaritoneBridge {
             );
 
             builderBuild.invoke(builder, "clanky_house", schematicProxy, origin);
-            System.out.println("[BaritoneAI] BuilderProcess iniciado para clanky_house en " + origin.toShortString());
+            ClankyLog.out("[BaritoneAI] BuilderProcess iniciado para clanky_house en " + origin.toShortString());
             return true;
         } catch (Throwable t) {
-            System.err.println("[BaritoneAI] Error iniciando BuilderProcess para casa: " + t.getMessage());
+            ClankyLog.err("[BaritoneAI] Error iniciando BuilderProcess para casa: " + t.getMessage());
             return false;
         }
     }

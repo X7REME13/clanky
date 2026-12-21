@@ -24,6 +24,11 @@ echo "n_cpu_moe: $N_CPU_MOE | Contexto: $CTX | KV: q8_0 | Reasoning budget: 0"
 echo "Cache/TMP: /tmp (RAM tmpfs) — cero escrituras en SSD"
 echo "============================================================"
 
+# Copia de la salida de llama-server en /tmp (RAM) para scripts/juntar-logs.sh
+LLAMA_LOG="${LLAMA_LOG:-/tmp/llama-server.log}"
+exec > >(tee -a "$LLAMA_LOG") 2>&1
+echo "Log de llama-server: $LLAMA_LOG"
+
 exec "$LLAMA_SERVER" \
   -m "$MODEL_PATH" \
   -ngl 99 -fa on -ctk q8_0 -ctv q8_0 \

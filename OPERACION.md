@@ -54,6 +54,16 @@ free -h; zramctl                                          # RAM / swap
 rocm-smi --showmeminfo vram                               # VRAM
 ```
 
+Logs reales (todo lo del mod tambien sale por consola, con hora e hilo):
+
+```bash
+tail -f clanky-prism/instances/ClankyBot/.minecraft/logs/latest.log | grep "\[Clanky\]"
+tail -f /tmp/llama-server.log                 # salida de llama-server (la copian los scripts run-minecraft-*)
+./scripts/juntar-logs.sh                      # arma /tmp/clanky-logs-FECHA.tar.gz sin la contrasena
+```
+
+Areas en consola: `[BARITONE]` (cada comando y quien lo mando), `[LLM]` (pedido, respuesta, tokens), `[ESTADO]` (cada 30 s), `[INTERACCION]`, `[CHAT_IN]`, `[FEEDBACK]`, `[CONFIG]`. Con `"logFullPrompts": true` en la config tambien imprime el prompt completo.
+
 Etiquetas útiles del log: `[PLAN]`, `[PENSAMIENTO]`, `[RL]`, `[CHECKPOINT]`, `[MUERTE]`, `[MEMORIA]`, `[TUMBA]`, `[ANTI-BUCLE]`.
 
 > Si `zram` pasa de ~5 GiB o la RAM libre baja de ~2 GiB: reiniciar `llama-server` (la caché de prompts se infla con las horas).

@@ -140,7 +140,7 @@ public class SurvivalReflexes {
                 } else {
                     baritone.executeSafe("surface");
                 }
-                System.out.println("[BaritoneAI] Reflejo: tocando lava, saliendo hacia arriba.");
+                ClankyLog.out("[BaritoneAI] Reflejo: tocando lava, saliendo hacia arriba.");
                 DecisionLogger.log("REFLEJO", "Rescate de lava -> saltando y buscando salida");
             }
         } else if (swimmingUp) {
@@ -180,7 +180,7 @@ public class SurvivalReflexes {
                 baritone.cancel();
             }
             baritone.executeSafe("goto " + ex + " " + ez);
-            System.out.println("[BaritoneAI] Reflejo: Creeper cercano (" + String.format(java.util.Locale.US, "%.1f", closestCreeperDist)
+            ClankyLog.out("[BaritoneAI] Reflejo: Creeper cercano (" + String.format(java.util.Locale.US, "%.1f", closestCreeperDist)
                     + "m), escapando hacia (" + ex + ", " + ez + ").");
             DecisionLogger.log("REFLEJO", "Creeper cercano -> escape direccional a (" + ex + "," + ez + ")");
         }
@@ -216,7 +216,7 @@ public class SurvivalReflexes {
             }
             baritone.executeSafe("goto " + esc[0] + " " + esc[1]);
             String who = shootingArcher.getName().getString();
-            System.out.println("[BaritoneAI] Reflejo: " + who + " disparando a "
+            ClankyLog.out("[BaritoneAI] Reflejo: " + who + " disparando a "
                     + String.format(java.util.Locale.US, "%.1f", shootingArcherDist) + "m, huyendo hacia (" + esc[0] + ", " + esc[1] + ").");
             DecisionLogger.log("REFLEJO", "Arquero " + who + " a "
                     + String.format(java.util.Locale.US, "%.0f", shootingArcherDist) + "m (hp="
@@ -307,7 +307,7 @@ public class SurvivalReflexes {
                 client.interactionManager.clickSlot(syncId, targetArmorSlot, 0, SlotActionType.PICKUP, player);
                 client.interactionManager.clickSlot(syncId, containerSlot, 0, SlotActionType.PICKUP, player);
             }
-            System.out.println("[BaritoneAI] Equipo automatico: " + itemName + " en " + eqSlot.getName());
+            ClankyLog.out("[BaritoneAI] Equipo automatico: " + itemName + " en " + eqSlot.getName());
             DecisionLogger.log("EQUIPO", "Equipada armadura " + itemName + " (" + eqSlot.getName() + ")");
             return;
         }
@@ -386,7 +386,7 @@ public class SurvivalReflexes {
         if (client.options != null) {
             client.options.useKey.setPressed(player.isUsingItem());
         }
-        System.out.println("[BaritoneAI] Reflejo: comiendo comida del slot " + eatingSlot + " (hambre=" + foodLevel + "/20).");
+        ClankyLog.out("[BaritoneAI] Reflejo: comiendo comida del slot " + eatingSlot + " (hambre=" + foodLevel + "/20).");
         DecisionLogger.log("REFLEJO", "Auto-comer " + player.getInventory().main.get(eatingSlot).getName().getString()
                 + " (hambre=" + foodLevel + "/20, hp=" + String.format(java.util.Locale.US, "%.1f", player.getHealth()) + ")");
         return true;

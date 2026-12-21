@@ -132,6 +132,16 @@ public class LlmClient {
 
             payload.add("messages", messages);
 
+            String sysText = sysMsg.get("content").getAsString();
+            String usrText = usrMsg.get("content").getAsString();
+            ClankyLog.info("LLM", "Pedido: sistema=" + sysText.length() + "c usuario=" + usrText.length()
+                    + "c historial=" + history.size() + " maxTokens=" + config.maxTokens
+                    + " thinking=" + config.enableThinking + " | " + ClankyLog.clip(userGoal, 160));
+            if (config.logFullPrompts) {
+                ClankyLog.info("LLM_PROMPT", "SISTEMA:\n" + sysText);
+                ClankyLog.info("LLM_PROMPT", "USUARIO:\n" + usrText);
+            }
+
             HttpRequest req = HttpRequest.newBuilder()
                     .uri(URI.create(config.endpoint))
                     .timeout(Duration.ofSeconds(config.timeoutSeconds))
@@ -144,6 +154,7 @@ public class LlmClient {
             long elapsedMs = System.currentTimeMillis() - startMs;
             if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
                 result.error = "HTTP " + resp.statusCode();
+                ClankyLog.warn("LLM", "HTTP " + resp.statusCode() + " en " + elapsedMs + "ms: " + ClankyLog.clip(resp.body(), 300));
                 return result;
             }
 
@@ -161,6 +172,14 @@ public class LlmClient {
 
             // Una linea por llamada: modelo real, tokens, tiempo y por que termino.
             DecisionLogger.log("LLM", describeCall(root, finishReason, reasoning.length(), elapsedMs));
+
+            ClankyLog.info("LLM", "Respuesta: " + ClankyLog.clip(rawContent, 600));
+            if (!reasoning.isEmpty()) {
+                ClankyLog.info("LLM", "Razonamiento: " + ClankyLog.clip(reasoning, config.logFullPrompts ? 100000 : 400));
+            }
+            if (config.logFullPrompts) {
+                ClankyLog.info("LLM_PROMPT", "RESPUESTA CRUDA:\n" + rawContent);
+            }
 
             BotDecision parsed = parseDecisionJson(rawContent);
             if (!parsed.error.isEmpty()) {
@@ -191,6 +210,7 @@ public class LlmClient {
             return parsed;
         } catch (Exception e) {
             result.error = e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "timeout/conexion" : e.getMessage());
+            ClankyLog.warn("LLM", "Llamada fallida a " + config.endpoint, e);
             return result;
         }
     }
