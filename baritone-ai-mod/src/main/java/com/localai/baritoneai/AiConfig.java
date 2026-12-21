@@ -18,6 +18,21 @@ import java.util.regex.Pattern;
 public class AiConfig {
     public static final Path CONFIG_PATH = Paths.get("/mnt/datos-1tb/local-ai-mc/clanky_ai_config.json");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    /** Campos que escribe el bot mientras juega: viven en clanky_state.json (BotState), no en esta config. */
+    static final java.util.Set<String> STATE_FIELDS = java.util.Set.of("hasHome", "homeX", "homeY", "homeZ");
+    private static final Gson SAVE_GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping()
+            .addSerializationExclusionStrategy(new com.google.gson.ExclusionStrategy() {
+                @Override
+                public boolean shouldSkipField(com.google.gson.FieldAttributes f) {
+                    return f.getDeclaringClass() == AiConfig.class && STATE_FIELDS.contains(f.getName());
+                }
+
+                @Override
+                public boolean shouldSkipClass(Class<?> clazz) {
+                    return false;
+                }
+            })
+            .create();
     private static final Pattern HOUSE_WORD_PATTERN = Pattern.compile(
             "\\b(casa|casita|hogar|refugio|vivienda|house|home|shelter|base\\s+(?:propia|fija|segura)|mi\\s+base|tu\\s+base)\\b");
     private static final Pattern HOUSE_NEGATION_PATTERN = Pattern.compile(
@@ -125,15 +140,14 @@ public class AiConfig {
         saveTo(CONFIG_PATH);
     }
 
+    /** JSON de la config sin los campos de estado (la casa va en clanky_state.json). */
+    String toConfigJson() {
+        return SAVE_GSON.toJson(this);
+    }
+
     public void saveTo(Path path) {
         try {
-            Path parent = path.getParent();
-            if (parent != null) {
-                Files.createDirectories(parent);
-            }
-            try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
-                GSON.toJson(this, writer);
-            }
+            AtomicFiles.writeString(path, toConfigJson());
         } catch (IOException e) {
             ClankyLog.err("[BaritoneAI] No se pudo guardar config: " + e.getMessage());
         }

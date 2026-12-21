@@ -61,6 +61,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             Pattern.CASE_INSENSITIVE);
 
     private AiConfig config;
+    private BotState botState;
     private final BaritoneBridge baritone = new BaritoneBridge();
     private final EmoteController emotes = new EmoteController();
     private final SurvivalReflexes reflexes = new SurvivalReflexes();
@@ -111,6 +112,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private long lastBedScanMs = 0L;
     private long lastNightSleepAttemptMs = 0L;
     private volatile String lastBedRefusal = null;
+    private volatile String lastBedRefusalKey = null;
     private volatile long lastBedRefusalMs = 0L;
     private boolean lastActionFailed = false;
     private int offHeadingWalkTicks = 0;
@@ -180,6 +182,8 @@ public class BaritoneAiClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         config = AiConfig.load();
+        botState = BotState.loadOrMigrate(BotState.STATE_PATH, config);
+        botState.applyTo(config);
         memoryStore.load();
         strategyRL.load();
         loadGraves();
@@ -275,6 +279,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     }))
                     .then(ClientCommandManager.literal("reload").executes(ctx -> {
                         config = AiConfig.loadQuiet();
+                        botState.applyTo(config);
                         lastConfigMtime = getConfigMtime();
                         llm.clearHistory();
                         lastLifeTickMs = 0L;
@@ -426,7 +431,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                         config.homeZ = client.player.getBlockZ();
                         config.hasHome = true;
                         houseBuilder.reset();
-                        saveConfig();
+                        saveHome();
                         DecisionLogger.log("CONTROL", "/ai sethome -> (" + config.homeX + "," + config.homeY + "," + config.homeZ + ")");
                         ctx.getSource().sendFeedback(Text.literal("§a[BaritoneAI] Hogar fijado en: §f"
                                 + config.homeX + ", " + config.homeY + ", " + config.homeZ));
@@ -435,7 +440,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     .then(ClientCommandManager.literal("clearhome").executes(ctx -> {
                         config.hasHome = false;
                         houseBuilder.reset();
-                        saveConfig();
+                        saveHome();
                         llm.clearHistory();
                         lastLifeTickMs = 0L;
                         DecisionLogger.log("CONTROL", "/ai clearhome -> hogar borrado, mision conseguir casa activa");
@@ -728,6 +733,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                         boolean prevHasHome = config.hasHome;
                         boolean prevAutonomous = config.autonomousLife;
                         config = reloaded;
+                        botState.applyTo(config); // la casa viene de clanky_state.json
                         lastConfigMtime = curMtime;
                         ClankyLog.info("CONFIG", "Recargada: maxTokens=" + config.maxTokens + " temp=" + config.temperature
                                 + " thinking=" + config.enableThinking + " listen=" + config.listenMode
@@ -1066,7 +1072,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     config.homeY = pos.getY();
                     config.homeZ = pos.getZ();
                     config.hasHome = true;
-                    saveConfig();
+                    saveHome();
                 }
                 String coord = config.homeX + ", " + config.homeY + ", " + config.homeZ;
                 currentSubgoal = "Casa terminada en " + coord;
@@ -1153,6 +1159,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         String reason = NightRest.bedRefusalReason(tc.getKey());
         if (reason == null) return;
         lastBedRefusal = reason;
+        lastBedRefusalKey = tc.getKey();
         lastBedRefusalMs = System.currentTimeMillis();
         DecisionLogger.log("DORMIR", "No pude dormir: " + reason);
         rememberLife("No pude dormir: " + reason + ".");
@@ -1180,13 +1187,18 @@ public class BaritoneAiClient implements ClientModInitializer {
                 }
                 lastLifeTickMs = 0L;
             } else if ("DORMIR".equals(ev.tag())) {
-                if (client.player != null) {
+                boolean refusedNoSpawn = (System.currentTimeMillis() - lastBedRefusalMs) < 5000L
+                        && !NightRest.refusalStillSetsSpawn(lastBedRefusalKey);
+                if (refusedNoSpawn) {
+                    // El server rechazo la cama (lejos, ocupada, obstruida): el respawn NO cambio, no mover la casa
+                    DecisionLogger.log("CHECKPOINT", "Cama rechazada (" + lastBedRefusal + "): no actualizo respawn ni casa");
+                } else if (client.player != null) {
                     lastBedCheckpointZ = client.player.getBlockZ();
                     config.homeX = client.player.getBlockX();
                     config.homeY = client.player.getBlockY();
                     config.homeZ = client.player.getBlockZ();
                     config.hasHome = true;
-                    saveConfig();
+                    saveHome();
                     DecisionLogger.log("CHECKPOINT", "Respawn y home actualizados a cama ("
                             + config.homeX + "," + config.homeY + "," + config.homeZ + ")");
                 }
@@ -1364,7 +1376,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 config.homeZ = client.player.getBlockZ();
                 config.hasHome = true;
                 houseBuilder.reset();
-                saveConfig();
+                saveHome();
                 ClankyLog.out("[BaritoneAI] Shortcut SETHOME -> " + config.homeX + ", " + config.homeY + ", " + config.homeZ);
                 DecisionLogger.log("CONTROL", senderName + " fijo base en (" + config.homeX + "," + config.homeY + "," + config.homeZ + ")");
                 sendChatSafe(client, "listo, dejo " + config.homeX + ", " + config.homeY + ", " + config.homeZ + " como base");
@@ -1375,7 +1387,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (after.equals("sin casa") || after.equals("olvida casa") || after.equals("nueva casa")) {
             config.hasHome = false;
             houseBuilder.reset();
-            saveConfig();
+            saveHome();
             llm.clearHistory();
             lastLifeTickMs = 0L;
             ClankyLog.out("[BaritoneAI] Shortcut CLEARHOME ejecutado desde chat.");
@@ -1388,7 +1400,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 || after.equals("hace casa") || after.equals("haz casa") || after.equals("arma casa")) {
             if (client.player != null) {
                 config.hasHome = false;
-                saveConfig();
+                saveHome();
                 int ready = HouseBuilder.countReadyBuildingBlocks(client.player);
                 int pot = HouseBuilder.countPotentialBuildingBlocks(client.player);
                 houseBuilder.requestBuildNow();
@@ -2582,11 +2594,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private void saveGraves() {
         synchronized (pendingGraves) {
             try {
-                Path parent = GRAVES_PATH.getParent();
-                if (parent != null) Files.createDirectories(parent);
-                try (java.io.Writer w = Files.newBufferedWriter(GRAVES_PATH, StandardCharsets.UTF_8)) {
-                    GRAVES_GSON.toJson(pendingGraves, w);
-                }
+                AtomicFiles.writeString(GRAVES_PATH, GRAVES_GSON.toJson(pendingGraves));
             } catch (Exception e) {
                 ClankyLog.warn("TUMBA", "No pude guardar " + GRAVES_PATH, e);
             }
@@ -2725,6 +2733,13 @@ public class BaritoneAiClient implements ClientModInitializer {
     private void saveConfig() {
         config.save();
         lastConfigMtime = getConfigMtime();
+        saveHome();
+    }
+
+    /** Guarda solo la casa en clanky_state.json, sin tocar la config del humano. */
+    private void saveHome() {
+        botState.copyFrom(config);
+        botState.save();
     }
 
     private int[] computeEscapeXZ(int px, int pz, int dx, int dz, int distance) {

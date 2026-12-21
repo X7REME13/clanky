@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 import java.io.Reader;
-import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -56,13 +55,9 @@ public class StrategyRL {
 
     public synchronized void save() {
         try {
-            Path parent = RL_PATH.getParent();
-            if (parent != null) Files.createDirectories(parent);
-            try (Writer w = Files.newBufferedWriter(RL_PATH, StandardCharsets.UTF_8)) {
-                GSON.toJson(state, w);
-            }
+            AtomicFiles.writeString(RL_PATH, GSON.toJson(state));
         } catch (Exception ex) {
-            ClankyLog.err("[BaritoneAI] Error guardando clanky_rl.json: " + ex.getMessage());
+            ClankyLog.warn("RL", "Error guardando " + RL_PATH, ex);
         }
     }
 
