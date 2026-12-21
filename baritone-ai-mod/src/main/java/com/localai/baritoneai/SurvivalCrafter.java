@@ -224,7 +224,7 @@ public class SurvivalCrafter {
                     return;
                 }
                 if (elapsedWaitTicks >= MAX_OUT_WAIT_TICKS) {
-                    System.out.println("[BaritoneAI] Timeout esperando salida 2x2 para " + pendingCraftName);
+                    ClankyLog.out("[BaritoneAI] Timeout esperando salida 2x2 para " + pendingCraftName);
                     DecisionLogger.log("CRAFTEO_ERR", "Timeout 2x2 esperando salida para " + pendingCraftName);
                     clearGridSlots(client, player, sh, 1, 4);
                     nextAllowedCraftMs = now + 8000L;
@@ -235,7 +235,7 @@ public class SurvivalCrafter {
                 if (!(player.currentScreenHandler instanceof CraftingScreenHandler csh)) {
                     if (waitTicks-- > 0) return;
                     String tStr = (tablePos != null) ? tablePos.toShortString() : "?";
-                    System.out.println("[BaritoneAI] No se abrio la mesa de crafteo a tiempo en " + tStr);
+                    ClankyLog.out("[BaritoneAI] No se abrio la mesa de crafteo a tiempo en " + tStr);
                     DecisionLogger.log("CRAFTEO_ERR", "No se abrio mesa en " + tStr + " para " + pendingCraftName);
                     nextAllowedCraftMs = now + 8000L;
                     reset();
@@ -275,7 +275,7 @@ public class SurvivalCrafter {
                     return;
                 }
                 if (elapsedWaitTicks >= MAX_OUT_WAIT_TICKS) {
-                    System.out.println("[BaritoneAI] Timeout esperando salida 3x3 para " + pendingCraftName);
+                    ClankyLog.out("[BaritoneAI] Timeout esperando salida 3x3 para " + pendingCraftName);
                     DecisionLogger.log("CRAFTEO_ERR", "Timeout 3x3 esperando salida para " + pendingCraftName);
                     clearGridSlots(client, player, sh, 1, 9);
                     player.closeHandledScreen();
@@ -303,7 +303,7 @@ public class SurvivalCrafter {
             String itemName = sh.getSlot(0).getStack().getName().getString();
             client.interactionManager.clickSlot(sh.syncId, 0, 0, SlotActionType.QUICK_MOVE, player);
             crafted = true;
-            System.out.println("[BaritoneAI] Crafteo -> " + pendingCraftName + " (" + itemName + ")");
+            ClankyLog.out("[BaritoneAI] Crafteo -> " + pendingCraftName + " (" + itemName + ")");
             DecisionLogger.log("CRAFTEO", pendingCraftName + " (" + itemName + ")");
             if (client.inGameHud != null) {
                 client.inGameHud.getChatHud().addMessage(Text.literal("§a[Clanky] §7Crafteo: §f" + itemName));
@@ -457,7 +457,7 @@ public class SurvivalCrafter {
                     player.swingHand(Hand.MAIN_HAND);
                     if (res.isAccepted()) {
                         nextAllowedCraftMs = now + 800L;
-                        System.out.println("[BaritoneAI] Mesa de crafteo colocada en " + placeGround.up().toShortString());
+                        ClankyLog.out("[BaritoneAI] Mesa de crafteo colocada en " + placeGround.up().toShortString());
                         DecisionLogger.log("CRAFTEO", "Mesa colocada en " + placeGround.up().toShortString());
                     } else {
                         nextAllowedCraftMs = now + 3000L;

@@ -19,6 +19,7 @@ public final class DecisionLogger {
         String cleanTag = (tag == null || tag.isBlank()) ? "INFO" : tag.trim().toUpperCase();
         String cleanDetail = (detail == null) ? "" : detail.replaceAll("[\\r\\n]+", " ").trim();
         String line = "[" + LocalTime.now().format(TIME_FMT) + "] [" + cleanTag + "] " + cleanDetail + System.lineSeparator();
+        ClankyLog.info(cleanTag, cleanDetail); // tambien a la consola (logs/latest.log de Minecraft)
         synchronized (LOCK) {
             try {
                 Path parent = LOG_PATH.getParent();
@@ -27,7 +28,8 @@ public final class DecisionLogger {
                 }
                 Files.writeString(LOG_PATH, line, StandardCharsets.UTF_8,
                         StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                ClankyLog.warnRateLimited("decision-log", 60000L, "LOG", "No pude escribir " + LOG_PATH, e);
             }
         }
     }

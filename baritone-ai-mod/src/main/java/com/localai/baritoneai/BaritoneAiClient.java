@@ -93,6 +93,7 @@ public class BaritoneAiClient implements ClientModInitializer {
     private long lastStuckCheckMs = 0L;
     private long lastDangerAvoidMs = 0L;
     private long lastConfigCheckMs = 0L;
+    private long lastHeartbeatMs = 0L;
     private long lastConfigMtime = 0L;
     private double lastStuckX = 0.0;
     private double lastStuckY = 0.0;
@@ -191,7 +192,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         registerTickListener();
 
         int gameplayMods = ModKnowledge.getLoadedGameplayModCount();
-        System.out.println("[BaritoneAI] Mod client-side v" + MOD_VERSION + " cargado. Endpoint=" + config.endpoint
+        ClankyLog.out("[BaritoneAI] Mod client-side v" + MOD_VERSION + " cargado. Endpoint=" + config.endpoint
                 + " Modelo=" + config.model + " Persona=" + config.persona + " Trigger=" + config.triggerWord
                 + " VidaAutonoma=" + config.autonomousLife + " HasHome=" + config.hasHome
                 + " ModsDetectados=" + gameplayMods);
@@ -200,16 +201,16 @@ public class BaritoneAiClient implements ClientModInitializer {
                 + " mods=" + gameplayMods + " mainGoal=\"" + config.mainGoal
                 + "\" shortGoal=\"" + config.shortTermGoal + "\" mediumGoal=\"" + config.mediumTermGoal + "\"");
         if (HEADLESS) {
-            System.out.println("[BaritoneAI] Modo HEADLESS activo (renderWorld y audio desactivados).");
+            ClankyLog.out("[BaritoneAI] Modo HEADLESS activo (renderWorld y audio desactivados).");
         } else if (BOT_MODE) {
-            System.out.println("[BaritoneAI] Modo VISUAL BOT activo (render GPU activo, EasyAuth, vida autonoma y reflejos activos).");
+            ClankyLog.out("[BaritoneAI] Modo VISUAL BOT activo (render GPU activo, EasyAuth, vida autonoma y reflejos activos).");
         }
     }
 
     private void registerConnectionListeners() {
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             String playerName = client.player != null ? client.player.getName().getString() : config.triggerWord;
-            System.out.println("[BaritoneAI] Conectado al mundo/servidor como '" + playerName + "'.");
+            ClankyLog.out("[BaritoneAI] Conectado al mundo/servidor como '" + playerName + "'.");
             joinGreetingTicks = 200; // ~10s tras entrar
             joinGreetingSent = false;
             deathRespawnTicks = -1;
@@ -234,7 +235,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         });
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            System.out.println("[BaritoneAI] Desconectado del mundo/servidor.");
+            ClankyLog.out("[BaritoneAI] Desconectado del mundo/servidor.");
             synchronized (pendingJoinGreetings) {
                 pendingJoinGreetings.clear();
             }
@@ -618,7 +619,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     BlockPos recoveringTarget = worldInteractor.getActiveTargetPos();
                     worldInteractor.reset(client);
                     recordDeathZone(client, wasRecoveringGrave, recoveringTarget);
-                    System.out.println("[BaritoneAI] Clanky murio; programando auto-respawn en 3s.");
+                    ClankyLog.out("[BaritoneAI] Clanky murio; programando auto-respawn en 3s.");
                 } else if (deathRespawnTicks > 0) {
                     deathRespawnTicks--;
                 } else {
@@ -632,6 +633,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                 deathRespawnTicks = -1;
             }
 
+            logHeartbeat(client);
+
             if (authPending) {
                 if (authAttempts > 0 && lastAuthPromptMs > 0L
                         && (System.currentTimeMillis() - lastAuthPromptMs) > 15000L) {
@@ -639,7 +642,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     if (!joinGreetingSent) {
                         joinGreetingTicks = 40;
                     }
-                    System.out.println("[BaritoneAI] EasyAuth: sin nuevos prompts tras 15s, asumiendo sesion autenticada.");
+                    ClankyLog.out("[BaritoneAI] EasyAuth: sin nuevos prompts tras 15s, asumiendo sesion autenticada.");
                 } else {
                     return;
                 }
@@ -651,7 +654,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     joinGreetingTicks = -1;
                     if (BOT_MODE && config.sendToServerChat && !joinGreetingSent) {
                         joinGreetingSent = true;
-                        System.out.println("[BaritoneAI] Enviando saludo inicial de Clanky...");
+                        ClankyLog.out("[BaritoneAI] Enviando saludo inicial de Clanky...");
                         triggerLlm(client, "Acabas de entrar al servidor. Tira un saludo corto y natural en el chat (como un jugador real, sin exclamaciones exageradas ni hablar en tercera persona) mencionando brevemente que vas a hacer segun el entorno.", false, false);
                     }
                 }
@@ -662,7 +665,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 if (!baritoneDefaultsApplied && baritone.isAvailable()) {
                     baritoneDefaultsApplied = true;
                     baritone.applySafeDefaults();
-                    System.out.println("[BaritoneAI] Ajustes seguros de Baritone aplicados (autoTool/allowInventory/allowPlace/buildInLayers/avoidance/sprint/parkour).");
+                    ClankyLog.out("[BaritoneAI] Ajustes seguros de Baritone aplicados (autoTool/allowInventory/allowPlace/buildInLayers/avoidance/sprint/parkour).");
                 }
                 reflexes.tick(client, baritone, emotes);
                 boolean houseBuilding = houseBuilder.isBuilding(baritone);
@@ -726,6 +729,9 @@ public class BaritoneAiClient implements ClientModInitializer {
                         boolean prevAutonomous = config.autonomousLife;
                         config = reloaded;
                         lastConfigMtime = curMtime;
+                        ClankyLog.info("CONFIG", "Recargada: maxTokens=" + config.maxTokens + " temp=" + config.temperature
+                                + " thinking=" + config.enableThinking + " listen=" + config.listenMode
+                                + " vida=" + config.autonomousLife + " controllers=" + config.chatControllers);
                         if (prevHasHome != config.hasHome) {
                             houseBuilder.reset();
                         }
@@ -735,7 +741,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                         }
                         llm.clearHistory();
                         lastLifeTickMs = 0L;
-                        System.out.println("[BaritoneAI] Config recargada en vivo desde disco (persona="
+                        ClankyLog.out("[BaritoneAI] Config recargada en vivo desde disco (persona="
                                 + config.persona + ", vida=" + config.autonomousLife + ", hasHome=" + config.hasHome
                                 + ", mainGoal=" + config.mainGoal + ").");
                         DecisionLogger.log("CONFIG", "Hot-reload automatico: persona=" + config.persona
@@ -776,7 +782,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                             config.hasHome, config.homeX, config.homeZ);
                     baritone.cancel();
                     boolean ok = baritone.executeSafe("goto " + esc[0] + " " + esc[1]);
-                    System.out.println("[BaritoneAI] Anti-muerte: evitando zona peligrosa ("
+                    ClankyLog.out("[BaritoneAI] Anti-muerte: evitando zona peligrosa ("
                             + nearbyDanger.x + "," + nearbyDanger.y + "," + nearbyDanger.z
                             + "), desvio tangencial a (" + esc[0] + "," + esc[1] + ") ok=" + ok);
                     DecisionLogger.log("ANTI-MUERTE", "Desvio tangencial desde ("
@@ -797,7 +803,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                             if (stuckStrikes >= 2) {
                                 stuckStrikes = 0;
                                 baritone.cancel();
-                                System.out.println("[BaritoneAI] Clanky atascado; cancelando ruta para replanear.");
+                                ClankyLog.out("[BaritoneAI] Clanky atascado; cancelando ruta para replanear.");
                                 lastLifeTickMs = 0L;
                             }
                         } else {
@@ -938,7 +944,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         synchronized (sentRecently) {
             sentRecently.addLast(new SentEntry(clean, now));
         }
-        System.out.println("[BaritoneAI] Saludo de ingreso -> " + clean);
+        ClankyLog.out("[BaritoneAI] Saludo de ingreso -> " + clean);
         client.getNetworkHandler().sendChatMessage(clean);
     }
 
@@ -947,6 +953,8 @@ public class BaritoneAiClient implements ClientModInitializer {
         String clean = rawText.replaceAll("§.", "").trim();
         if (clean.isEmpty()) return;
         if (clean.startsWith("[BaritoneAI")) return;
+        ClankyLog.info(fromGameEvent ? "CHAT_SISTEMA" : "CHAT_IN",
+                (explicitSender == null || explicitSender.isEmpty() ? "" : "<" + explicitSender + "> ") + ClankyLog.clip(clean, 240));
 
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null) return;
@@ -1028,7 +1036,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         }
 
         if (config.listenMode.equals("all") || (config.listenMode.equals("trigger") && mentioned)) {
-            System.out.println("[BaritoneAI] Trigger chat activado por '" + clean + "'");
+            ClankyLog.out("[BaritoneAI] Trigger chat activado por '" + clean + "'");
             String senderHint = detectedSender.isEmpty() ? "" : " (Quien hablo es el jugador '" + detectedSender + "')";
             String goal = "Alguien escribio en el chat del servidor: \"" + clean + "\"" + senderHint
                     + ". Reacciona como Clanky con tu personalidad y decide si actuar con baritone/emote.";
@@ -1047,7 +1055,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     lifeMemory.addLast("Empece a construir mi propia casa en (" + coord + ").");
                     while (lifeMemory.size() > 6) lifeMemory.removeFirst();
                 }
-                System.out.println("[BaritoneAI] CASA: iniciada construccion 5x4x5 en " + coord + " con " + ev.count() + " bloques listos.");
+                ClankyLog.out("[BaritoneAI] CASA: iniciada construccion 5x4x5 en " + coord + " con " + ev.count() + " bloques listos.");
                 DecisionLogger.log("CASA", "Iniciada construccion 5x4x5 en (" + coord + ") bloquesListos=" + ev.count());
                 localFeedback("§a[Clanky] §7Arranque a construir mi casa en §f" + coord);
                 sendChatSafe(client, "ya junte material, arranco a levantar mi casita aca");
@@ -1067,7 +1075,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     while (lifeMemory.size() > 6) lifeMemory.removeFirst();
                 }
                 emotes.trigger("jump");
-                System.out.println("[BaritoneAI] CASA COMPLETADA (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS
+                ClankyLog.out("[BaritoneAI] CASA COMPLETADA (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS
                         + " bloques)! Hogar fijado en " + coord);
                 DecisionLogger.log("CASA", "COMPLETADA (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS
                         + ") hogar fijado en (" + coord + ")");
@@ -1079,14 +1087,14 @@ public class BaritoneAiClient implements ClientModInitializer {
                 String coord = (pos != null) ? pos.toShortString() : "?";
                 currentSubgoal = "Juntando bloques para terminar mi casa (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + ")";
                 lastLifeTickMs = 0L;
-                System.out.println("[BaritoneAI] CASA pausada: faltan bloques (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + ") en " + coord);
+                ClankyLog.out("[BaritoneAI] CASA pausada: faltan bloques (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + ") en " + coord);
                 DecisionLogger.log("CASA", "Pausada por falta de bloques (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + ") en (" + coord + ")");
                 localFeedback("§e[Clanky] §7Me faltan bloques para terminar la casa (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + ").");
             }
             case STALLED -> {
                 currentSubgoal = "Buscando terreno mas parejo para mi casa";
                 lastLifeTickMs = 0L;
-                System.out.println("[BaritoneAI] CASA detenida/atascada (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + "); replaneando.");
+                ClankyLog.out("[BaritoneAI] CASA detenida/atascada (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + "); replaneando.");
                 DecisionLogger.log("CASA", "Detenida/atascada (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + "), replaneando terreno");
                 localFeedback("§e[Clanky] §7La construccion se trabo (" + ev.count() + "/" + HouseBuilder.TOTAL_SOLID_BLOCKS + "), busco mejor lugar.");
             }
@@ -1158,7 +1166,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 lifeMemory.addLast(summary);
                 while (lifeMemory.size() > 6) lifeMemory.removeFirst();
             }
-            System.out.println("[BaritoneAI] [" + ev.tag() + "] " + summary);
+            ClankyLog.out("[BaritoneAI] [" + ev.tag() + "] " + summary);
             localFeedback("§b[Clanky] §7" + summary);
         }
         if (ev.type() == WorldInteractor.EventType.COMPLETED) {
@@ -1320,7 +1328,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             baritone.cancel();
             emotes.stop(client);
             worldInteractor.reset(client);
-            System.out.println("[BaritoneAI] Shortcut STOP ejecutado desde chat.");
+            ClankyLog.out("[BaritoneAI] Shortcut STOP ejecutado desde chat.");
             DecisionLogger.log("CONTROL", senderName + " pidio STOP");
             sendChatSafe(client, "listo, frene aca");
             return true;
@@ -1332,7 +1340,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 config.persona = p;
                 saveConfig();
                 llm.clearHistory();
-                System.out.println("[BaritoneAI] Shortcut PERSONA -> " + p);
+                ClankyLog.out("[BaritoneAI] Shortcut PERSONA -> " + p);
                 DecisionLogger.log("CONTROL", senderName + " cambio persona a " + p);
                 sendChatSafe(client, "dale, ajusto el tono a " + p);
                 return true;
@@ -1343,7 +1351,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 && !senderName.isEmpty()) {
             boolean ok = baritone.executeSafe("follow player " + senderName);
             emotes.trigger("wave");
-            System.out.println("[BaritoneAI] Shortcut FOLLOW -> " + senderName + " ok=" + ok);
+            ClankyLog.out("[BaritoneAI] Shortcut FOLLOW -> " + senderName + " ok=" + ok);
             DecisionLogger.log("CONTROL", senderName + " pidio FOLLOW (ok=" + ok + ")");
             sendChatSafe(client, "ahi te sigo, " + senderName);
             return true;
@@ -1357,7 +1365,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 config.hasHome = true;
                 houseBuilder.reset();
                 saveConfig();
-                System.out.println("[BaritoneAI] Shortcut SETHOME -> " + config.homeX + ", " + config.homeY + ", " + config.homeZ);
+                ClankyLog.out("[BaritoneAI] Shortcut SETHOME -> " + config.homeX + ", " + config.homeY + ", " + config.homeZ);
                 DecisionLogger.log("CONTROL", senderName + " fijo base en (" + config.homeX + "," + config.homeY + "," + config.homeZ + ")");
                 sendChatSafe(client, "listo, dejo " + config.homeX + ", " + config.homeY + ", " + config.homeZ + " como base");
                 return true;
@@ -1370,7 +1378,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             saveConfig();
             llm.clearHistory();
             lastLifeTickMs = 0L;
-            System.out.println("[BaritoneAI] Shortcut CLEARHOME ejecutado desde chat.");
+            ClankyLog.out("[BaritoneAI] Shortcut CLEARHOME ejecutado desde chat.");
             DecisionLogger.log("CONTROL", senderName + " borro hogar -> mision nueva casa");
             sendChatSafe(client, "dale, olvido la base vieja y salgo a armar mi propia casa");
             return true;
@@ -1427,7 +1435,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (after.equals("vida on") || after.equals("vida off")) {
             config.autonomousLife = after.endsWith("on");
             saveConfig();
-            System.out.println("[BaritoneAI] Shortcut VIDA -> " + config.autonomousLife);
+            ClankyLog.out("[BaritoneAI] Shortcut VIDA -> " + config.autonomousLife);
             DecisionLogger.log("CONTROL", senderName + " cambio vida autonoma a " + config.autonomousLife);
             sendChatSafe(client, config.autonomousLife
                     ? "dale, sigo con mi rutina por el mapa"
@@ -1451,7 +1459,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             saveConfig();
             llm.clearHistory();
             lastLifeTickMs = 0L;
-            System.out.println("[BaritoneAI] Shortcut CORTO PLAZO -> " + newShort);
+            ClankyLog.out("[BaritoneAI] Shortcut CORTO PLAZO -> " + newShort);
             DecisionLogger.log("CONTROL", senderName + " cambio objetivo corto plazo a: " + (newShort.isEmpty() ? "(vacio)" : newShort));
             sendChatSafe(client, newShort.isEmpty() ? "dale, dejo el corto plazo libre" : "anotado a corto plazo, arranco por ahi");
             return true;
@@ -1466,7 +1474,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             saveConfig();
             llm.clearHistory();
             lastLifeTickMs = 0L;
-            System.out.println("[BaritoneAI] Shortcut MEDIANO PLAZO -> " + newMed);
+            ClankyLog.out("[BaritoneAI] Shortcut MEDIANO PLAZO -> " + newMed);
             DecisionLogger.log("CONTROL", senderName + " cambio objetivo mediano plazo a: " + (newMed.isEmpty() ? "(vacio)" : newMed));
             sendChatSafe(client, newMed.isEmpty() ? "dale, dejo el mediano plazo libre" : "joya, me guardo eso para mediano plazo");
             return true;
@@ -1491,7 +1499,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 saveConfig();
                 llm.clearHistory();
                 lastLifeTickMs = 0L;
-                System.out.println("[BaritoneAI] Shortcut OBJETIVO -> " + newGoal);
+                ClankyLog.out("[BaritoneAI] Shortcut OBJETIVO -> " + newGoal);
                 DecisionLogger.log("CONTROL", senderName + " cambio objetivo general a: " + newGoal);
                 sendChatSafe(client, "anotado, cambio mi objetivo general a eso");
                 return true;
@@ -1593,14 +1601,14 @@ public class BaritoneAiClient implements ClientModInitializer {
                 if (pw != null) {
                     lastAuthAttemptMs = now;
                     authAttempts++;
-                    System.out.println("[BaritoneAI] EasyAuth detectado: enviando /register (contrasena oculta).");
+                    ClankyLog.out("[BaritoneAI] EasyAuth detectado: enviando /register (contrasena oculta).");
                     client.execute(() -> {
                         if (client.getNetworkHandler() != null) {
                             client.getNetworkHandler().sendChatCommand("register " + pw + " " + pw);
                         }
                     });
                 } else {
-                    System.err.println("[BaritoneAI] EasyAuth requiere /register pero falta .clanky_auth.");
+                    ClankyLog.err("[BaritoneAI] EasyAuth requiere /register pero falta .clanky_auth.");
                 }
             }
             return true;
@@ -1614,14 +1622,14 @@ public class BaritoneAiClient implements ClientModInitializer {
                 if (pw != null) {
                     lastAuthAttemptMs = now;
                     authAttempts++;
-                    System.out.println("[BaritoneAI] EasyAuth detectado: enviando /login (contrasena oculta).");
+                    ClankyLog.out("[BaritoneAI] EasyAuth detectado: enviando /login (contrasena oculta).");
                     client.execute(() -> {
                         if (client.getNetworkHandler() != null) {
                             client.getNetworkHandler().sendChatCommand("login " + pw);
                         }
                     });
                 } else {
-                    System.err.println("[BaritoneAI] EasyAuth requiere /login pero falta .clanky_auth.");
+                    ClankyLog.err("[BaritoneAI] EasyAuth requiere /login pero falta .clanky_auth.");
                 }
             }
             return true;
@@ -1637,7 +1645,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 || lower.contains("registrado")
                 || lower.contains("autenticado")) {
             if (authPending || authAttempts > 0) {
-                System.out.println("[BaritoneAI] EasyAuth completado correctamente.");
+                ClankyLog.out("[BaritoneAI] EasyAuth completado correctamente.");
                 authPending = false;
                 if (!joinGreetingSent) {
                     joinGreetingTicks = 60;
@@ -1709,7 +1717,7 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (client.player == null || !client.player.isAlive() || client.player.isDead()) return;
         if (!decision.error.isEmpty()) {
             if (!decision.error.equals("busy")) {
-                System.err.println("[BaritoneAI] Error LLM: " + decision.error);
+                ClankyLog.err("[BaritoneAI] Error LLM: " + decision.error);
                 DecisionLogger.log("LLM_ERR", decision.error);
                 if (showErrors) {
                     localFeedback("§c[BaritoneAI] Error LLM: " + decision.error);
@@ -1726,7 +1734,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     lifeMemory.removeFirst();
                 }
             }
-            System.out.println("[BaritoneAI] Plan -> " + currentSubgoal);
+            ClankyLog.out("[BaritoneAI] Plan -> " + currentSubgoal);
             localFeedback("§8[Clanky] §7Plan: §f" + currentSubgoal);
         }
 
@@ -1745,13 +1753,13 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (!rawAction.isEmpty()) {
             executedAction = executeAiAction(client, rawAction);
             if (!executedAction.isEmpty()) {
-                System.out.println("[BaritoneAI] Action -> " + executedAction);
+                ClankyLog.out("[BaritoneAI] Action -> " + executedAction);
                 localFeedback("§b[BaritoneAI] Accion -> §f" + executedAction);
             } else if (rawBaritone.isEmpty() && !baritone.sanitizeCommand(rawAction).isEmpty()) {
                 // El LLM puso un comando Baritone dentro de "action"
                 rawBaritone = rawAction;
             } else {
-                System.out.println("[BaritoneAI] Action sin objetivo/fallida -> " + rawAction);
+                ClankyLog.out("[BaritoneAI] Action sin objetivo/fallida -> " + rawAction);
                 executedAction = "FAIL:" + rawAction;
             }
         }
@@ -1826,7 +1834,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             if (!safeCmd.isEmpty()) {
                 boolean ok = baritone.executeSafe(safeCmd);
                 executedBaritone = "#" + safeCmd + " (ok=" + ok + ")";
-                System.out.println("[BaritoneAI] Baritone -> #" + safeCmd + " (ok=" + ok + ")");
+                ClankyLog.out("[BaritoneAI] Baritone -> #" + safeCmd + " (ok=" + ok + ")");
                 localFeedback("§3[BaritoneAI] Baritone -> #" + safeCmd + (ok ? "" : " (sin efecto)"));
             }
         }
@@ -1996,7 +2004,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     recentPublicChats.removeFirst();
                 }
             }
-            System.out.println("[BaritoneAI] Chat saliente -> " + clean);
+            ClankyLog.out("[BaritoneAI] Chat saliente -> " + clean);
             client.getNetworkHandler().sendChatMessage(clean);
         }
     }
@@ -2376,7 +2384,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                 }
             }
         }
-        System.out.println("[BaritoneAI] Screen -> " + screen.getClass().getSimpleName()
+        ClankyLog.out("[BaritoneAI] Screen -> " + screen.getClass().getSimpleName()
                 + " title='" + screen.getTitle().getString() + "'" + extra);
     }
 
@@ -2504,14 +2512,14 @@ public class BaritoneAiClient implements ClientModInitializer {
             }
         }
         pendingPostDeathReplan = true;
-        System.out.println("[BaritoneAI] Zona peligrosa registrada en (" + updated.x + "," + updated.y + "," + updated.z
+        ClankyLog.out("[BaritoneAI] Zona peligrosa registrada en (" + updated.x + "," + updated.y + "," + updated.z
                 + ") radio=" + updated.radius + "m causa=" + cause);
         DecisionLogger.log("MUERTE", "(" + updated.x + "," + updated.y + "," + updated.z
                 + ") radio=" + updated.radius + "m causa=" + cause);
         strategyRL.recordOutcome(x, z, "idle", true);
 
         if (config.hasHome && Math.hypot(config.homeX - x, config.homeZ - z) < 28.0) {
-            System.out.println("[BaritoneAI] Muerte cerca del hogar; hogar marcado temporalmente en zona peligrosa (no se borra).");
+            ClankyLog.out("[BaritoneAI] Muerte cerca del hogar; hogar marcado temporalmente en zona peligrosa (no se borra).");
             DecisionLogger.log("MUERTE", "Hogar temporalmente dentro de zona peligrosa (" + config.homeX + "," + config.homeZ + ")");
         }
 
@@ -2535,7 +2543,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             pendingGraves.add(new GraveEntry(x, y, z, dim, now));
         }
         saveGraves();
-        System.out.println("[BaritoneAI] Tumba YIGD persistente registrada en (" + x + "," + y + "," + z + ") dim=" + dim);
+        ClankyLog.out("[BaritoneAI] Tumba YIGD persistente registrada en (" + x + "," + y + "," + z + ") dim=" + dim);
         DecisionLogger.log("TUMBA", "Tumba detectada en (" + x + "," + y + "," + z + ") dim=" + dim);
     }
 
@@ -2565,7 +2573,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                 java.lang.reflect.Type t = new com.google.gson.reflect.TypeToken<List<GraveEntry>>() {}.getType();
                 List<GraveEntry> loaded = GRAVES_GSON.fromJson(r, t);
                 if (loaded != null) pendingGraves.addAll(loaded);
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                ClankyLog.warn("TUMBA", "No pude leer " + GRAVES_PATH, e);
             }
         }
     }
@@ -2578,7 +2587,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                 try (java.io.Writer w = Files.newBufferedWriter(GRAVES_PATH, StandardCharsets.UTF_8)) {
                     GRAVES_GSON.toJson(pendingGraves, w);
                 }
-            } catch (Exception ignored) {
+            } catch (Exception e) {
+                ClankyLog.warn("TUMBA", "No pude guardar " + GRAVES_PATH, e);
             }
         }
     }
@@ -2746,7 +2756,7 @@ public class BaritoneAiClient implements ClientModInitializer {
                     if (dz.dimension.equals(dim) && Math.hypot(dz.x - gx, dz.z - gz) <= dz.radius) {
                         int[] esc = computeEscapeXZ(client.player.getBlockX(), client.player.getBlockZ(),
                                 dz.x, dz.z, 45);
-                        System.out.println("[BaritoneAI] Anti-muerte bloqueo #goto hacia zona peligrosa ("
+                        ClankyLog.out("[BaritoneAI] Anti-muerte bloqueo #goto hacia zona peligrosa ("
                                 + gx + "," + gz + ") -> redirigiendo en direccion opuesta (" + esc[0] + "," + esc[1] + ").");
                         return "goto " + esc[0] + " " + esc[1];
                     }
@@ -2795,7 +2805,7 @@ public class BaritoneAiClient implements ClientModInitializer {
             return safeCmd;
         }
         if (pickTier < requiredTier) {
-            System.out.println("[BaritoneAI] Anti-mano: bloque '" + bid + "' requiere pico nivel "
+            ClankyLog.out("[BaritoneAI] Anti-mano: bloque '" + bid + "' requiere pico nivel "
                     + requiredTier + " (tengo " + pickTier + ").");
             DecisionLogger.log("ANTI-MANO", "Bloqueado " + bid + " (pico=" + pickTier + ", req=" + requiredTier + ")");
             if (pickTier < 0) {
@@ -2833,7 +2843,27 @@ public class BaritoneAiClient implements ClientModInitializer {
         return bestId;
     }
 
+    /** Cada 30 s, una foto del estado del bot en la consola (para leer el log real sin la telemetria del LLM). */
+    private void logHeartbeat(MinecraftClient client) {
+        long now = System.currentTimeMillis();
+        if ((now - lastHeartbeatMs) < 30000L) return;
+        lastHeartbeatMs = now;
+        ClientPlayerEntity p = client.player;
+        ClientWorld w = client.world;
+        if (p == null || w == null) return;
+        long tod = Math.floorMod(w.getTimeOfDay(), 24000L);
+        ClankyLog.info("ESTADO", String.format(Locale.US,
+                "pos=(%d,%d,%d) dim=%s hp=%.1f comida=%d t=%d %s baritone=%s accion=%s crafteo=%s casa=%s llm=%s comiendo=%s fps=%d",
+                p.getBlockX(), p.getBlockY(), p.getBlockZ(), w.getRegistryKey().getValue().getPath(),
+                p.getHealth(), p.getHungerManager().getFoodLevel(), tod,
+                w.isThundering() ? "tormenta" : (w.isRaining() ? "lluvia" : "despejado"),
+                baritone.isPathing() ? "caminando" : "quieto", worldInteractor.getActiveDescription(),
+                crafter.isBusy() ? "si" : "no", houseBuilder.isBuilding(baritone) ? "si" : "no",
+                llm.isBusy() ? "pensando" : "libre", reflexes.isEating() ? "si" : "no", client.getCurrentFps()));
+    }
+
     private void localFeedback(String msg) {
+        ClankyLog.info("FEEDBACK", msg == null ? "" : msg.replaceAll("§.", ""));
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.inGameHud != null) {
             client.inGameHud.getChatHud().addMessage(Text.literal(msg));

@@ -51,6 +51,11 @@ echo "Modelo:    $MODEL_PATH"
 echo "Contexto:  $CTX | 100% VRAM | KV q8_0 | Lookup N-Gram | Hilos CPU: 4"
 echo "============================================================"
 
+# Copia de la salida de llama-server en /tmp (RAM) para scripts/juntar-logs.sh
+LLAMA_LOG="${LLAMA_LOG:-/tmp/llama-server.log}"
+exec > >(tee -a "$LLAMA_LOG") 2>&1
+echo "Log de llama-server: $LLAMA_LOG"
+
 exec "$LLAMA_SERVER" \
     -m "$MODEL_PATH" \
     -ngl 99 \
