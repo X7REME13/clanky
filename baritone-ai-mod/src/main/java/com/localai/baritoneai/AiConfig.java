@@ -67,6 +67,11 @@ public class AiConfig {
     public int reasoningBudget = 0;
     /** top_p / top_k por pedido. 0 o menos = no se mandan y vale lo del script de llama-server. */
     public double topP = 0.0;
+    /**
+     * Juntar al amanecer la cama que puso el bot. Apagado por defecto: si la junta, pierde el punto de
+     * respawn hasta la noche siguiente (muere de dia -> reaparece en el spawn del mundo).
+     */
+    public boolean pickUpOwnBed = false;
     public int topK = 0;
 
     public static AiConfig load() {

@@ -37,7 +37,8 @@ public final class NightRest {
      * Linea para la telemetria del LLM. bedLabel null = no hay cama segura cerca.
      * lastRefusal: motivo de la ultima cama rechazada (reciente) o null.
      */
-    public static String promptLine(boolean canSleep, boolean bedsWork, String bedLabel, int bedDist, String lastRefusal) {
+    public static String promptLine(boolean canSleep, boolean bedsWork, String bedLabel, int bedDist, String lastRefusal,
+                                    boolean hasBedItem) {
         if (!bedsWork) {
             return "- Dormir: en esta dimension las camas EXPLOTAN; nunca uses 'sleep' aca.\n";
         }
@@ -47,6 +48,8 @@ public final class NightRest {
             if (bedLabel != null) {
                 sb.append("Cama mas cercana: ").append(bedLabel).append(" a ").append(bedDist)
                         .append("m -> PRIORIDAD: usa action 'sleep' antes que seguir el waypoint.");
+            } else if (hasBedItem) {
+                sb.append("No hay camas cerca pero TENES UNA CAMA en el inventario: usa action 'sleep' y se coloca sola al lado tuyo.");
             } else {
                 sb.append("No hay camas seguras a 48 bloques: no viajes de noche; refugiate (tapate con bloques) "
                         + "o busca una aldea. Con 3 de lana se craftea una cama sola.");

@@ -1,5 +1,6 @@
 package com.localai.baritoneai;
 
+import net.minecraft.block.BedBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.Screen;
@@ -64,8 +65,21 @@ public class WorldInteractor {
         OBSERVING_SCREEN,
         SLEEPING,
         RECOVERING_GRAVE,
-        USING_CHEST
+        USING_CHEST,
+        PLACING_BED,
+        BREAKING_OWN_BED
     }
+
+    /** Lugar para poner la cama: se apoya sobre ground y la cabecera queda hacia dir. */
+    record BedSpot(BlockPos ground, Direction dir) {
+        BlockPos foot() { return ground.up(); }
+        BlockPos head() { return ground.up().offset(dir); }
+    }
+
+    public static final String TAG_OWN_BED = "CAMA_PROPIA";
+    private BlockPos ownBedPos = null;
+    private BedSpot placingSpot = null;
+    private int placeTicks = 0;
 
     private State state = State.IDLE;
     private BlockPos targetPos = null;
@@ -100,7 +114,9 @@ public class WorldInteractor {
                 || state == State.OBSERVING_SCREEN
                 || state == State.SLEEPING
                 || state == State.RECOVERING_GRAVE
-                || state == State.USING_CHEST;
+                || state == State.USING_CHEST
+                || state == State.PLACING_BED
+                || state == State.BREAKING_OWN_BED;
     }
 
     public boolean isRecoveringGrave() {
@@ -123,6 +139,8 @@ public class WorldInteractor {
             case SLEEPING -> "durmiendo en " + targetLabel;
             case RECOVERING_GRAVE -> "reclamando tumba en " + targetLabel;
             case USING_CHEST -> "guardando items en cofre " + targetLabel;
+            case PLACING_BED -> "poniendo mi propia cama";
+            case BREAKING_OWN_BED -> "juntando mi cama";
             default -> "ninguna";
         };
     }
@@ -173,6 +191,8 @@ public class WorldInteractor {
         lootWaitTicks = 0;
         sleepWaitTicks = 0;
         sawSleeping = false;
+        placingSpot = null;
+        placeTicks = 0;
         followingEntity = false;
         restoreSlot = -1;
         observedScreenSummary = "";
@@ -220,6 +240,127 @@ public class WorldInteractor {
         if (bed == null) return false;
         Identifier bid = Registries.BLOCK.getId(client.world.getBlockState(bed).getBlock());
         return beginWalkToBlock(baritone, bed, ModKnowledge.formatBlockId(bid), "DORMIR");
+    }
+
+    /** Cama que puso el bot (null si no puso o ya la junto/olvido). */
+    public BlockPos getOwnBedPos() {
+        return ownBedPos;
+    }
+
+    /** Olvida la cama propia (por ejemplo si quedo lejos): queda en el mundo como punto de respawn. */
+    public void forgetOwnBed() {
+        ownBedPos = null;
+    }
+
+    public static boolean hasBedItem(ClientPlayerEntity p) {
+        return findBedSlot(p) >= 0;
+    }
+
+    private static int findBedSlot(ClientPlayerEntity p) {
+        if (p == null) return -1;
+        for (int i = 0; i < 36; i++) {
+            ItemStack st = p.getInventory().main.get(i);
+            if (!st.isEmpty() && Registries.ITEM.getId(st.getItem()).getPath().endsWith("_bed")
+                    && st.getItem() instanceof BlockItem) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * Pone la cama del inventario al lado del jugador y despues va a dormir en ella (flujo DORMIR normal).
+     * Solo donde las camas funcionan (nunca en Nether/End).
+     */
+    public boolean startPlaceOwnBed(MinecraftClient client, BaritoneBridge baritone,
+                                    BiPredicate<Integer, Integer> isDangerXZ) {
+        if (client == null || client.player == null || client.world == null || client.interactionManager == null) return false;
+        if (!client.world.getDimension().bedWorks()) return false;
+        ClientPlayerEntity player = client.player;
+        int slot = findBedSlot(player);
+        if (slot < 0) return false;
+        BlockPos me = player.getBlockPos();
+        if (isDangerXZ != null && isDangerXZ.test(me.getX(), me.getZ())) return false;
+        BedSpot spot = findOwnBedSpot(client.world, player);
+        if (spot == null) {
+            DecisionLogger.log(TAG_OWN_BED, "No encontre lugar plano y libre para poner mi cama");
+            return false;
+        }
+        if (baritone.isPathing()) baritone.cancel();
+        if (slot >= 9) {
+            client.interactionManager.clickSlot(player.playerScreenHandler.syncId, slot, 7, SlotActionType.SWAP, player);
+            slot = 7;
+        }
+        restoreSlot = player.getInventory().selectedSlot;
+        player.getInventory().selectedSlot = slot;
+        state = State.PLACING_BED;
+        placingSpot = spot;
+        placeTicks = 0;
+        activeActionTag = TAG_OWN_BED;
+        targetLabel = "cama propia (" + spot.foot().toShortString() + ")";
+        deadlineMs = System.currentTimeMillis() + 5000L;
+        DecisionLogger.log(TAG_OWN_BED, "No hay camas cerca: pongo mi cama en " + spot.foot().toShortString()
+                + " mirando al " + spot.dir().asString());
+        return true;
+    }
+
+    /** Al amanecer: rompe la cama propia (si esta al alcance) y camina encima para juntarla. */
+    public boolean startPickUpOwnBed(MinecraftClient client, BaritoneBridge baritone) {
+        if (ownBedPos == null || client == null || client.player == null || client.world == null) return false;
+        if (!(client.world.getBlockState(ownBedPos).getBlock() instanceof BedBlock)) {
+            ownBedPos = null; // ya no esta (la rompio alguien o se junto)
+            return false;
+        }
+        if (client.player.getEyePos().squaredDistanceTo(Vec3d.ofCenter(ownBedPos)) > 16.0) {
+            baritone.gotoNear(ownBedPos, 2);
+            return false;
+        }
+        if (baritone.isPathing()) baritone.cancel();
+        state = State.BREAKING_OWN_BED;
+        targetPos = ownBedPos;
+        activeActionTag = TAG_OWN_BED;
+        targetLabel = "mi cama (" + ownBedPos.toShortString() + ")";
+        placeTicks = 0;
+        deadlineMs = System.currentTimeMillis() + 6000L;
+        DecisionLogger.log(TAG_OWN_BED, "Amanecio: junto mi cama de " + ownBedPos.toShortString());
+        return true;
+    }
+
+    /**
+     * Busca un lugar a 1-2 bloques en linea recta (N/S/E/O): piso solido bajo los pies y la cabecera,
+     * los dos bloques de la cama libres y aire encima. Mirando en esa direccion la cama queda bien orientada.
+     */
+    private BedSpot findOwnBedSpot(ClientWorld w, ClientPlayerEntity p) {
+        BlockPos me = p.getBlockPos();
+        Vec3d eye = p.getEyePos();
+        BedSpot best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (Direction dir : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
+            for (int dist = 1; dist <= 2; dist++) {
+                for (int dy = -1; dy <= 1; dy++) {
+                    BedSpot spot = new BedSpot(me.offset(dir, dist).add(0, dy, 0), dir);
+                    BlockPos foot = spot.foot();
+                    BlockPos head = spot.head();
+                    if (foot.equals(me) || foot.equals(me.up()) || head.equals(me) || head.equals(me.up())) continue;
+                    if (!w.getBlockState(spot.ground()).isSolidBlock(w, spot.ground())) continue;
+                    if (!w.getBlockState(head.down()).isSolidBlock(w, head.down())) continue;
+                    if (!isFreeForBed(w, foot) || !isFreeForBed(w, head)) continue;
+                    if (!w.getBlockState(foot.up()).isAir() || !w.getBlockState(head.up()).isAir()) continue;
+                    double d = eye.squaredDistanceTo(Vec3d.ofCenter(spot.ground()).add(0.0, 0.5, 0.0));
+                    if (d > 18.0) continue;
+                    if (d < bestDist) {
+                        bestDist = d;
+                        best = spot;
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    private static boolean isFreeForBed(ClientWorld w, BlockPos pos) {
+        BlockState st = w.getBlockState(pos);
+        return (st.isAir() || st.isReplaceable()) && w.getFluidState(pos).isEmpty();
     }
 
     public boolean startRecoverGrave(MinecraftClient client, BaritoneBridge baritone, BlockPos gravePos) {
@@ -492,6 +633,57 @@ public class WorldInteractor {
         long now = System.currentTimeMillis();
 
         switch (state) {
+            case PLACING_BED -> {
+                BedSpot spot = placingSpot;
+                if (spot == null || now > deadlineMs) {
+                    reset(client);
+                    DecisionLogger.log(TAG_OWN_BED, "No pude poner mi cama (se acabo el tiempo)");
+                    return new InteractionEvent(EventType.FAILED, TAG_OWN_BED, "No pude poner mi cama.");
+                }
+                placeTicks++;
+                Vec3d hit = Vec3d.ofCenter(spot.ground()).add(0.0, 0.5, 0.0);
+                aimAt(player, hit); // mirando hacia dir: la cabecera queda del lado de 'dir'
+                if (placeTicks == 3) {
+                    if (!(player.getMainHandStack().getItem() instanceof BlockItem bi) || !(bi.getBlock() instanceof BedBlock)) {
+                        reset(client);
+                        return new InteractionEvent(EventType.FAILED, TAG_OWN_BED, "No tenia la cama en la mano.");
+                    }
+                    ActionResult res = client.interactionManager.interactBlock(player, Hand.MAIN_HAND,
+                            new BlockHitResult(hit, Direction.UP, spot.ground(), false));
+                    player.swingHand(Hand.MAIN_HAND);
+                    DecisionLogger.log(TAG_OWN_BED, "Colocando cama en " + spot.foot().toShortString() + " (res=" + res + ")");
+                }
+                if (placeTicks >= 6) {
+                    BlockPos foot = spot.foot();
+                    if (world.getBlockState(foot).getBlock() instanceof BedBlock) {
+                        ownBedPos = foot;
+                        String label = ModKnowledge.formatBlockId(Registries.BLOCK.getId(world.getBlockState(foot).getBlock()));
+                        reset(client);
+                        DecisionLogger.log(TAG_OWN_BED, "Cama propia puesta en " + foot.toShortString() + "; voy a dormir");
+                        beginWalkToBlock(baritone, foot, label, "DORMIR");
+                        return InteractionEvent.none();
+                    }
+                }
+                return InteractionEvent.none();
+            }
+            case BREAKING_OWN_BED -> {
+                BlockPos bed = targetPos;
+                if (bed == null || !(world.getBlockState(bed).getBlock() instanceof BedBlock)) {
+                    ownBedPos = null;
+                    reset(client);
+                    if (bed != null) baritone.executeSafe("goto " + bed.getX() + " " + bed.getY() + " " + bed.getZ());
+                    DecisionLogger.log(TAG_OWN_BED, "Cama rota; camino encima para juntarla");
+                    return new InteractionEvent(EventType.COMPLETED, TAG_OWN_BED, "Junte mi cama para la proxima noche.");
+                }
+                if (now > deadlineMs) {
+                    reset(client);
+                    return new InteractionEvent(EventType.FAILED, TAG_OWN_BED, "No pude romper mi cama.");
+                }
+                aimAt(player, Vec3d.ofCenter(bed));
+                client.interactionManager.updateBlockBreakingProgress(bed, Direction.UP);
+                player.swingHand(Hand.MAIN_HAND);
+                return InteractionEvent.none();
+            }
             case WALKING_TO_BLOCK -> {
                 if (targetPos == null) {
                     reset(client);

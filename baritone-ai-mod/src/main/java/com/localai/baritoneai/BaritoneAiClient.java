@@ -701,6 +701,9 @@ public class BaritoneAiClient implements ClientModInitializer {
                         DecisionLogger.log("CHECKPOINT", "Auto-checkpoint: yendo a cama cercana en Z=" + curZ);
                     } else {
                         tryNightSleep(client, bedDim);
+                        if (!worldInteractor.isBusy()) {
+                            tickOwnBedAtDawn(client);
+                        }
                     }
                 }
             }
@@ -1115,6 +1118,24 @@ public class BaritoneAiClient implements ClientModInitializer {
         if (worldInteractor.startSleep(client, baritone, (x, z) -> isInsideDangerZone(dim, x, z))) {
             DecisionLogger.log("DORMIR", "Es de noche (" + Math.floorMod(w.getTimeOfDay(), 24000L)
                     + "t): yendo a dormir a la cama segura mas cercana");
+        } else if (worldInteractor.startPlaceOwnBed(client, baritone, (x, z) -> isInsideDangerZone(dim, x, z))) {
+            DecisionLogger.log("DORMIR", "Es de noche y no hay camas cerca: pongo la mia");
+        }
+    }
+
+    /** De dia: junta la cama propia (si esta activado) o la olvida si ya quedo lejos. */
+    private void tickOwnBedAtDawn(MinecraftClient client) {
+        BlockPos own = worldInteractor.getOwnBedPos();
+        ClientWorld w = client.world;
+        if (own == null || w == null || client.player == null) return;
+        if (NightRest.canSleepNow(w.getTimeOfDay(), w.isRaining(), w.isThundering())) return;
+        if (own.getSquaredDistance(client.player.getBlockPos()) > 24 * 24) {
+            // Ya siguio camino: la cama queda como punto de respawn
+            worldInteractor.forgetOwnBed();
+            return;
+        }
+        if (config.pickUpOwnBed) {
+            worldInteractor.startPickUpOwnBed(client, baritone);
         }
     }
 
@@ -1900,6 +1921,9 @@ public class BaritoneAiClient implements ClientModInitializer {
                 if (worldInteractor.startSleep(client, baritone, (x, z) -> isInsideDangerZone(curDim, x, z))) {
                     return "sleep";
                 }
+                if (worldInteractor.startPlaceOwnBed(client, baritone, (x, z) -> isInsideDangerZone(curDim, x, z))) {
+                    return "sleep";
+                }
                 // Antes fallaba en silencio y el LLM creia que estaba durmiendo
                 rememberLife(client.world.getDimension().bedWorks()
                         ? "Quise dormir pero no hay ninguna cama segura a 48 bloques."
@@ -2038,7 +2062,8 @@ public class BaritoneAiClient implements ClientModInitializer {
                     : ModKnowledge.formatBlockId(Registries.BLOCK.getId(w.getBlockState(bed).getBlock()));
             int bedDist = (bed == null) ? -1 : (int) Math.round(Math.sqrt(bed.getSquaredDistance(p.getBlockPos())));
             String refusal = (System.currentTimeMillis() - lastBedRefusalMs) < 120000L ? lastBedRefusal : null;
-            sb.append(NightRest.promptLine(canSleep, bedsWork, bedLabel, bedDist, refusal));
+            sb.append(NightRest.promptLine(canSleep, bedsWork, bedLabel, bedDist, refusal,
+                    WorldInteractor.hasBedItem(p)));
         }
 
         if (config.hasHome) {
