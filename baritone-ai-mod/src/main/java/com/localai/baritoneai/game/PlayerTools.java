@@ -28,6 +28,19 @@ public final class PlayerTools {
         return RISKY_FOOD.contains(Registries.ITEM.getId(st.getItem()).getPath());
     }
 
+    public static boolean isSafeFood(ItemStack st) {
+        return st.isFood() && !risky(st);
+    }
+
+    /** Mejor que la puesta y que la que ya lleva guardada para ese lugar. */
+    public static boolean isBetterArmor(ClientPlayerEntity p, ArmorItem a, ItemStack st) {
+        float best = armorScore(p.getEquippedStack(a.getSlotType()));
+        for (ItemStack own : p.getInventory().main) {
+            if (own.getItem() instanceof ArmorItem o && o.getSlotType() == a.getSlotType()) best = Math.max(best, armorScore(own));
+        }
+        return armorScore(st) > best;
+    }
+
     /** Comida que de verdad se va a comer: la riesgosa solo cuenta con hambre critica. */
     public static int countFood(ClientPlayerEntity p) {
         boolean desperate = p.getHungerManager().getFoodLevel() <= 6;
@@ -57,6 +70,12 @@ public final class PlayerTools {
             }
         }
         return best;
+    }
+
+    public static int freeSlots(ClientPlayerEntity p) {
+        int n = 0;
+        for (ItemStack st : p.getInventory().main) if (st.isEmpty()) n++;
+        return n;
     }
 
     public static int bestWeaponSlot(ClientPlayerEntity p) {

@@ -11,8 +11,10 @@ import com.localai.baritoneai.SurvivalCrafter;
 import com.localai.baritoneai.WorldInteractor;
 import com.localai.baritoneai.core.Agent;
 import com.localai.baritoneai.core.Memory;
+import com.localai.baritoneai.core.Narrator;
 import com.localai.baritoneai.core.Order;
 import com.localai.baritoneai.core.Pos;
+import com.localai.baritoneai.core.RandomPhrase;
 import com.localai.baritoneai.core.WorldState;
 import com.localai.baritoneai.llm.ChatResponder;
 import com.localai.baritoneai.llm.LlmDecider;
@@ -32,7 +34,11 @@ import net.minecraft.text.Text;
 import net.minecraft.text.TranslatableTextContent;
 
 import java.nio.file.Files;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ThreadLocalRandom;
 
 /** Entrada del mod: conecta los eventos del juego con el agente. No toma decisiones. */
 public class ClankyClient implements ClientModInitializer, ChatHandler.Listener {
@@ -57,6 +63,10 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     private ChatHandler chat;
     private ChatResponder responder;
     private WorldState last;
+    private final Narrator narrator = new Narrator(n -> ThreadLocalRandom.current().nextInt(n));
+    private final RandomPhrase randomPhrase = new RandomPhrase(() -> ThreadLocalRandom.current().nextDouble());
+    private final Deque<String> recentEvents = new ArrayDeque<>();
+    private long nextCommentMs;
 
     private boolean baritoneReady;
     private int deadTicks;
@@ -78,12 +88,15 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
 
         MinecraftClient client = MinecraftClient.getInstance();
         ctx = new GameContext(client, baritone, new WorldInteractor(), new SurvivalCrafter(), memory, DecisionLogger::log);
+        applyConfig();
         reader = new WorldReader(ctx);
         BaritoneBody body = new BaritoneBody(client, baritone);
         LlmTransport transport = new LlmTransport(() -> config);
         responder = new ChatResponder(transport, () -> config);
         agent = new Agent(body, new GameSkillFactory(ctx, body, DecisionLogger::log), memory,
                 new LlmDecider(transport), DecisionLogger::log);
+        ctx.teller = narrator::note;
+        agent.setListener(narrator);
         auth = new EasyAuth(ClankyPaths.of(".clanky_auth"));
         sender = new ChatSender(() -> config);
         chat = new ChatHandler(() -> config, auth, sender, this);
@@ -100,6 +113,10 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         memory.configTargetX = config.targetX;
         memory.configTargetZ = config.targetZ;
         memory.arrivalRadius = config.arrivalRadius;
+        if (ctx != null) {
+            ctx.openChests = config.openChests;
+            ctx.tunnelAtNight = config.tunnelAtNight;
+        }
     }
 
     private void registerEvents() {
@@ -139,6 +156,9 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         reader.reset();
         auth.reset();
         chat.reset();
+        narrator.reset();
+        recentEvents.clear();
+        nextCommentMs = 0L;
         baritoneReady = false;
         deadTicks = 0;
         last = null;
@@ -166,6 +186,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         deadTicks = 0;
         if (auth.isPending()) return;
         chat.tick(client);
+        if (randomPhrase.tick()) sender.sendGreeting(client, RandomPhrase.TEXT);
         if (!baritoneReady) {
             if (!baritone.isAvailable()) {
                 ClankyLog.warnRateLimited("baritone-missing", 60_000L, "BARITONE", "Baritone todavia no esta disponible", null);
@@ -177,6 +198,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
 
         WorldState s = reader.read(p, client.world);
         last = s;
+        narrator.setNow(now);
         if (config.autonomousLife) {
             agent.tick(s);
         } else if (agent.currentOrder() != null) {
@@ -196,7 +218,45 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
             lastSaveMs = now;
             stateFile.save(memory.saved);
         }
+        talk(client, s, now);
         heartbeat(s, now);
+    }
+
+    /** Avisos de lo que hace (frases armadas) y, cada tanto, un comentario del modelo. */
+    private void talk(MinecraftClient client, WorldState s, long now) {
+        if (config.narrate) {
+            String line = narrator.poll(config.narrateSeconds * 1000L);
+            if (line != null) sender.comment(client, line);
+        }
+        if (config.commentSeconds <= 0 || agent.currentReaction().active()) return;
+        if (nextCommentMs == 0L || now >= nextCommentMs) {
+            boolean firstTime = nextCommentMs == 0L;
+            // +-30 % para que no parezca un reloj
+            nextCommentMs = now + (long) (config.commentSeconds * 1000L * ThreadLocalRandom.current().nextDouble(0.7, 1.3));
+            List<String> players = otherPlayers(client);
+            if (firstTime || players.isEmpty()) return; // sin nadie que lea no se gasta el modelo
+            String biome = client.world.getBiome(client.player.getBlockPos()).getKey()
+                    .map(k -> k.getValue().getPath().replace('_', ' ')).orElse("desconocido");
+            String weather = client.world.isThundering() ? "tormenta" : client.world.isRaining() ? "lluvia" : "despejado";
+            responder.comment(facts(), new ChatResponder.Scene(weather, biome, players, List.copyOf(recentEvents)))
+                    .thenAccept(text -> {
+                        if (text != null && !text.isBlank()) client.execute(() -> sender.comment(client, text));
+                    });
+            recentEvents.clear();
+        }
+    }
+
+    private static List<String> otherPlayers(MinecraftClient client) {
+        if (client.getNetworkHandler() == null) return List.of();
+        String me = client.player.getGameProfile().getName();
+        return client.getNetworkHandler().getPlayerList().stream()
+                .map(e -> e.getProfile().getName()).filter(n -> !n.equals(me)).limit(12).toList();
+    }
+
+    @Override
+    public void onServerEvent(String text) {
+        recentEvents.addLast(text);
+        while (recentEvents.size() > 5) recentEvents.removeFirst();
     }
 
     private void tickDeath(MinecraftClient client, ClientPlayerEntity p, long now) {
@@ -288,19 +348,30 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         if (s == null) return "recien arranco";
         return String.format(Locale.US, "en %d %d %d, faltan %dm, vida %.0f, hambre %d. %s", s.bx(), s.by(), s.bz(),
                 Math.round(s.distTo(memory.targetX(), memory.targetZ())), s.hp, s.food,
-                agent.describe().toLowerCase(Locale.ROOT));
+                doing());
     }
 
     @Override
     public void onTalk(String player, String message) {
         if (!BOT_MODE || !config.autoReact || last == null) return;
         MinecraftClient client = MinecraftClient.getInstance();
-        ChatResponder.Facts facts = new ChatResponder.Facts(last.bx(), last.by(), last.bz(),
-                (int) Math.round(last.distTo(memory.targetX(), memory.targetZ())), Math.round(last.hp),
-                agent.describe(), lastDeath, last.timeOfDay);
-        responder.reply(player, message, facts).thenAccept(text -> {
+        responder.reply(player, message, facts()).thenAccept(text -> {
             if (text != null && !text.isBlank()) client.execute(() -> sender.send(client, text));
         });
+    }
+
+    private ChatResponder.Facts facts() {
+        return new ChatResponder.Facts(last.bx(), last.by(), last.bz(),
+                (int) Math.round(last.distTo(memory.targetX(), memory.targetZ())), Math.round(last.hp),
+                doing(), lastDeath, last.timeOfDay);
+    }
+
+    /** Lo que hace, en palabras. */
+    private String doing() {
+        Order o = agent.currentOrder();
+        if (agent.currentReaction().active() || o == null) return agent.describe();
+        String text = Narrator.doing(o);
+        return text.isEmpty() ? (memory.saved.paused ? "quieto, me pidieron que pare" : "esperando") : text;
     }
 
     @Override

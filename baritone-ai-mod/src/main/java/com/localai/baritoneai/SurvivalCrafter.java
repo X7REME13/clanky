@@ -724,6 +724,10 @@ public class SurvivalCrafter {
         return total;
     }
 
+    public static int countOf(ClientPlayerEntity p, Item item) {
+        return countItem(p, item);
+    }
+
     private static int countItem(ClientPlayerEntity p, Item item) {
         int total = 0;
         for (int i = 0; i < 36; i++) {

@@ -95,6 +95,7 @@ public class LlmDecider implements Advisor {
         sb.append("\nhora: ").append(LlmText.timeWords(s.timeOfDay));
         if (s.canSleep) sb.append(" (se puede dormir)");
         sb.append("\ncama cercana: ").append(place(s.bed, s));
+        if (s.chest != null) sb.append("; cofre seguro cerca");
         if (s.nearLog != null) sb.append("; troncos cerca");
         if (s.stoneNear) sb.append("; piedra cerca");
 

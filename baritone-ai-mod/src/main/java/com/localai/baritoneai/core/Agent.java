@@ -27,6 +27,7 @@ public class Agent {
     private final Rules rules = new Rules();
     private final ThreatAssessor safety = new ThreatAssessor();
     private final DecisionMaker decisions;
+    private AgentListener listener = AgentListener.NONE;
 
     private Skill skill;
     private Order order;
@@ -55,6 +56,10 @@ public class Agent {
         this.mem = mem;
         this.journal = journal;
         this.decisions = new DecisionMaker(advisor, journal);
+    }
+
+    public void setListener(AgentListener listener) {
+        this.listener = listener;
     }
 
     public Memory memory() { return mem; }
@@ -169,6 +174,7 @@ public class Agent {
             String key = r.kind() + (r.threat() == null ? "" : ":" + r.threat().id());
             if (!key.equals(lastReactionKey) || s.nowMs - lastReactionLogMs > 10_000L) {
                 journal.log("REFLEJO", r.kind() + " " + r.why() + " (hp=" + Math.round(s.hp) + ")");
+                listener.onReaction(r);
                 lastReactionKey = key;
                 lastReactionLogMs = s.nowMs;
             }
@@ -220,6 +226,7 @@ public class Agent {
 
     private void finish(WorldState s, SkillResult r) {
         Order done = order;
+        listener.onFinish(done, r);
         if (skill == mainTravel) mainTravel = null;
         skill.cancel();
         skill = null;
@@ -244,7 +251,7 @@ public class Agent {
 
     private void choose(WorldState s) {
         if (decisions.hasPlan()) {
-            begin(decisions.nextStep(), true, s);
+            begin(decisions.nextStep(), true, decisions.planReason(), s);
             return;
         }
         RuleResult r = rules.next(s, mem);
@@ -254,7 +261,7 @@ public class Agent {
                             new Option(Order.travel(mem.targetX(), mem.targetZ(), RoutePlanner.LEFT), "irme de aca", 0.4)));
         }
         Order o = r.isResolved() ? r.order() : decisions.consult(r, s, mem);
-        if (o != null) begin(o, false, s);
+        if (o != null) begin(o, false, r.isResolved() ? r.reason() : "todavia no encuentro la salida", s);
     }
 
     private boolean looping(Order o, long now) {
@@ -265,7 +272,8 @@ public class Agent {
         return n >= LOOP_LIMIT;
     }
 
-    private void begin(Order o, boolean plan, WorldState s) {
+    private void begin(Order o, boolean plan, String why, WorldState s) {
+        listener.onStart(o, plan, why);
         boolean routeChoice = plan && o.type() == Order.Type.VIAJAR && mem.route.isEmpty()
                 && decisions.situation().equals("RUTA");
         if (routeChoice) {

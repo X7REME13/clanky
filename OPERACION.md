@@ -73,6 +73,7 @@ Etiquetas útiles de `clanky_decisions.log`:
 | `[CONSULTA]` / `[DECISION]` | Por qué las reglas no alcanzaron y qué decidió el modelo |
 | `[REFLEJO]` | Reacción de seguridad (creeper, arqueros, comer, ahogo) |
 | `[TRABA]` / `[VIAJE]` / `[PAUSA]` | Desvíos, rodeos y frenadas del viaje |
+| `[COFRE_TRAMPA]` / `[TUNEL]` | Cofre que evitó / por qué dejó de cavar de noche |
 | `[VIDA_RESUMEN]` | Al morir: duración, metros ganados, ruta y causa |
 | `[ESTADO]` | Foto cada 30 s |
 
@@ -94,6 +95,10 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 | `chatControllers` | Jugadores que le pueden dar órdenes por chat (vacío = nadie) |
 | `customSystemPrompt`, `persona` | Personalidad en el chat |
 | `listenMode` | `all` / `trigger` / `off` (a quién le conversa) |
+| `narrate`, `narrateSeconds` | Cuenta en el chat lo que hace, con esa separación mínima |
+| `commentSeconds` | Cada cuánto comenta algo por su cuenta, en promedio (0 = nunca; solo si hay jugadores conectados) |
+| `openChests` | Abre cofres normales que ve por el camino. Nunca los trampa, ni los que tienen mecanismos al lado, ni los que están a menos de 64 m del campamento |
+| `tunnelAtNight` | De noche, bajo tierra, avanza cavando un túnel tapado hacia el destino |
 | `autonomousLife` | `false` lo deja quieto |
 | `temperature`, `maxTokens`, `timeoutSeconds`, `topP`, `topK` | Parámetros del LLM |
 

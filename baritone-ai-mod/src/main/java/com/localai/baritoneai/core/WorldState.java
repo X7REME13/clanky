@@ -39,6 +39,10 @@ public class WorldState {
     public List<Animal> animals = List.of();
     /** Cama segura mas cercana (hasta 48 bloques) o null. */
     public Pos bed;
+    /** Cofre normal a la vista, todavia sin abrir, o null. Nunca uno trampa. */
+    public Pos chest;
+    /** Lugares vacios del inventario. */
+    public int freeSlots = 20;
     /** Id del tronco mas cercano o null. */
     public String nearLog;
     /** Hay piedra a la vista cerca de la superficie. */

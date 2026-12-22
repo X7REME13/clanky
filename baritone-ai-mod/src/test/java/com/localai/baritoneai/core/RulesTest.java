@@ -118,4 +118,20 @@ class RulesTest {
         s.z = 2000;
         assertEquals(Order.Type.REFUGIO, rules.next(s, m).order().type());
     }
+
+    @Test
+    void abreCofresSegurosPeroNoLosDelCampamentoNiConEnemigos() {
+        WorldState s = state();
+        s.chest = new Pos(5, 70, 5);
+        assertEquals(Order.Type.COFRE, rules.next(s, m).order().type());
+        s.freeSlots = 1;
+        assertTrue(rules.next(s, m).order().isTravel(), "sin lugar no vale la pena");
+        s.freeSlots = 20;
+        s.threats = List.of(new Threat(1, "zombie", Threat.Kind.MELEE, 0, 70, 10, 10, true));
+        assertTrue(rules.next(s, m).order().isTravel());
+        s.threats = List.of();
+        s.z = 2950;
+        s.chest = new Pos(0, 70, 2955);
+        assertTrue(rules.next(s, m).order().isTravel(), "los del campamento son ajenos");
+    }
 }

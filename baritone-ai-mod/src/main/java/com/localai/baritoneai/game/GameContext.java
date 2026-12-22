@@ -7,6 +7,8 @@ import com.localai.baritoneai.core.Journal;
 import com.localai.baritoneai.core.Memory;
 import net.minecraft.client.MinecraftClient;
 
+import java.util.function.BiConsumer;
+
 /** Lo que comparten las habilidades del juego. Solo la habilidad activa puede usar baritone e interactor. */
 public final class GameContext {
     public final MinecraftClient client;
@@ -15,6 +17,12 @@ public final class GameContext {
     public final SurvivalCrafter crafter;
     public final Memory memory;
     public final Journal journal;
+
+    /** Opciones de la config que usan las habilidades (se actualizan en vivo). */
+    public volatile boolean openChests = true;
+    public volatile boolean tunnelAtNight = true;
+    /** Contar algo en el chat: (tema, texto). */
+    public volatile BiConsumer<String, String> teller = (topic, text) -> {};
 
     /** Ultimo rechazo de cama del server (clave "block.minecraft.bed.*") y cuando llego. */
     public volatile String bedRefusalKey = null;
@@ -28,6 +36,10 @@ public final class GameContext {
         this.crafter = crafter;
         this.memory = memory;
         this.journal = journal;
+    }
+
+    public void say(String topic, String text) {
+        teller.accept(topic, text);
     }
 
     public boolean isDanger(int x, int z) {

@@ -34,6 +34,15 @@ public class AiConfig {
     /** Destino del viaje: el campamento. */
     public int targetX = 0;
     public int targetZ = 3000;
+    /** Contar en el chat lo que va haciendo, con esta separacion minima entre avisos. */
+    public boolean narrate = true;
+    public int narrateSeconds = 20;
+    /** Cada cuanto (en promedio) comenta algo de la situacion usando el modelo. 0 = nunca. */
+    public int commentSeconds = 240;
+    /** Abrir cofres normales que vea por el camino (nunca los trampa ni los del campamento). */
+    public boolean openChests = true;
+    /** De noche, bajo tierra, avanzar cavando un tunel hacia el destino. */
+    public boolean tunnelAtNight = true;
     /** A cuantos bloques del destino se considera que llego. */
     public int arrivalRadius = 24;
     public double temperature = 0.65;
@@ -127,6 +136,8 @@ public class AiConfig {
         joinGreeting = joinGreeting.trim();
         if (joinGreetingDelaySeconds < 0) joinGreetingDelaySeconds = 0;
         if (joinGreetingDelaySeconds > 300) joinGreetingDelaySeconds = 300;
+        narrateSeconds = Math.max(5, Math.min(600, narrateSeconds));
+        if (commentSeconds > 0) commentSeconds = Math.max(60, commentSeconds);
         arrivalRadius = Math.max(4, Math.min(200, arrivalRadius));
         if (temperature < 0.0 || temperature > 2.0) temperature = 0.65;
         if (maxTokens < 64) maxTokens = 128;

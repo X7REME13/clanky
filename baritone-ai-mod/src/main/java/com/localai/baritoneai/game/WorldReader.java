@@ -40,6 +40,9 @@ public class WorldReader {
     private final GameContext ctx;
     private long lastCraftMs;
     private boolean craftable;
+    private final ChestLook chests;
+    private long lastChestMs;
+    private Pos chest;
     private long lastBedMs;
     private long lastResourceMs;
     private Pos bed;
@@ -48,10 +51,13 @@ public class WorldReader {
 
     public WorldReader(GameContext ctx) {
         this.ctx = ctx;
+        this.chests = new ChestLook(ctx);
     }
 
     public void reset() {
         lastBedMs = 0;
+        lastChestMs = 0;
+        chest = null;
         lastResourceMs = 0;
         bed = null;
         nearLog = null;
@@ -74,6 +80,7 @@ public class WorldReader {
         s.shield = p.getOffHandStack().isOf(Items.SHIELD);
         s.armor = p.getArmor();
         s.blocks = PlayerTools.countBlocks(p);
+        s.freeSlots = PlayerTools.freeSlots(p);
         s.logs = SurvivalCrafter.countLogs(p);
         s.bedItem = WorldInteractor.hasBedItem(p);
         if (s.nowMs - lastCraftMs >= 1000L) {
@@ -138,6 +145,11 @@ public class WorldReader {
             BlockPos b = ctx.interactor.findNearestBed(ctx.client, ctx::isDanger);
             bed = b == null ? null : new Pos(b.getX(), b.getY(), b.getZ());
         }
+        if (s.nowMs - lastChestMs >= 1000L) {
+            lastChestMs = s.nowMs;
+            chest = ctx.openChests && s.overworld ? chests.find(p, w) : null;
+        }
+        s.chest = chest != null && ctx.memory.saved.chests.contains(chest) ? null : chest;
         if (s.nowMs - lastResourceMs >= 5000L) {
             lastResourceMs = s.nowMs;
             nearLog = findLog(w, p.getBlockPos());

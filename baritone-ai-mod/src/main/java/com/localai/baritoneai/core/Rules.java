@@ -54,6 +54,11 @@ public class Rules {
             return RuleResult.resolved(Order.of(Type.CRAFTEAR), "tengo materiales");
         }
 
+        if (s.chest != null && s.freeSlots >= 3 && !camp && !s.threatWithin(16) && !m.blocked(Type.COFRE, s.nowMs)
+                && s.chest.distXZ(s.x, s.z) <= 24) {
+            return RuleResult.resolved(new Order(Type.COFRE, s.chest.x(), s.chest.z(), ""), "no es trampa");
+        }
+
         boolean preparing = s.nowMs - m.lifeStartMs < PREP_MS;
         RuleResult food = food(s, m, preparing);
         if (food != null) return food;

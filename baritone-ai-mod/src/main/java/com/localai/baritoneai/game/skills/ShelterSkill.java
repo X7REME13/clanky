@@ -13,6 +13,7 @@ import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.PickaxeItem;
 import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.tag.BlockTags;
@@ -23,14 +24,16 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.Heightmap;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 /** Cavar 3 bloques, taparse y esperar. Baritone solo camina hasta el lugar y despues sube. */
 public class ShelterSkill extends GameSkill {
-    private enum Phase { SEARCH, GO, CENTER, DIG, SEAL, WAIT, EXIT }
+    private enum Phase { SEARCH, GO, CENTER, DIG, SEAL, WAIT, TUNNEL, CRAFT, EXIT }
 
     private static final int RADIUS = 8;
     private static final long DAY_CALM_MS = 45_000L;
@@ -54,6 +57,27 @@ public class ShelterSkill extends GameSkill {
     private int sealTicks;
     private int sealAttempts;
     private boolean exitIssued;
+
+    // Tunel nocturno: avanza hacia el destino bajo tierra, siempre encerrado
+    private static final int MAX_CELLS = 96;
+    /** Mobs no aparecen a menos de 24 bloques: con el tramo abierto mas corto que eso, no puede salir ninguno adentro. */
+    private static final int PLUG_EVERY = 12;
+    private static final int CELL_MAX_TICKS = 400;
+    private static final int MIN_PICK_USES = 15;
+    private static final int CRAFT_MAX_TICKS = 600;
+    private final List<BlockPos> tunnel = new ArrayList<>();
+    private BlockPos nextCell;
+    private BlockPos plugCell;
+    private int openCells;
+    private int cellTicks;
+    private int plugTicks;
+    private int dirX;
+    private int dirZ;
+    private int ores;
+    private BlockPos lastOre;
+    private boolean tunnelDone;
+    private boolean crafted;
+    private int craftTicks;
 
     public ShelterSkill(GameContext ctx, Order order) {
         super(ctx, order);
@@ -80,10 +104,13 @@ public class ShelterSkill extends GameSkill {
             return;
         }
         // Lo ya cavado se aprovecha solo si sigue dentro de la misma columna
-        if (column != null && insideColumn()) {
+        if (inTunnel()) {
+            phase = Phase.WAIT;
+        } else if (column != null && insideColumn()) {
             phase = isSealed() ? Phase.WAIT : Phase.CENTER;
         } else {
             column = null;
+            resetTunnel();
             phase = Phase.SEARCH;
         }
     }
@@ -99,7 +126,9 @@ public class ShelterSkill extends GameSkill {
             case DIG -> dig(player);
             case SEAL -> seal(player);
             case WAIT -> waitInside(s);
-            case EXIT -> exit(s, player);
+            case TUNNEL -> tunnel(s, player);
+            case CRAFT -> craft(s, player);
+            case EXIT -> tunnel.isEmpty() ? exit(s, player) : exitTunnel(s, player);
         };
     }
 
@@ -312,12 +341,13 @@ public class ShelterSkill extends GameSkill {
     }
 
     private SkillResult waitInside(WorldState s) {
-        if (!insideColumn()) {
+        if (!insideColumn() && !inTunnel()) {
             column = null;
+            resetTunnel();
             enter(Phase.SEARCH);
             return SkillResult.RUNNING;
         }
-        if (!isSealed()) {
+        if (tunnel.isEmpty() && !isSealed()) {
             enter(Phase.SEAL);
             return SkillResult.RUNNING;
         }
@@ -331,6 +361,175 @@ public class ShelterSkill extends GameSkill {
         if (leave) {
             enter(Phase.EXIT);
             exitIssued = false;
+        } else if (!dayRequest && !tunnelDone && ctx.tunnelAtNight) {
+            if (tunnel.isEmpty()) ctx.say("tunel", "ya que es de noche, avanzo cavando un tunel hacia el campamento");
+            enter(Phase.TUNNEL);
+        } else if (!dayRequest && !crafted && tunnel.size() >= 2 && SurvivalCrafter.hasPendingCraft(ctx.client.player)) {
+            ctx.say("taller", "aprovecho la noche y fabrico algo aca abajo");
+            craftTicks = 0;
+            enter(Phase.CRAFT);
+        }
+        return SkillResult.RUNNING;
+    }
+
+    /** En una celda ya hecha, o pasando a la proxima (una interrupcion puede caer justo ahi). */
+    private boolean inTunnel() {
+        if (column == null || ctx.client.player == null) return false;
+        BlockPos me = ctx.client.player.getBlockPos();
+        return tunnel.contains(me) || me.equals(nextCell);
+    }
+
+    private void resetTunnel() {
+        tunnel.clear();
+        nextCell = null;
+        plugCell = null;
+        openCells = 0;
+        dirX = 0;
+        dirZ = 0;
+    }
+
+    private BlockPos currentCell() {
+        return tunnel.isEmpty() ? column.down(3) : tunnel.get(tunnel.size() - 1);
+    }
+
+    private SkillResult stopTunnel(String why) {
+        tunnelDone = true;
+        ctx.journal.log("TUNEL", "Paro a los " + tunnel.size() + "m: " + why);
+        enter(Phase.WAIT);
+        return SkillResult.RUNNING;
+    }
+
+    private String tunnelLimit(WorldState s) {
+        if (SkillLogic.isSafeDaytime(s.timeOfDay)) return "ya es de dia";
+        if (tunnel.size() >= MAX_CELLS) return "ya avance bastante";
+        if (s.freeSlots < 4) return "inventario casi lleno";
+        if (s.food <= 8) return "tengo que cuidar el hambre";
+        if (s.distTo(ctx.memory.targetX(), ctx.memory.targetZ()) < 80) return "ya estoy cerca del campamento";
+        if (s.pickTier >= 0 && !hasFreshPick()) return "se me esta por romper el pico";
+        return null;
+    }
+
+    private boolean hasFreshPick() {
+        for (ItemStack st : ctx.client.player.getInventory().main) {
+            if (st.getItem() instanceof PickaxeItem && st.getMaxDamage() - st.getDamage() > MIN_PICK_USES) return true;
+        }
+        return false;
+    }
+
+    private SkillResult tunnel(WorldState s, ClientPlayerEntity player) {
+        if (plugCell != null) return plug(player);
+        ClientWorld world = ctx.client.world;
+        BlockPos cell = currentCell();
+        if (nextCell == null) {
+            String limit = tunnelLimit(s);
+            if (limit != null) return stopTunnel(limit);
+            SkillLogic.Cells cells = cells(player);
+            BlockPos ore = adjacentOre(cells, cell);
+            if (ore != null) {
+                if (!ore.equals(lastOre)) {
+                    lastOre = ore;
+                    ores++;
+                }
+                if (!breakTick(player, ore)) return stopTunnel("no pude romper la veta");
+                return SkillResult.RUNNING;
+            }
+            int[] dir = TunnelPlan.next(cells, cell.getX(), cell.getY(), cell.getZ(),
+                    ctx.memory.targetX() - cell.getX(), ctx.memory.targetZ() - cell.getZ(), dirX, dirZ);
+            if (dir == null) return stopTunnel("mas adelante hay una cueva, agua o algo que no puedo picar");
+            dirX = dir[0];
+            dirZ = dir[1];
+            nextCell = cell.add(dirX, 0, dirZ);
+            cellTicks = 0;
+        }
+        if (++cellTicks > CELL_MAX_TICKS) return stopTunnel("me trabe cavando");
+        for (BlockPos pos : List.of(nextCell.up(), nextCell)) {
+            if (world.getBlockState(pos).getCollisionShape(world, pos).isEmpty()) continue;
+            releaseKeys();
+            return breakTick(player, pos) ? SkillResult.RUNNING : stopTunnel("no pude romper un bloque");
+        }
+        double off = Math.max(Math.abs(player.getX() - nextCell.getX() - 0.5), Math.abs(player.getZ() - nextCell.getZ() - 0.5));
+        if (off > 0.18) {
+            aim(player, new Vec3d(nextCell.getX() + 0.5, player.getEyeY(), nextCell.getZ() + 0.5));
+            ctx.client.options.sneakKey.setPressed(off < 0.6); // frenar al llegar
+            ctx.client.options.forwardKey.setPressed(true);
+            return SkillResult.RUNNING;
+        }
+        releaseKeys();
+        tunnel.add(nextCell);
+        nextCell = null;
+        if (++openCells >= PLUG_EVERY) {
+            plugCell = cell;
+            plugTicks = 0;
+        }
+        return SkillResult.RUNNING;
+    }
+
+    /** Tapa el tunel detras: dos bloques en la celda anterior. */
+    private SkillResult plug(ClientPlayerEntity player) {
+        ClientWorld world = ctx.client.world;
+        abortBreak();
+        // Un click cada 12 ticks, para ver si el server lo acepto
+        if (plugTicks++ % 12 != 0) return SkillResult.RUNNING;
+        BlockPos head = plugCell.up();
+        boolean feetOk = world.getBlockState(plugCell).isSolidBlock(world, plugCell);
+        if (feetOk && world.getBlockState(head).isSolidBlock(world, head)) {
+            plugCell = null;
+            openCells = 0;
+            return SkillResult.RUNNING;
+        }
+        BlockPos target = feetOk ? head : plugCell;
+        int slot = findSealSlot(player, target);
+        if (slot < 0 || plugTicks > 120) {
+            plugCell = null;
+            return stopTunnel("no pude tapar el tunel atras");
+        }
+        select(player, slot);
+        BlockPos floor = target.down();
+        Vec3d hit = Vec3d.ofCenter(floor).add(0, 0.5, 0);
+        aim(player, hit);
+        ctx.client.interactionManager.interactBlock(player, Hand.MAIN_HAND, new BlockHitResult(hit, Direction.UP, floor, false));
+        player.swingHand(Hand.MAIN_HAND);
+        return SkillResult.RUNNING;
+    }
+
+    private BlockPos adjacentOre(SkillLogic.Cells cells, BlockPos cell) {
+        for (Direction d : Direction.Type.HORIZONTAL) {
+            for (BlockPos pos : List.of(cell.offset(d), cell.up().offset(d))) {
+                String id = Registries.BLOCK.getId(ctx.client.world.getBlockState(pos).getBlock()).getPath();
+                if (id.endsWith("_ore") && TunnelPlan.oreSafe(cells, pos.getX(), pos.getY(), pos.getZ(),
+                        d.getOffsetX(), d.getOffsetZ())) return pos;
+            }
+        }
+        return null;
+    }
+
+    private SkillResult craft(WorldState s, ClientPlayerEntity player) {
+        boolean pending = ctx.crafter.isBusy() || SurvivalCrafter.hasPendingCraft(player);
+        if (!pending || ++craftTicks > CRAFT_MAX_TICKS) {
+            crafted = true;
+            ctx.crafter.abort(ctx.client);
+            enter(Phase.WAIT);
+            return SkillResult.RUNNING;
+        }
+        ctx.crafter.tick(ctx.client, ctx.baritone, null, false);
+        return SkillResult.RUNNING;
+    }
+
+    private String tunnelSummary() {
+        return "avance " + tunnel.size() + "m bajo tierra" + (ores > 0 ? " y pique " + ores + " vetas" : "");
+    }
+
+    /** Sube derecho desde donde termino el tunel. */
+    private SkillResult exitTunnel(WorldState s, ClientPlayerEntity player) {
+        if (s.sky && player.isOnGround() && player.getBlockY() > tunnel.get(0).getY()) return SkillResult.ok(tunnelSummary());
+        if (phaseTime.tick(s.nowMs) >= EXIT_MAX_MS * 2) return SkillResult.ok(tunnelSummary() + ", pero me cuesta salir");
+        if (!exitIssued || quiet.update(s.nowMs, ctx.baritone.isPathing()) >= 5000L) {
+            exitIssued = true;
+            quiet.reset();
+            BlockPos cell = player.getBlockPos();
+            int top = ctx.client.world.getTopY(Heightmap.Type.MOTION_BLOCKING, cell.getX(), cell.getZ());
+            ctx.baritone.setModes(true, true, false);
+            ctx.baritone.gotoExact(new BlockPos(cell.getX(), top, cell.getZ()));
         }
         return SkillResult.RUNNING;
     }
@@ -451,6 +650,7 @@ public class ShelterSkill extends GameSkill {
     public void cancel() {
         releaseKeys();
         abortBreak();
+        if (phase == Phase.CRAFT) ctx.crafter.abort(ctx.client);
         super.cancel();
     }
 

@@ -32,6 +32,7 @@ public class DecisionMaker {
     private List<Option> pendingOptions = List.of();
     private final Deque<Order> plan = new ArrayDeque<>();
     private Order firstStep;
+    private String planReason = "";
 
     public DecisionMaker(Advisor advisor, Journal journal) {
         this.advisor = advisor;
@@ -53,6 +54,11 @@ public class DecisionMaker {
         pending = null;
         plan.clear();
         firstStep = null;
+    }
+
+    /** Por que el modelo eligio el plan en curso. */
+    public String planReason() {
+        return planReason;
     }
 
     public String situation() {
@@ -135,7 +141,7 @@ public class DecisionMaker {
         if (!a.error().isEmpty()) {
             Order best = bestOption(s, m);
             journal.log("DECISION", situation + ": el modelo no respondio (" + a.error() + "); uso " + best);
-            accept(List.of(best));
+            accept(List.of(best), "");
             return null;
         }
         String no = PlanValidator.reject(a.plan(), s, m, failedFirst);
@@ -145,11 +151,12 @@ public class DecisionMaker {
             return null; // el proximo tick vuelve a preguntar, con el motivo
         }
         journal.log("DECISION", situation + ": " + a.plan() + " porque " + a.why());
-        accept(a.plan());
+        accept(a.plan(), a.why());
         return null;
     }
 
-    private void accept(List<Order> orders) {
+    private void accept(List<Order> orders, String why) {
+        planReason = why;
         plan.clear();
         plan.addAll(orders);
         firstStep = orders.get(0);
