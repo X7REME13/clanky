@@ -44,16 +44,21 @@ public class Memory {
         public Integer checkpointX;
         public Integer checkpointZ;
         public Pos grave;
+        /** Cofres ya abiertos (o que no se dejaron abrir), para no volver. */
+        public List<Pos> chests = new ArrayList<>();
     }
 
     public record Failure(int count, long lastMs, String reason) {}
 
     static final int MAX_DANGERS = 12;
+    static final int MAX_CHESTS = 300;
 
     public Persistent saved = new Persistent();
     public int configTargetX = 0;
     public int configTargetZ = 3000;
     public int arrivalRadius = 24;
+    /** No viajar con lluvia ni tormenta. */
+    public boolean waitOutRain = true;
 
     public long lifeStartMs = 0L;
     public String route = "";
@@ -95,6 +100,12 @@ public class Memory {
     public int failCount(Order.Type t) {
         Failure f = failures.get(t);
         return f == null ? 0 : f.count();
+    }
+
+    public void rememberChest(Pos p) {
+        if (saved.chests.contains(p)) return;
+        saved.chests.add(p);
+        while (saved.chests.size() > MAX_CHESTS) saved.chests.remove(0);
     }
 
     public void addDanger(int x, int z, String cause) {

@@ -1,9 +1,13 @@
 package com.localai.baritoneai.game;
 
+import com.localai.baritoneai.core.Order;
+
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -18,9 +22,26 @@ public final class ChatOrders {
     private static final Pattern LOOSE_DOT = Pattern.compile("(?<!\\d)\\.|\\.(?!\\d)");
     private static final Pattern MARKS = Pattern.compile("\\p{M}+");
 
-    public enum Kind { IR, PARAR, SEGUIR, ESTADO, TUMBA }
+    /** SEGUIR = seguir con lo suyo; ACOMPANAR = ir atras del que habla; TAREA = una accion concreta. */
+    public enum Kind { IR, VENIR, ACOMPANAR, CAMPAMENTO, PARAR, SEGUIR, ESTADO, TUMBA, TAREA }
 
-    public record Command(Kind kind, int x, int z) {}
+    public record Command(Kind kind, int x, int z, Order.Type task) {
+        public Command(Kind kind, int x, int z) {
+            this(kind, x, z, null);
+        }
+    }
+
+    private static final Map<Order.Type, Set<String>> TASKS = Map.of(
+            Order.Type.MADERA, Set.of("tala", "talar", "anda a talar", "junta madera", "busca madera"),
+            Order.Type.PIEDRA, Set.of("pica piedra", "junta piedra", "busca piedra"),
+            Order.Type.CAZAR, Set.of("caza", "cazar", "anda a cazar", "busca comida"),
+            Order.Type.COCINAR, Set.of("cocina", "cocinar", "cocina la comida"),
+            Order.Type.CRAFTEAR, Set.of("craftea", "fabrica herramientas", "hace herramientas"),
+            Order.Type.DORMIR, Set.of("dormi", "duerme", "anda a dormir"),
+            Order.Type.REFUGIO, Set.of("refugiate", "refugio", "hace un refugio"),
+            Order.Type.COFRE, Set.of("abri el cofre", "abre el cofre", "revisa el cofre"),
+            Order.Type.BARCO, Set.of("usa el barco", "cruza en barco"),
+            Order.Type.SUBIR, Set.of("subi", "sube", "sali a la superficie"));
 
     private ChatOrders() {}
 
@@ -46,7 +67,19 @@ public final class ChatOrders {
             case "tumba", "busca tu tumba" -> {
                 return new Command(Kind.TUMBA, 0, 0);
             }
+            case "veni", "ven", "veni aca", "ven aqui", "veni conmigo" -> {
+                return new Command(Kind.VENIR, 0, 0);
+            }
+            case "seguime", "sigueme", "acompaname" -> {
+                return new Command(Kind.ACOMPANAR, 0, 0);
+            }
+            case "campamento", "volve al campamento", "anda al campamento", "ve al campamento" -> {
+                return new Command(Kind.CAMPAMENTO, 0, 0);
+            }
             default -> {
+                for (Map.Entry<Order.Type, Set<String>> e : TASKS.entrySet()) {
+                    if (e.getValue().contains(norm)) return new Command(Kind.TAREA, 0, 0, e.getKey());
+                }
                 return null;
             }
         }

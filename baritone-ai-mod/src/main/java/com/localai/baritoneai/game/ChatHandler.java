@@ -24,7 +24,16 @@ public final class ChatHandler {
 
         void onTalk(String player, String message);
 
+        /** Un jugador autorizado le hablo por su nombre y no es una orden exacta: puede ser un pedido en palabras. */
+        void onRequest(String player, String message);
+
+        /** Alguien sin permiso quiso darle una orden. */
+        default void onRefused(String player) {}
+
         void onDeathMessage(String text);
+
+        /** Algo que le paso a otro jugador: entro, se fue, murio o saco un logro. */
+        default void onServerEvent(String text) {}
 
         void onGrave(int x, int y, int z, String dim);
     }
@@ -189,6 +198,7 @@ public final class ChatHandler {
                 listener.onDeathMessage(clean);
                 return;
             }
+            if (isServerEvent(clean, lowerSys)) listener.onServerEvent(clean);
             if (isIgnoredSystemBroadcast(clean, myName)) {
                 return;
             }
@@ -214,8 +224,13 @@ public final class ChatHandler {
                 if (!fromGameEvent && cfg.isChatController(explicitSender)) {
                     listener.onOrder(cmd, explicitSender);
                 } else {
+                    if (!explicitSender.isEmpty()) listener.onRefused(explicitSender);
                     logIgnoredOrder(detectedSender, fromGameEvent);
                 }
+                return;
+            }
+            if (!fromGameEvent && cfg.isChatController(explicitSender)) {
+                listener.onRequest(explicitSender, bodyText);
                 return;
             }
         }
@@ -273,6 +288,16 @@ public final class ChatHandler {
         return lower.startsWith("your grave is located at")
                 || lower.startsWith("tu tumba esta en")
                 || lower.startsWith("[baritone]");
+    }
+
+    private static final Pattern STARTS_WITH_PLAYER = Pattern.compile("^[A-Za-z0-9_]{2,16} .*");
+
+    static boolean isServerEvent(String clean, String lower) {
+        if (!STARTS_WITH_PLAYER.matcher(clean).matches()) return false;
+        return JOIN_MESSAGE_PATTERN.matcher(clean).matches() || lower.endsWith("left the game")
+                || lower.contains("has made the advancement") || lower.contains("ha conseguido el progreso")
+                || lower.contains("has completed the challenge") || lower.contains("has reached the goal")
+                || looksLikeDeathBroadcast(lower);
     }
 
     private static boolean looksLikeDeathBroadcast(String lowerSys) {

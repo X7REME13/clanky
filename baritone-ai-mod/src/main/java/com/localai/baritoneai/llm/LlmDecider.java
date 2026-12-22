@@ -93,8 +93,12 @@ public class LlmDecider implements Advisor {
                 .append(", bloques ").append(s.blocks).append(", troncos ").append(s.logs);
         if (s.bedItem) sb.append(", cama en inventario");
         sb.append("\nhora: ").append(LlmText.timeWords(s.timeOfDay));
+        if (s.badWeather()) sb.append(s.thunder ? ", tormenta" : ", llueve");
         if (s.canSleep) sb.append(" (se puede dormir)");
         sb.append("\ncama cercana: ").append(place(s.bed, s));
+        if (s.waterAhead != null) sb.append("; mucha agua adelante").append(s.canBoat ? " (tengo barco)" : "");
+        if (s.rawFood > 0) sb.append("; comida cruda ").append(s.rawFood);
+        if (s.chest != null) sb.append("; cofre seguro cerca");
         if (s.nearLog != null) sb.append("; troncos cerca");
         if (s.stoneNear) sb.append("; piedra cerca");
 
@@ -150,6 +154,24 @@ public class LlmDecider implements Advisor {
     }
 
     static JsonObject schema(int options) {
+        JsonObject plan = planSchema();
+        JsonObject opcion = type("integer");
+        opcion.addProperty("minimum", 0);
+        opcion.addProperty("maximum", options);
+        JsonObject motivo = type("string");
+        motivo.addProperty("maxLength", 120);
+
+        JsonObject root = object(Map.of());
+        JsonObject props = root.getAsJsonObject("properties");
+        props.add("opcion", opcion);
+        props.add("plan", plan);
+        props.add("motivo", motivo);
+        root.add("required", strings("opcion", "plan", "motivo"));
+        return root;
+    }
+
+    /** De 0 a 3 pasos hechos con las acciones que existen. */
+    static JsonObject planSchema() {
         JsonArray actions = new JsonArray();
         for (Order.Type t : Order.Type.values()) actions.add(t.name());
         JsonObject action = type("string");
@@ -165,22 +187,10 @@ public class LlmDecider implements Advisor {
         stepProps.add("arg", arg);
         step.add("required", strings("accion", "x", "z", "arg"));
 
-        JsonObject opcion = type("integer");
-        opcion.addProperty("minimum", 0);
-        opcion.addProperty("maximum", options);
         JsonObject plan = type("array");
         plan.add("items", step);
         plan.addProperty("maxItems", MAX_STEPS);
-        JsonObject motivo = type("string");
-        motivo.addProperty("maxLength", 120);
-
-        JsonObject root = object(Map.of());
-        JsonObject props = root.getAsJsonObject("properties");
-        props.add("opcion", opcion);
-        props.add("plan", plan);
-        props.add("motivo", motivo);
-        root.add("required", strings("opcion", "plan", "motivo"));
-        return root;
+        return plan;
     }
 
     static JsonObject type(String t) {
@@ -232,7 +242,7 @@ public class LlmDecider implements Advisor {
         }
     }
 
-    private static Order order(JsonElement e) {
+    static Order order(JsonElement e) {
         if (!e.isJsonObject()) throw new IllegalArgumentException("un paso del plan no es un objeto");
         JsonObject step = e.getAsJsonObject();
         String name = plain(string(get(step, "accion"))).trim().replace(' ', '_').toUpperCase(Locale.ROOT);
@@ -253,7 +263,7 @@ public class LlmDecider implements Advisor {
                 yield new Order(type, x, z, route ? arg : "");
             }
             case ESPERAR -> Order.waitSeconds(x == null ? 30 : x);
-            case CAZAR, MINAR -> new Order(type, 0, 0, arg);
+            case CAZAR, MINAR, ACOMPANAR -> new Order(type, 0, 0, arg);
             default -> Order.of(type);
         };
     }
@@ -263,18 +273,18 @@ public class LlmDecider implements Advisor {
     }
 
     /** Campo sin distinguir mayusculas ni acentos. */
-    private static JsonElement get(JsonObject o, String field) {
+    static JsonElement get(JsonObject o, String field) {
         for (Map.Entry<String, JsonElement> e : o.entrySet()) {
             if (plain(e.getKey()).equalsIgnoreCase(field)) return e.getValue();
         }
         return null;
     }
 
-    private static String string(JsonElement e) {
+    static String string(JsonElement e) {
         return e instanceof JsonPrimitive p ? p.getAsString() : "";
     }
 
-    private static Integer integer(JsonElement e) {
+    static Integer integer(JsonElement e) {
         if (!(e instanceof JsonPrimitive p)) return null;
         try {
             double d = Double.parseDouble(p.getAsString().trim());

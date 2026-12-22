@@ -22,14 +22,26 @@ public final class ChatSender {
     private final Supplier<AiConfig> config;
     private final Deque<SentEntry> sentRecently = new ArrayDeque<>();
     private final Deque<SentEntry> recentPublicChats = new ArrayDeque<>();
+    /** Una respuesta a un jugador no se pierde porque el bot venia contando algo. */
+    private static final long COMMENT_GAP_MS = 6000L;
     private long lastChatSentMs = 0L;
+    private long lastReplyMs = 0L;
 
     public ChatSender(Supplier<AiConfig> config) {
         this.config = config;
     }
 
-    /** Mensaje normal: limpia, respeta cooldown y no repite lo enviado en los ultimos 5 min. */
+    /** Respuesta o mensaje pedido: respeta el cooldown entre respuestas y no repite lo de los ultimos 5 min. */
     public synchronized void send(MinecraftClient c, String raw) {
+        send(c, raw, false);
+    }
+
+    /** Comentario propio: cede el lugar si se hablo recien. */
+    public synchronized void comment(MinecraftClient c, String raw) {
+        send(c, raw, true);
+    }
+
+    private void send(MinecraftClient c, String raw, boolean own) {
         String clean = clean(raw);
         if (clean.isEmpty()) return;
         if (clean.length() > MAX_LEN) {
@@ -47,12 +59,14 @@ public final class ChatSender {
             localFeedback("§7[BaritoneAI dedup] §f" + clean);
             return;
         }
-        if ((now - lastChatSentMs) < cfg.chatCooldownSeconds * 1000L) {
+        long wait = own ? COMMENT_GAP_MS - (now - lastChatSentMs) : cfg.chatCooldownSeconds * 1000L - (now - lastReplyMs);
+        if (wait > 0) {
             localFeedback("§7[BaritoneAI cooldown] §f" + clean);
             return;
         }
         if (c.getNetworkHandler() != null) {
             lastChatSentMs = now;
+            if (!own) lastReplyMs = now;
             synchronized (sentRecently) {
                 sentRecently.addLast(new SentEntry(clean, now));
             }
@@ -128,7 +142,7 @@ public final class ChatSender {
     /** Quita saltos de linea y / # . iniciales (para que no se interpreten como comandos). */
     private static String clean(String raw) {
         if (raw == null) return "";
-        String clean = raw.replaceAll("[\\r\\n]+", " ").trim();
+        String clean = raw.replace("§", "").replaceAll("[\\r\\n]+", " ").trim();
         while (clean.startsWith("/") || clean.startsWith("#") || clean.startsWith(".")) {
             clean = clean.substring(1).trim();
         }
