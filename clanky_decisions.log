@@ -301,3 +301,182 @@
 [22:32:15] [ESTADO] pos=-837,63,6691 faltan=42m hp=19 hambre=16 comida=5 pico=1 espada=3 escudo=no armadura=6 bloques=14 hora=7147 enemigos=0 | ESPERAR 5s
 [22:32:45] [ESTADO] pos=-156,135,206 faltan=6538m hp=19 hambre=16 comida=5 pico=1 espada=3 escudo=no armadura=6 bloques=14 hora=7747 enemigos=0 | ESPERAR 5s
 [22:33:15] [ESTADO] pos=-156,135,206 faltan=6538m hp=19 hambre=16 comida=5 pico=1 espada=3 escudo=no armadura=6 bloques=14 hora=8348 enemigos=0 | ESPERAR 5s
+[23:09:16] [INICIO] v2.1.0 modelo=Qwen3-14B-Q4_K_M.gguf destino=-800,6713 bot=true headless=false mods=37 controllers=1 zonasDeMuerte=1
+[23:12:01] [MISION] Nueva vida en 222,83,372; faltan 6422m
+[23:12:01] [ORDEN] [regla] MADERA spruce_log
+[23:12:01] [ESTADO] pos=222,83,372 faltan=6422m hp=20 hambre=20 comida=0 pico=-1 espada=-1 escudo=no armadura=0 bloques=0 hora=4 enemigos=0 | MADERA spruce_log
+[23:12:27] [HECHO] MADERA spruce_log: junte 6 de spruce_log
+[23:12:27] [ORDEN] [regla] CRAFTEAR
+[23:12:27] [CRAFTEO] planks x3 (Spruce Planks)
+[23:12:28] [CRAFTEO] stick (Stick)
+[23:12:29] [CRAFTEO] crafting_table (Crafting Table)
+[23:12:29] [CRAFTEO] Mesa colocada en 218, 81, 372
+[23:12:30] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[23:12:31] [ESTADO] pos=219,80,372 faltan=6422m hp=20 hambre=20 comida=0 pico=0 espada=-1 escudo=no armadura=0 bloques=3 hora=604 enemigos=0 | CRAFTEAR
+[23:12:31] [CRAFTEO] wooden_sword (Wooden Sword)
+[23:12:32] [CRAFTEO] planks x1 (Spruce Planks)
+[23:12:32] [CRAFTEO] stick (Stick)
+[23:12:33] [CRAFTEO] wooden_axe (Wooden Axe)
+[23:12:33] [HECHO] CRAFTEAR: fabrique lo que podia
+[23:12:33] [ORDEN] [regla] CRAFTEAR
+[23:12:33] [FALLO] CRAFTEAR: no tengo materiales para fabricar nada que me falte
+[23:12:33] [ORDEN] [regla] VIAJAR -800 6713 (directo)
+[23:12:53] [TRABA] Sin avanzar en 219,80,372; pruebo desvio a la izquierda
+[23:13:01] [ESTADO] pos=219,80,372 faltan=6422m hp=20 hambre=20 comida=0 pico=0 espada=0 escudo=no armadura=0 bloques=0 hora=1204 enemigos=0 | VIAJAR -800 6713 (directo)
+[23:13:13] [TRABA] Sin avanzar en 219,80,372; pruebo desvio a la derecha
+[23:13:21] [PAUSA] Freno el viaje: me faltan bloques y herramientas de piedra
+[23:13:21] [ORDEN] [regla] PIEDRA
+[23:13:31] [ESTADO] pos=222,64,372 faltan=6423m hp=16 hambre=19 comida=0 pico=0 espada=0 escudo=no armadura=0 bloques=3 hora=1804 enemigos=0 | PIEDRA (caminando)
+[23:14:01] [ESTADO] pos=221,64,374 faltan=6420m hp=17 hambre=17 comida=0 pico=0 espada=0 escudo=no armadura=0 bloques=26 hora=2405 enemigos=0 | PIEDRA (caminando)
+[23:14:27] [HECHO] PIEDRA: junte 24 de stone
+[23:14:27] [ORDEN] [regla] CRAFTEAR
+[23:14:27] [CRAFTEO] planks x1 (Spruce Planks)
+[23:14:28] [CRAFTEO] crafting_table (Crafting Table)
+[23:14:28] [CRAFTEO] Mesa colocada en 218, 64, 371
+[23:14:29] [CRAFTEO] stone_pickaxe (Stone Pickaxe)
+[23:14:30] [CRAFTEO] stone_sword (Stone Sword)
+[23:14:31] [CRAFTEO] planks x1 (Spruce Planks)
+[23:14:31] [ESTADO] pos=218,64,370 faltan=6424m hp=17 hambre=17 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=46 hora=3005 enemigos=0 | CRAFTEAR
+[23:14:31] [CRAFTEO] stick (Stick)
+[23:14:32] [CRAFTEO] stone_axe (Stone Axe)
+[23:14:32] [HECHO] CRAFTEAR: fabrique lo que podia
+[23:14:32] [ORDEN] [regla] CRAFTEAR
+[23:14:32] [FALLO] CRAFTEAR: no tengo materiales para fabricar nada que me falte
+[23:14:32] [ORDEN] [regla] VIAJAR -800 6713 (directo)
+[23:15:01] [PAUSA] Freno el viaje: nadando tardo mucho mas
+[23:15:01] [ORDEN] [regla] BARCO
+[23:15:01] [CRAFTEO] planks x2 (Spruce Planks)
+[23:15:01] [ESTADO] pos=168,67,424 faltan=6363m hp=17 hambre=17 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=39 hora=3605 enemigos=0 | BARCO
+[23:15:02] [CRAFTEO] crafting_table (Crafting Table)
+[23:15:02] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 167, 67, 424
+[23:15:05] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 167, 67, 424
+[23:15:08] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 167, 67, 424
+[23:15:11] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 167, 67, 424
+[23:15:14] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 168, 67, 424
+[23:15:17] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 168, 67, 423
+[23:15:20] [CRAFTEO] boat (Spruce Boat)
+[23:15:31] [ESTADO] pos=160,63,460 faltan=6326m hp=17 hambre=17 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=38 hora=4205 enemigos=0 | BARCO
+[23:15:37] [HECHO] BARCO: cruce 36m en barco
+[23:15:37] [ORDEN] [regla] BARCO
+[23:15:37] [CRAFTEO] planks x2 (Spruce Planks)
+[23:15:38] [CRAFTEO] crafting_table (Crafting Table)
+[23:15:38] [CRAFTEO] Mesa colocada en 147, 64, 464
+[23:15:39] [CRAFTEO] boat (Spruce Boat)
+[23:15:58] [HECHO] BARCO: cruce 62m en barco
+[23:15:58] [ORDEN] [regla] VIAJAR -800 6713 (directo)
+[23:16:01] [ESTADO] pos=129,63,522 faltan=6260m hp=17 hambre=17 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=37 hora=4806 enemigos=0 | VIAJAR -800 6713 (directo) (caminando)
+[23:16:02] [PAUSA] Freno el viaje: nadando tardo mucho mas
+[23:16:02] [ORDEN] [regla] BARCO
+[23:16:02] [CRAFTEO] planks x3 (Spruce Planks)
+[23:16:03] [CRAFTEO] crafting_table (Crafting Table)
+[23:16:03] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 127, 64, 525
+[23:16:06] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 127, 64, 525
+[23:16:09] [CRAFTEO_ERR] interactBlock rechazo colocar mesa en 127, 64, 525
+[23:16:12] [CRAFTEO] boat (Spruce Boat)
+[23:16:18] [FALLO] BARCO: no pude poner el barco en el agua
+[23:16:18] [ORDEN] [regla] CAZAR chicken
+[23:16:18] [CAZA] Iniciando caza de Chicken a 41m
+[23:16:31] [ESTADO] pos=126,62,560 faltan=6222m hp=17 hambre=17 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=40 hora=5407 enemigos=0 | CAZAR chicken (caminando)
+[23:16:40] [CAZA] Caza completada de Chicken -> recogiendo drops
+[23:16:46] [HECHO] CAZAR chicken: cace y junte los drops
+[23:16:46] [ORDEN] [regla] CAZAR chicken
+[23:16:46] [CAZA] Iniciando caza de Chicken a 25m
+[23:16:53] [CAZA] Caza completada de Chicken -> recogiendo drops
+[23:16:56] [REFLEJO] EAT hambre 14/20 (hp=17)
+[23:17:01] [ESTADO] pos=89,63,577 faltan=6200m hp=17 hambre=16 comida=1 pico=1 espada=1 escudo=no armadura=0 bloques=40 hora=6007 enemigos=0 | CAZAR chicken (caminando)
+[23:17:04] [HECHO] CAZAR chicken: cace y junte los drops
+[23:17:04] [ORDEN] [regla] CAZAR chicken
+[23:17:04] [CAZA] Iniciando caza de Chicken a 33m
+[23:17:11] [CAZA] Caza completada de Chicken -> recogiendo drops
+[23:17:17] [HECHO] CAZAR chicken: cace y junte los drops
+[23:17:17] [ORDEN] [regla] CAZAR chicken
+[23:17:17] [CAZA] Iniciando caza de Chicken a 18m
+[23:17:23] [CAZA] Caza completada de Chicken -> recogiendo drops
+[23:17:23] [REFLEJO] FIGHT peleo con Pillager (hp=17)
+[23:17:25] [REFLEJO] FIGHT peleo con Pillager (hp=17)
+[23:17:26] [REFLEJO] COVER Pillager a 4m (hp=13)
+[23:17:26] [REFLEJO] COVER Pillager a 2m (hp=13)
+[23:17:26] [REFLEJO] FIGHT peleo con Pillager (hp=13)
+[23:17:27] [REFLEJO] COVER Pillager a 4m (hp=13)
+[23:17:27] [REFLEJO] COVER Pillager a 4m (hp=13)
+[23:17:28] [REFLEJO] FIGHT peleo con Pillager (hp=13)
+[23:17:28] [REFLEJO] COVER Pillager a 4m (hp=13)
+[23:17:28] [REFLEJO] COVER Pillager a 5m (hp=13)
+[23:17:28] [REFLEJO] COVER Pillager a 5m (hp=13)
+[23:17:28] [REFLEJO] FIGHT peleo con Pillager (hp=9)
+[23:17:29] [REFLEJO] COVER Pillager a 4m (hp=9)
+[23:17:29] [REFLEJO] COVER Pillager a 6m (hp=9)
+[23:17:29] [REFLEJO] COVER Pillager a 4m (hp=9)
+[23:17:29] [REFLEJO] FIGHT peleo con Pillager (hp=9)
+[23:17:29] [REFLEJO] COVER Pillager a 4m (hp=9)
+[23:17:29] [REFLEJO] COVER Pillager a 4m (hp=9)
+[23:17:30] [REFLEJO] FIGHT peleo con Pillager (hp=9)
+[23:17:30] [REFLEJO] COVER Pillager a 4m (hp=9)
+[23:17:30] [REFLEJO] FIGHT peleo con Pillager (hp=9)
+[23:17:30] [REFLEJO] COVER Pillager a 5m (hp=9)
+[23:17:31] [ESTADO] pos=78,63,595 faltan=6181m hp=9 hambre=15 comida=3 pico=1 espada=1 escudo=no armadura=0 bloques=40 hora=6606 enemigos=2 | reaccionando: Pillager a 5m (caminando)
+[23:17:32] [REFLEJO] EAT hambre 15/20 (hp=9)
+[23:17:33] [REFLEJO] COVER Pillager a 6m (hp=9)
+[23:17:34] [REFLEJO] COVER Pillager a 11m (hp=9)
+[23:17:36] [REFLEJO] EAT hambre 15/20 (hp=9)
+[23:17:37] [REFLEJO] COVER Pillager a 6m (hp=9)
+[23:17:40] [REFLEJO] FIGHT peleo con Pillager (hp=9)
+[23:17:40] [REFLEJO] COVER Pillager a 4m (hp=9)
+[23:17:42] [REFLEJO] COVER Pillager a 7m (hp=9)
+[23:17:43] [REFLEJO] EAT hambre 17/20 (hp=5)
+[23:17:43] [REFLEJO] COVER Pillager a 7m (hp=5)
+[23:17:43] [REFLEJO] COVER Pillager a 6m (hp=5)
+[23:17:44] [REFLEJO] COVER Pillager a 8m (hp=5)
+[23:17:44] [REFLEJO] EAT hambre 17/20 (hp=5)
+[23:17:44] [REFLEJO] COVER Pillager a 7m (hp=1)
+[23:17:44] [REFLEJO] EAT hambre 17/20 (hp=1)
+[23:17:44] [REFLEJO] COVER Pillager a 8m (hp=1)
+[23:17:45] [REFLEJO] COVER Pillager a 11m (hp=1)
+[23:17:45] [REFLEJO] EAT hambre 17/20 (hp=1)
+[23:17:45] [REFLEJO] COVER Pillager a 12m (hp=1)
+[23:17:45] [REFLEJO] COVER Pillager a 8m (hp=1)
+[23:17:45] [REFLEJO] EAT hambre 17/20 (hp=1)
+[23:17:49] [REFLEJO] COVER Pillager a 4m (hp=2)
+[23:17:49] [REFLEJO] FIGHT peleo con Pillager (hp=2)
+[23:17:51] [REFLEJO] FIGHT peleo con Pillager (hp=3)
+[23:17:58] [HECHO] CAZAR chicken: cace y junte los drops
+[23:17:58] [ORDEN] [regla] CAZAR chicken
+[23:17:58] [CAZA] Iniciando caza de Chicken a 17m
+[23:18:01] [ESTADO] pos=95,63,604 faltan=6174m hp=6 hambre=18 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=40 hora=7208 enemigos=0 | CAZAR chicken
+[23:18:02] [CAZA] Caza completada de Chicken -> recogiendo drops
+[23:18:02] [REFLEJO] EAT hambre 17/20 (hp=6)
+[23:18:10] [HECHO] CAZAR chicken: cace y junte los drops
+[23:18:10] [ORDEN] [regla] VIAJAR -800 6713 (directo)
+[23:18:12] [PAUSA] Freno el viaje: comida 0/8
+[23:18:12] [ORDEN] [regla] CAZAR chicken
+[23:18:12] [CAZA] Iniciando caza de Chicken a 45m
+[23:18:15] [REFLEJO] COVER Pillager a 16m (hp=8)
+[23:18:25] [REFLEJO] COVER Pillager a 8m (hp=8)
+[23:18:31] [ESTADO] pos=59,63,593 faltan=6180m hp=4 hambre=16 comida=0 pico=1 espada=1 escudo=no armadura=0 bloques=40 hora=7808 enemigos=1 | reaccionando: Pillager a 7m
+[23:18:34] [CAZA] Iniciando caza de Chicken a 34m
+[23:18:35] [REFLEJO] COVER Pillager a 5m (hp=4)
+[23:18:39] [REFLEJO] FIGHT peleo con Pillager (hp=4)
+[23:18:40] [REFLEJO] COVER Pillager a 4m (hp=4)
+[23:18:46] [CAZA] Iniciando caza de Chicken a 30m
+[23:18:47] [VIDA_RESUMEN] duro=405s gano=250m ruta=directo haciendo=reaccionando: Pillager a 5m causa=ClankyBot was shot by Pillager
+[23:18:49] [TUMBA] Tumba en 54,63,600
+[23:18:49] [MISION] Nueva vida en 220,87,370; faltan 6424m
+[23:18:49] [ORDEN] [regla] MADERA spruce_log
+[23:19:01] [ESTADO] pos=218,87,372 faltan=6422m hp=20 hambre=20 comida=0 pico=-1 espada=-1 escudo=no armadura=0 bloques=0 hora=8408 enemigos=0 | MADERA spruce_log
+[23:19:12] [HECHO] MADERA spruce_log: junte 6 de spruce_log
+[23:19:12] [ORDEN] [regla] CRAFTEAR
+[23:19:12] [CRAFTEO] planks x2 (Spruce Planks)
+[23:19:13] [CRAFTEO] stick (Stick)
+[23:19:14] [CRAFTEO] wooden_pickaxe (Wooden Pickaxe)
+[23:19:14] [CRAFTEO] wooden_sword (Wooden Sword)
+[23:19:15] [CRAFTEO] planks x1 (Spruce Planks)
+[23:19:16] [CRAFTEO] stick (Stick)
+[23:19:16] [CRAFTEO] wooden_axe (Wooden Axe)
+[23:19:16] [HECHO] CRAFTEAR: fabrique lo que podia
+[23:19:16] [ORDEN] [regla] CRAFTEAR
+[23:19:16] [FALLO] CRAFTEAR: no tengo materiales para fabricar nada que me falte
+[23:19:16] [ORDEN] [regla] VIAJAR -800 6713 (directo)
+[23:19:31] [ESTADO] pos=218,84,372 faltan=6422m hp=20 hambre=20 comida=0 pico=0 espada=0 escudo=no armadura=0 bloques=0 hora=9009 enemigos=0 | VIAJAR -800 6713 (directo)
+[23:19:37] [TRABA] Sin avanzar en 218,84,372; pruebo desvio a la izquierda
+[23:19:57] [TRABA] Sin avanzar en 218,84,372; pruebo desvio a la derecha
+[23:20:01] [ESTADO] pos=218,84,372 faltan=6422m hp=20 hambre=20 comida=0 pico=0 espada=0 escudo=no armadura=0 bloques=0 hora=9609 enemigos=0 | VIAJAR -800 6713 (directo)
