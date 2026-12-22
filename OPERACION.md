@@ -13,6 +13,7 @@ Repo: `git@github.com:X7REME13/clanky.git` (rama `main`).
 | Config en vivo (hot-reload 5s) | `/mnt/datos-1tb/local-ai-mc/clanky_ai_config.json` |
 | Log de decisiones | `/mnt/datos-1tb/local-ai-mc/clanky_decisions.log` |
 | Lo que aprende el bot (destino, zonas de muerte, rutas, cama, tumba) | `clanky_state.json` |
+| Su historia: recuerdos y lore | `clanky_story.json` (no se sube: nombra jugadores) |
 | Instancia del bot | `/mnt/datos-1tb/local-ai-mc/clanky-prism/instances/ClankyBot/` |
 | Modelos GGUF | `/mnt/datos-1tb/local-ai-models/` |
 | Script del LLM | `/mnt/datos-ia/local-ai/run-minecraft-ai.sh` |
@@ -33,6 +34,16 @@ curl -fsS http://127.0.0.1:8081/health        # -> {"status":"ok"}
 #    o sin ventana (0 VRAM):
 /mnt/datos-1tb/local-ai-mc/start-bot-headless.sh
 ```
+
+**Cambiar de modelo** (con el bot prendido):
+
+```bash
+./scripts/modelo.sh              # muestra la lista y pregunta
+./scripts/modelo.sh qwen3.5      # por parte del nombre, o por número
+./scripts/modelo.sh --actual     # cuál está cargado
+```
+
+Si el nuevo no arranca, vuelve al anterior. Para sumar uno, copiar el `.gguf` a la carpeta de modelos; su contexto y sus flags van en `scripts/modelos.conf`.
 
 Alternativa liviana (sin swap): `Qwen3.5-9B-Q4_K_M.gguf` en vez del 14B.
 El script del LLM usa `--reasoning-budget 512` (razonamiento nativo; el JSON del bot lo habilita con `enableThinking`).
@@ -75,6 +86,8 @@ Etiquetas útiles de `clanky_decisions.log`:
 | `[TRABA]` / `[VIAJE]` / `[PAUSA]` | Desvíos, rodeos y frenadas del viaje |
 | `[COFRE_TRAMPA]` / `[TUNEL]` | Cofre que evitó / por qué dejó de cavar de noche |
 | `[VIDA_RESUMEN]` | Al morir: duración, metros ganados, ruta y causa |
+| `[AVENTURA]` / `[HISTORIA]` / `[LORE]` | Modo aventura, capítulos que vive y lo que inventa |
+| `[CHARLA]` | Lo que dice por su cuenta, haya o no jugadores |
 | `[ESTADO]` | Foto cada 30 s |
 
 > Si `zram` pasa de ~5 GiB o la RAM libre baja de ~2 GiB: reiniciar `llama-server` (la caché de prompts se infla con las horas).
@@ -95,8 +108,9 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 | `chatControllers` | Jugadores que le pueden dar órdenes por chat (vacío = nadie) |
 | `customSystemPrompt`, `persona` | Personalidad en el chat |
 | `listenMode` | `all` / `trigger` / `off` (a quién le conversa) |
-| `narrate`, `narrateSeconds` | Cuenta en el chat lo que hace, con esa separación mínima |
-| `commentSeconds` | Cada cuánto comenta algo por su cuenta, en promedio (0 = nunca; solo si hay jugadores conectados) |
+| `adventureAfterMinutes` | Minutos sin pedidos para que se vaya de aventura (0 = nunca) |
+| `narrate`, `narrateSeconds` | Cuenta lo que hace, con esa separación mínima. Siempre en la consola; en el chat, si hay alguien |
+| `commentSeconds` | Cada cuánto comenta algo por su cuenta, en promedio (0 = nunca). Siempre en la consola; en el chat, si hay alguien |
 | `openChests` | Abre cofres normales que ve por el camino. Nunca los trampa, ni los que tienen mecanismos al lado, ni los que están a menos de 64 m del campamento |
 | `waitOutRain` | Con lluvia o tormenta se refugia y avanza cavando, en vez de caminar |
 | `tunnelAtNight` | En el refugio, avanza cavando un túnel tapado hacia el destino |
@@ -121,6 +135,10 @@ La carpeta de datos se puede cambiar con `-Dclanky.dir=/otra/carpeta`.
 | `tala` · `pica piedra` · `caza` · `cocina` · `craftea` · `abri el cofre` | Hace esa tarea |
 | `dormi` · `refugiate` · `usa el barco` · `subi` · `tumba` | Hace esa tarea |
 | Cualquier otra cosa, con tus palabras | El modelo la traduce a hasta 3 tareas; si era charla, contesta |
+
+**De a un pedido por vez:** si otro jugador pide algo mientras está ocupado, le avisa y lo anota; lo hace al terminar, en orden. Quien hizo el pedido activo lo puede cambiar o frenar cuando quiera. `para` dura lo mismo que `adventureAfterMinutes`; para dejarlo quieto sin límite, `/ai stop`.
+
+**Modo aventura:** cuando ya llegó a su destino y pasan 5 minutos sin pedidos, el modelo inventa capítulos y los juega con las mismas tareas de la tabla. La noche, el hambre y las tormentas los cortan. Lo que pasó de verdad lo anota el código; el relato y el lore los escribe el modelo.
 
 Avisa si no puede y por qué, y también cuando termina. La seguridad (creepers, lava, hambre) siempre va primero.
 

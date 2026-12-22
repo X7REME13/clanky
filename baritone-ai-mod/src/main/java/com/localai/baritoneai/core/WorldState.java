@@ -28,6 +28,8 @@ public class WorldState {
     /** Tiene materiales para fabricar algo que le hace falta. */
     public boolean craftable;
     public long timeOfDay = 1000;
+    public long day;
+    public String biome = "";
     /** El server dejaria dormir ahora (noche o tormenta). */
     public boolean canSleep;
     public boolean overworld = true;

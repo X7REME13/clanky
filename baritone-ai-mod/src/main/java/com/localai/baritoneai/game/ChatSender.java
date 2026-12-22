@@ -95,8 +95,27 @@ public final class ChatSender {
         synchronized (sentRecently) {
             sentRecently.addLast(new SentEntry(clean, now));
         }
-        ClankyLog.out("[BaritoneAI] Saludo de ingreso -> " + clean);
+        ClankyLog.out("[BaritoneAI] Chat saliente -> " + clean);
         c.getNetworkHandler().sendChatMessage(clean);
+    }
+
+    private static final long ANSWER_GAP_MS = 1500L;
+    private static final int MAX_OUTBOX = 8;
+    private final Deque<String> outbox = new ArrayDeque<>();
+
+    /** Respuesta a un pedido: no se pierde por cooldown ni por repetida; sale en orden, de a una. */
+    public synchronized void answer(String raw) {
+        String clean = clean(raw);
+        if (clean.isEmpty()) return;
+        outbox.addLast(clean.length() > MAX_LEN ? clean.substring(0, MAX_LEN - 3) + "..." : clean);
+        while (outbox.size() > MAX_OUTBOX) outbox.removeFirst();
+    }
+
+    /** En cada tick: manda la proxima respuesta en espera. */
+    public synchronized void tick(MinecraftClient c) {
+        if (outbox.isEmpty() || System.currentTimeMillis() - lastChatSentMs < ANSWER_GAP_MS) return;
+        lastReplyMs = System.currentTimeMillis();
+        sendGreeting(c, outbox.removeFirst());
     }
 
     /** True si el mensaje parece eco de algo que mandamos nosotros, o viene con nuestro nombre como remitente. */

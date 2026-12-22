@@ -19,6 +19,9 @@ baritone-ai-mod/logs/
 
 # Estado que escribe el bot al jugar (la casa) y temporales de guardado
 clanky_state.json
+# Su historia (nombra jugadores del server)
+clanky_story.json
+clanky_story.json.roto
 *.json.tmp
 
 # Logs y configuracion legacy

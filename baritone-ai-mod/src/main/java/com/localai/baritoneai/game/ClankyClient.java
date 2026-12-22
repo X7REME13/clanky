@@ -9,6 +9,7 @@ import com.localai.baritoneai.ModKnowledge;
 import com.localai.baritoneai.NightRest;
 import com.localai.baritoneai.SurvivalCrafter;
 import com.localai.baritoneai.WorldInteractor;
+import com.localai.baritoneai.core.Adventure;
 import com.localai.baritoneai.core.Agent;
 import com.localai.baritoneai.core.AgentListener;
 import com.localai.baritoneai.core.Memory;
@@ -18,9 +19,11 @@ import com.localai.baritoneai.core.Pos;
 import com.localai.baritoneai.core.RandomPhrase;
 import com.localai.baritoneai.core.Reaction;
 import com.localai.baritoneai.core.SkillResult;
+import com.localai.baritoneai.core.Story;
 import com.localai.baritoneai.core.WorldState;
 import com.localai.baritoneai.llm.ChatResponder;
 import com.localai.baritoneai.llm.LlmDecider;
+import com.localai.baritoneai.llm.LlmStoryteller;
 import com.localai.baritoneai.llm.LlmTransport;
 import com.localai.baritoneai.llm.OrderInterpreter;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -39,11 +42,9 @@ import net.minecraft.text.TranslatableTextContent;
 
 import java.nio.file.Files;
 import java.util.ArrayDeque;
-import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
 
 /** Entrada del mod: conecta los eventos del juego con el agente. No toma decisiones. */
@@ -68,11 +69,11 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     private ChatSender sender;
     private ChatHandler chat;
     private ChatResponder responder;
-    private OrderInterpreter interpreter;
-    /** Tareas pedidas por un jugador que todavia no terminaron: al terminar se le avisa. */
-    private final List<Order> requested = new ArrayList<>();
-    private CompletableFuture<?> interpreting;
-    private long lastRefusalMs;
+    private PlayerRequests requests;
+    private final StoryFile storyFile = new StoryFile(ClankyPaths.of("clanky_story.json"));
+    private Story story;
+    private Adventure adventure;
+    private boolean diedRecently;
     private WorldState last;
     private final Narrator narrator = new Narrator(n -> ThreadLocalRandom.current().nextInt(n));
     private final RandomPhrase randomPhrase = new RandomPhrase(() -> ThreadLocalRandom.current().nextDouble());
@@ -108,10 +109,14 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         agent = new Agent(body, new GameSkillFactory(ctx, body, DecisionLogger::log), memory,
                 new LlmDecider(transport), DecisionLogger::log);
         ctx.teller = narrator::note;
-        interpreter = new OrderInterpreter(transport);
+        story = new Story(storyFile.load());
+        adventure = new Adventure(agent, story, new LlmStoryteller(transport, () -> config), DecisionLogger::log,
+                this::speak, () -> ThreadLocalRandom.current().nextDouble());
         agent.setListener(new Reporter());
         auth = new EasyAuth(ClankyPaths.of(".clanky_auth"));
         sender = new ChatSender(() -> config);
+        requests = new PlayerRequests(client, agent, memory, sender, new OrderInterpreter(transport), story,
+                () -> last, this::statusLine, () -> config.adventureAfterMinutes * 60_000L, this::onTalk);
         chat = new ChatHandler(() -> config, auth, sender, this);
 
         registerEvents();
@@ -138,6 +143,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(() -> {
             resetSession(client);
             stateFile.save(memory.saved);
+            storyFile.save(story.data());
         }));
         ClientReceiveMessageEvents.CHAT.register((message, signed, profile, params, time) ->
                 chat.onMessage(MinecraftClient.getInstance(), message, profile == null ? "" : profile.getName(), false));
@@ -171,7 +177,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         auth.reset();
         chat.reset();
         narrator.reset();
-        requested.clear();
+        requests.reset();
         recentEvents.clear();
         nextCommentMs = 0L;
         baritoneReady = false;
@@ -201,6 +207,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         deadTicks = 0;
         if (auth.isPending()) return;
         chat.tick(client);
+        sender.tick(client);
         if (randomPhrase.tick()) sender.sendGreeting(client, RandomPhrase.TEXT);
         if (!baritoneReady) {
             if (!baritone.isAvailable()) {
@@ -214,8 +221,14 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         WorldState s = reader.read(p, client.world);
         last = s;
         narrator.setNow(now);
+        if (diedRecently) {
+            diedRecently = false;
+            requests.onDeath();
+        }
         if (config.autonomousLife) {
+            adventure.tick(s, mayAdventure(now));
             agent.tick(s);
+            requests.tick(now);
         } else if (agent.currentOrder() != null) {
             agent.stopAll();
         }
@@ -228,11 +241,14 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         }
         if (agent.pollArrival(s)) {
             DecisionLogger.log("LLEGADA", "Llegue al campamento en " + s.bx() + "," + s.by() + "," + s.bz());
-            sender.send(client, "buenas, llegue entero. vengo caminando desde lejos");
+            story.remember(Story.when(s.day, s.timeOfDay), "llegue a mi destino despues de un viaje largo");
+            if (!requests.onArrival()) sender.send(client, "buenas, llegue entero. vengo caminando desde lejos");
         }
         if (now - lastSaveMs >= 30_000L) {
             lastSaveMs = now;
+            story.discover(Story.when(s.day, s.timeOfDay), s.biome);
             stateFile.save(memory.saved);
+            storyFile.save(story.data());
         }
         talk(client, s, now);
         heartbeat(s, now);
@@ -242,7 +258,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     private void talk(MinecraftClient client, WorldState s, long now) {
         if (config.narrate) {
             String line = narrator.poll(config.narrateSeconds * 1000L);
-            if (line != null) sender.comment(client, line);
+            if (line != null) speak(line);
         }
         if (config.commentSeconds <= 0 || agent.currentReaction().active()) return;
         if (nextCommentMs == 0L || now >= nextCommentMs) {
@@ -250,16 +266,28 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
             // +-30 % para que no parezca un reloj
             nextCommentMs = now + (long) (config.commentSeconds * 1000L * ThreadLocalRandom.current().nextDouble(0.7, 1.3));
             List<String> players = otherPlayers(client);
-            if (firstTime || players.isEmpty()) return; // sin nadie que lea no se gasta el modelo
-            String biome = client.world.getBiome(client.player.getBlockPos()).getKey()
-                    .map(k -> k.getValue().getPath().replace('_', ' ')).orElse("desconocido");
+            if (firstTime) return;
+            String biome = s.biome.replace('_', ' ');
             String weather = client.world.isThundering() ? "tormenta" : client.world.isRaining() ? "lluvia" : "despejado";
-            responder.comment(facts(), new ChatResponder.Scene(weather, biome, players, List.copyOf(recentEvents)))
+            responder.comment(facts(String.join(" ", recentEvents)), new ChatResponder.Scene(weather, biome, players, List.copyOf(recentEvents)))
                     .thenAccept(text -> {
-                        if (text != null && !text.isBlank()) client.execute(() -> sender.comment(client, text));
+                        if (text != null && !text.isBlank()) client.execute(() -> speak(text));
                     });
             recentEvents.clear();
         }
+    }
+
+    /** Lo que dice por su cuenta: siempre a la consola, y al chat solo si hay alguien que lo lea. */
+    private void speak(String text) {
+        DecisionLogger.log("CHARLA", text);
+        MinecraftClient client = MinecraftClient.getInstance();
+        if (client.player != null && !otherPlayers(client).isEmpty()) sender.comment(client, text);
+    }
+
+    /** Nadie le pide nada hace rato, ya llego adonde tenia que ir y no lo frenaron a mano. */
+    private boolean mayAdventure(long now) {
+        return config.adventureAfterMinutes > 0 && memory.saved.arrived && !memory.saved.paused && !requests.isBusy()
+                && now - requests.lastRequestMs() >= config.adventureAfterMinutes * 60_000L;
     }
 
     private static List<String> otherPlayers(MinecraftClient client) {
@@ -286,7 +314,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     private void tickDeath(MinecraftClient client, ClientPlayerEntity p, long now) {
         deadTicks++;
         if (deadTicks == 1) {
-            requested.clear();
+            diedRecently = true;
             baritone.cancel();
         } else if (deadTicks == DEATH_REPORT_TICK) {
             WorldState s = reader.read(p, client.world);
@@ -294,6 +322,8 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
             String cause = now - deathTextMs < 5000L ? deathText : "desconocida";
             lastDeath = cause;
             agent.onDeath(s, cause);
+            story.remember(Story.when(s.day, s.timeOfDay), "me mori en " + s.biome.replace('_', ' ') + " (" + cause + ")");
+            storyFile.save(story.data());
             // Sin aviso del mod de tumbas, las cosas quedaron donde murio
             if (now - graveSeenMs > 5000L) memory.saved.grave = s.overworld ? new Pos(s.bx(), s.by(), s.bz()) : null;
             stateFile.save(memory.saved);
@@ -343,108 +373,35 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
 
     @Override
     public void onOrder(ChatOrders.Command cmd, String player) {
-        DecisionLogger.log("ORDEN_CHAT", player + ": " + cmd);
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (interpreting != null) interpreting.cancel(true); // la orden mas nueva manda
-        if (last == null) {
-            sender.send(client, "recien entro, dame un segundo");
-            return;
-        }
-        if (cmd.kind() != ChatOrders.Kind.ESTADO) requested.clear();
-        switch (cmd.kind()) {
-            case VENIR -> {
-                Pos at = whereIs(client, player);
-                if (at == null) sender.send(client, "no te veo, pasame las coordenadas");
-                else request(client, List.of(Order.travel(at.x(), at.z(), "")), "dale, voy para ahi");
-            }
-            case ACOMPANAR -> request(client,
-                    List.of(new Order(Order.Type.ACOMPANAR, 0, 0, player.toLowerCase(Locale.ROOT))), "dale, te sigo");
-            case CAMPAMENTO -> {
-                agent.setTarget(memory.configTargetX, memory.configTargetZ);
-                sender.send(client, "dale, sigo para el campamento");
-            }
-            case TAREA -> request(client, List.of(Order.of(cmd.task())), "dale, " + Narrator.doing(Order.of(cmd.task())));
-            case IR -> {
-                agent.setTarget(cmd.x(), cmd.z());
-                sender.send(client, "dale, voy a " + cmd.x() + " " + cmd.z());
-            }
-            case PARAR -> {
-                agent.setPaused(true);
-                sender.send(client, "listo, me quedo aca");
-            }
-            case SEGUIR -> {
-                agent.setPaused(false);
-                sender.send(client, "sigo viaje");
-            }
-            case TUMBA -> request(client, List.of(Order.of(Order.Type.TUMBA)), "dale, voy por mis cosas");
-            case ESTADO -> sender.send(client, statusLine());
-        }
+        if (!BOT_MODE) return;
+        requests.onOrder(cmd, player);
         stateFile.save(memory.saved);
     }
 
-    private void request(MinecraftClient client, List<Order> orders, String answer) {
-        String no = agent.command(orders, last);
-        requested.clear();
-        if (no == null) requested.addAll(orders);
-        sender.send(client, no == null ? answer : "no puedo: " + no);
-    }
-
-    /** Posicion de un jugador a la vista, o null. */
-    private static Pos whereIs(MinecraftClient client, String player) {
-        if (client.world == null) return null;
-        return client.world.getPlayers().stream()
-                .filter(p -> p.getGameProfile().getName().equalsIgnoreCase(player)).findFirst()
-                .map(p -> new Pos(p.getBlockX(), p.getBlockY(), p.getBlockZ())).orElse(null);
-    }
-
-    /** Pedido en palabras de un jugador autorizado: el modelo lo traduce a ordenes, o contesta si era charla. */
     @Override
     public void onRequest(String player, String message) {
-        if (!BOT_MODE || last == null) return;
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (interpreting != null) interpreting.cancel(true);
-        CompletableFuture<OrderInterpreter.Result> asked = interpreter.interpret(player, message, last, memory);
-        interpreting = asked;
-        asked.thenAccept(r -> client.execute(() -> {
-            if (asked != interpreting || last == null) return; // llego una orden mas nueva
-            if (!r.error().isEmpty()) {
-                DecisionLogger.log("ORDEN_CHAT", player + ": no la entendi (" + r.error() + ")");
-                sender.send(client, "no te entendi, proba con algo como: ve a 100 200, tala, seguime o para");
-            } else if (r.command() != null) {
-                onOrder(r.command(), player);
-            } else if (!r.plan().isEmpty()) {
-                DecisionLogger.log("ORDEN_CHAT", player + ": " + r.plan());
-                String doing = Narrator.doing(r.plan().get(0));
-                request(client, r.plan(), doing.isEmpty() ? "dale" : "dale, " + doing);
-            } else {
-                onTalk(player, message);
-            }
-        }));
+        if (BOT_MODE) requests.onRequest(player, message);
     }
 
     @Override
     public void onRefused(String player) {
-        long now = System.currentTimeMillis();
-        if (!BOT_MODE || now - lastRefusalMs < 60_000L) return;
-        lastRefusalMs = now;
-        sender.send(MinecraftClient.getInstance(), "a vos no te puedo hacer caso, " + player + ", no estas en mi lista");
+        if (BOT_MODE) requests.onRefused(player);
     }
 
     /** Cuenta lo que hace y le avisa el resultado a quien lo pidio. */
     private final class Reporter implements AgentListener {
         @Override
         public void onStart(Order order, boolean fromModel, String why) {
-            if (!requested.contains(order)) narrator.onStart(order, fromModel, why);
+            if (!requests.owns(order)) narrator.onStart(order, fromModel, why);
         }
 
         @Override
         public void onFinish(Order order, SkillResult result) {
-            if (!requested.remove(order)) {
-                narrator.onFinish(order, result);
-                return;
+            adventure.onFinish(order, result);
+            if (order.type() == Order.Type.COFRE && result.isOk() && last != null) {
+                story.remember(Story.when(last.day, last.timeOfDay), "abri un cofre: " + result.reason());
             }
-            if (!result.isOk()) requested.clear(); // el resto del pedido se cancela
-            if (requested.isEmpty()) sender.send(MinecraftClient.getInstance(), Narrator.report(order, result));
+            if (!requests.onFinish(order, result)) narrator.onFinish(order, result);
         }
 
         @Override
@@ -465,15 +422,16 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     public void onTalk(String player, String message) {
         if (!BOT_MODE || !config.autoReact || last == null) return;
         MinecraftClient client = MinecraftClient.getInstance();
-        responder.reply(player, message, facts()).thenAccept(text -> {
+        responder.reply(player, message, facts(message)).thenAccept(text -> {
             if (text != null && !text.isBlank()) client.execute(() -> sender.send(client, text));
         });
     }
 
-    private ChatResponder.Facts facts() {
+    /** topic: de que se habla, para elegir que recuerdos vienen al caso. */
+    private ChatResponder.Facts facts(String topic) {
         return new ChatResponder.Facts(last.bx(), last.by(), last.bz(),
                 (int) Math.round(last.distTo(memory.targetX(), memory.targetZ())), Math.round(last.hp),
-                doing(), lastDeath, last.timeOfDay);
+                doing(), lastDeath, last.timeOfDay, story.digest(topic, 4, 4));
     }
 
     /** Lo que hace, en palabras. */
@@ -481,7 +439,8 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         Order o = agent.currentOrder();
         if (agent.currentReaction().active() || o == null) return agent.describe();
         String text = Narrator.doing(o);
-        return text.isEmpty() ? (memory.saved.paused ? "quieto, me pidieron que pare" : "esperando") : text;
+        if (text.isEmpty()) text = memory.saved.paused || last.nowMs < memory.pausedUntilMs ? "quieto, me pidieron que pare" : "sin nada que hacer";
+        return adventure.title().isEmpty() ? text : text + " (aventura: " + adventure.title() + ")";
     }
 
     @Override
@@ -506,11 +465,13 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
                             return 1;
                         }))
                         .then(ClientCommandManager.literal("stop").executes(c -> {
+                            requests.reset();
                             agent.setPaused(true);
                             c.getSource().sendFeedback(Text.literal("[Clanky] Detenido. /ai resume para seguir."));
                             return 1;
                         }))
                         .then(ClientCommandManager.literal("resume").executes(c -> {
+                            requests.touch();
                             agent.setPaused(false);
                             c.getSource().sendFeedback(Text.literal("[Clanky] Sigo."));
                             return 1;
@@ -520,6 +481,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
                                         .then(ClientCommandManager.argument("z", IntegerArgumentType.integer()).executes(c -> {
                                             int x = IntegerArgumentType.getInteger(c, "x");
                                             int z = IntegerArgumentType.getInteger(c, "z");
+                                            requests.reset();
                                             agent.setTarget(x, z);
                                             c.getSource().sendFeedback(Text.literal("[Clanky] Destino: " + x + " " + z));
                                             return 1;

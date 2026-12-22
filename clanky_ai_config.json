@@ -12,6 +12,7 @@
   "joinGreeting": "Shallom",
   "joinGreetingDelaySeconds": 10,
   "autonomousLife": true,
+  "adventureAfterMinutes": 5,
   "narrate": true,
   "narrateSeconds": 20,
   "commentSeconds": 240,
