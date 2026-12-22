@@ -2,7 +2,7 @@
 
 Bot autónomo de Minecraft 1.20.1 (Fabric) que corre 100% del lado del cliente, con un LLM local (llama.cpp + Vulkan) y Baritone.
 Servidor: `181.89.181.166:25566` · Cuenta: `ClankyBot` · Disparador de chat: `clanky`.
-Repo: `git@github.com:X7REME13/clanky.git` (rama `main`).
+Repo: `git@github.com:X7REME13/clanky.git` (rama `main`). Todas las opciones: [docs/CONFIGURACION.md](docs/CONFIGURACION.md). Cómo funciona por dentro: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## 1. Rutas clave
 
@@ -35,7 +35,7 @@ curl -fsS http://127.0.0.1:8081/health        # -> {"status":"ok"}
 ```
 
 Alternativa liviana (sin swap): `Qwen3.5-9B-Q4_K_M.gguf` en vez del 14B.
-El script del LLM usa `--reasoning-budget 512` (razonamiento nativo; el JSON del bot lo habilita con `enableThinking`).
+El bot le pide al modelo que responda sin razonamiento previo, para que conteste más rápido.
 
 ## 3. Detener / reiniciar
 
@@ -101,7 +101,7 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 | `waitOutRain` | Con lluvia o tormenta se refugia y avanza cavando, en vez de caminar |
 | `tunnelAtNight` | En el refugio, avanza cavando un túnel tapado hacia el destino |
 | `autonomousLife` | `false` lo deja quieto |
-| `temperature`, `maxTokens`, `timeoutSeconds`, `topP`, `topK` | Parámetros del LLM |
+| `temperature`, `timeoutSeconds`, `topP`, `topK` | Parámetros del LLM |
 
 Un destino pedido por chat o con `/ai goto` queda guardado en `clanky_state.json` y le gana al de la config hasta que se cambie el de la config con el bot prendido.
 
@@ -151,7 +151,7 @@ git checkout -b mi-rama && git add <archivos> && git commit -m "mensaje" && git 
 
 | Síntoma | Causa / solución |
 |---|---|
-| `LLM_ERR HTTP 503` | El modelo aún carga (~35–60 s). Esperar |
+| `HTTP 503` en las líneas `[LLM]` | El modelo aún carga (~35–60 s). Esperar |
 | RAM al límite / swap alto | Reiniciar `llama-server`; usar ctx 8192 o Qwen3.5-9B |
 | No obedece por chat | Falta el nombre del jugador en `chatControllers` |
 | `LLM` caído | Sigue jugando con las reglas y la opción de mejor puntaje; no chatea |
@@ -163,3 +163,4 @@ git checkout -b mi-rama && git add <archivos> && git commit -m "mensaje" && git 
 - **Nunca** imprimir, loguear ni subir `.clanky_auth`.
 - Builds y cachés siempre en `/tmp` (cero escrituras al SSD `/`).
 - Puerto `8081` solo en `127.0.0.1`; mantener `8080` cerrado.
+- Cómo mandar cambios: [CONTRIBUTING.md](CONTRIBUTING.md).
