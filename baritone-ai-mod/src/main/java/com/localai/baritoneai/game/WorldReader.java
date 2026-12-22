@@ -112,6 +112,8 @@ public class WorldReader {
         // En el desierto y la nieve no llueve: ahi los mobs se queman igual
         s.rain = w.isRaining() && w.getBiome(p.getBlockPos()).value().getPrecipitation(p.getBlockPos()) == Biome.Precipitation.RAIN;
         s.timeOfDay = Math.floorMod(w.getTimeOfDay(), 24000L);
+        s.day = Math.floorDiv(w.getTimeOfDay(), 24000L);
+        s.biome = w.getBiome(p.getBlockPos()).getKey().map(k -> k.getValue().getPath()).orElse("");
         s.canSleep = w.getDimension().bedWorks() && NightRest.canSleepNow(s.timeOfDay, w.isRaining(), w.isThundering());
         s.overworld = w.getRegistryKey() == World.OVERWORLD;
         s.sky = w.isSkyVisible(p.getBlockPos().up());

@@ -34,6 +34,8 @@ public class AiConfig {
     /** Destino del viaje: el campamento. */
     public int targetX = 0;
     public int targetZ = 3000;
+    /** Minutos sin que nadie le pida nada para que se vaya de aventura por su cuenta. 0 = nunca. */
+    public int adventureAfterMinutes = 5;
     /** Contar en el chat lo que va haciendo, con esta separacion minima entre avisos. */
     public boolean narrate = true;
     public int narrateSeconds = 20;
@@ -138,6 +140,7 @@ public class AiConfig {
         joinGreeting = joinGreeting.trim();
         if (joinGreetingDelaySeconds < 0) joinGreetingDelaySeconds = 0;
         if (joinGreetingDelaySeconds > 300) joinGreetingDelaySeconds = 300;
+        adventureAfterMinutes = Math.max(0, adventureAfterMinutes);
         narrateSeconds = Math.max(5, Math.min(600, narrateSeconds));
         if (commentSeconds > 0) commentSeconds = Math.max(60, commentSeconds);
         arrivalRadius = Math.max(4, Math.min(200, arrivalRadius));
