@@ -37,6 +37,8 @@ public class WorldState {
     public boolean sleeping;
     public List<Threat> threats = List.of();
     public List<Animal> animals = List.of();
+    /** Jugadores a la vista, en minusculas. */
+    public List<String> players = List.of();
     /** Cama segura mas cercana (hasta 48 bloques) o null. */
     public Pos bed;
     /** Cofre normal a la vista, todavia sin abrir, o null. Nunca uno trampa. */

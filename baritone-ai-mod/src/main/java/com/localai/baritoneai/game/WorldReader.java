@@ -118,6 +118,8 @@ public class WorldReader {
         s.inLava = p.isInLava();
         s.lowAir = p.isSubmergedInWater() && p.getAir() < p.getMaxAir() * 0.5f;
         s.sleeping = p.isSleeping();
+        s.players = w.getPlayers().stream().filter(o -> o != p)
+                .map(o -> o.getGameProfile().getName().toLowerCase(java.util.Locale.ROOT)).toList();
         readEntities(s, p, w);
         readBlocks(s, p, w);
         return s;

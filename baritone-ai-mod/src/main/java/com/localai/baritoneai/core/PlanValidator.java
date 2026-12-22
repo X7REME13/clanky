@@ -58,6 +58,9 @@ public final class PlanValidator {
             case TUMBA -> {
                 if (m.saved.grave == null) return "no hay ninguna tumba registrada";
             }
+            case ACOMPANAR -> {
+                if (first && !s.players.contains(o.arg())) return "no veo a ese jugador";
+            }
             case COCINAR -> {
                 if (first && s.rawFood == 0) return "no tengo comida cruda";
                 if (first && !s.canFurnace) return "no tengo horno ni 8 piedras y una mesa para hacerlo";

@@ -2,6 +2,7 @@ package com.localai.baritoneai.core;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 
 /**
  * El bot: en cada tick, primero seguridad; si no hay peligro sigue la habilidad activa; si no hay ninguna,
@@ -87,6 +88,19 @@ public class Agent {
         mem.saved.paused = false;
         mem.saved.routes.clear(); // las estadisticas eran de otro viaje
         replan("nuevo destino " + x + "," + z);
+    }
+
+    /**
+     * Tareas pedidas por un jugador: se hacen ya, y despues sigue con lo suyo (o en pausa, si estaba en pausa).
+     * Seguridad sigue mandando. Devuelve null si las acepta, o el motivo por el que no.
+     */
+    public String command(List<Order> orders, WorldState s) {
+        String no = PlanValidator.reject(orders, s, mem, List.of());
+        if (no != null) return no;
+        journal.log("MISION", "me pidieron " + orders);
+        stopAll();
+        decisions.command(orders);
+        return null;
     }
 
     public void setPaused(boolean paused) {

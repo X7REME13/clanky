@@ -224,4 +224,31 @@ class AgentScenarioTest {
         assertTrue(w.logged("Sin avanzar"));
         assertTrue(w.nowMs < 5 * MIN, "la traba se detecta a tiempo, no a los " + w.nowMs / 1000 + "s");
     }
+
+    @Test
+    void cumpleLoQueLePidenYDespuesSigueViaje() {
+        SimWorld w = new SimWorld();
+        w.run(10_000);
+        WorldState s = w.snapshot();
+        assertNotNull(w.agent.command(List.of(Order.of(Order.Type.MADERA)), s), "sin troncos cerca explica por que no");
+        s.nearLog = "oak_log";
+        assertNull(w.agent.command(List.of(Order.of(Order.Type.MADERA), Order.waitSeconds(5)), s));
+        w.run(1000);
+        assertEquals(Order.Type.MADERA, w.agent.currentOrder().type());
+        assertTrue(w.runUntil(() -> w.agent.currentOrder() != null && w.agent.currentOrder().isTravel(), MIN), "retoma el viaje");
+        assertTrue(w.questions.isEmpty());
+    }
+
+    @Test
+    void enPausaCumpleElPedidoYVuelveAEsperar() {
+        SimWorld w = new SimWorld();
+        w.run(1000);
+        w.agent.setPaused(true);
+        w.run(1000);
+        assertNull(w.agent.command(List.of(Order.of(Order.Type.CRAFTEAR)), w.snapshot()));
+        w.run(500);
+        assertEquals(Order.Type.CRAFTEAR, w.agent.currentOrder().type());
+        w.run(20_000);
+        assertEquals(Order.Type.ESPERAR, w.agent.currentOrder().type());
+    }
 }

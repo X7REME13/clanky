@@ -22,7 +22,7 @@ public class AiConfig {
     public String customSystemPrompt = "";
     public String triggerWord = "clanky";
     public String listenMode = "all"; // trigger | all | off
-    // Jugadores que pueden controlar al bot con atajos de chat (stop, vida, objetivos, casa...). Vacio = nadie.
+    // Jugadores que le pueden dar instrucciones por chat. Vacio = nadie; "*" = cualquiera del server.
     public List<String> chatControllers = new ArrayList<>();
     public boolean autoReact = true;
     public boolean sendToServerChat = true;
@@ -152,7 +152,7 @@ public class AiConfig {
         if (playerName == null || playerName.isBlank() || chatControllers == null) return false;
         String name = playerName.trim();
         for (String allowed : chatControllers) {
-            if (allowed != null && allowed.trim().equalsIgnoreCase(name)) return true;
+            if (allowed != null && (allowed.trim().equals("*") || allowed.trim().equalsIgnoreCase(name))) return true;
         }
         return false;
     }

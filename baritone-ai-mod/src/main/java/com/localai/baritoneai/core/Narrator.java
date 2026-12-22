@@ -137,9 +137,16 @@ public class Narrator implements AgentListener {
             case MARCAR_CAMA -> "toco esta cama para reaparecer aca";
             case REFUGIO -> "cavo un refugio y me tapo";
             case TUMBA -> "voy a buscar las cosas de mi tumba";
+            case ACOMPANAR -> "sigo a " + o.arg();
             case SUBIR -> "salgo a la superficie";
             case ESPERAR -> "";
         };
+    }
+
+    /** Respuesta a quien lo pidio, al terminar. */
+    public static String report(Order o, SkillResult r) {
+        if (r.isOk()) return "listo" + (r.reason().isBlank() || o.isTravel() ? "" : ", " + r.reason());
+        return o.isTravel() ? "no pude llegar" : "no pude " + infinitive(o.type()) + ": " + r.reason();
     }
 
     private static String infinitive(Order.Type t) {
@@ -154,6 +161,7 @@ public class Narrator implements AgentListener {
             case MARCAR_CAMA -> "usar la cama";
             case REFUGIO -> "armar el refugio";
             case TUMBA -> "recuperar la tumba";
+            case ACOMPANAR -> "seguirte";
             case SUBIR -> "salir a la superficie";
             default -> "hacer eso";
         };

@@ -1,5 +1,6 @@
 package com.localai.baritoneai.game;
 
+import com.localai.baritoneai.core.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -155,5 +156,16 @@ class ChatOrdersTest {
         assertNull(ChatOrders.parse("hola como andas"));
         assertNull(ChatOrders.parse("para que sirve esto"));
         assertNull(ChatOrders.parse("que onda con el server"));
+    }
+
+    @Test
+    void tareasConcretas() {
+        assertEquals(simple(ChatOrders.Kind.VENIR), ChatOrders.parse("vení!"));
+        assertEquals(simple(ChatOrders.Kind.ACOMPANAR), ChatOrders.parse("Seguime"));
+        assertEquals(simple(ChatOrders.Kind.SEGUIR), ChatOrders.parse("seguí"));
+        assertEquals(simple(ChatOrders.Kind.CAMPAMENTO), ChatOrders.parse("volvé al campamento"));
+        assertEquals(Order.Type.MADERA, ChatOrders.parse("talá").task());
+        assertEquals(Order.Type.DORMIR, ChatOrders.parse("dormí").task());
+        assertNull(ChatOrders.parse("tala todo el bosque"), "eso lo interpreta el modelo");
     }
 }

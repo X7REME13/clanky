@@ -50,4 +50,13 @@ class ChatControllersTest {
         assertNotNull(loadedNull.chatControllers);
         assertFalse(loadedNull.isChatController("Steve"));
     }
+
+    @Test
+    void asteriscoEsCualquieraPeroNoSinNombre() {
+        AiConfig cfg = new AiConfig();
+        cfg.chatControllers = new ArrayList<>(Arrays.asList("*"));
+        cfg.sanitize();
+        assertTrue(cfg.isChatController("Quien_Sea"));
+        assertFalse(cfg.isChatController(""));
+    }
 }

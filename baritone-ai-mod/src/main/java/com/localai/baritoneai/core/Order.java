@@ -17,6 +17,7 @@ public record Order(Type type, int x, int z, String arg) {
         MARCAR_CAMA("tocar la cama cercana para reaparecer ahi"),
         REFUGIO("cavar, taparse y esperar a que amanezca o pase el peligro"),
         TUMBA("recuperar las cosas de la tumba"),
+        ACOMPANAR("seguir de cerca al jugador con ese nombre"),
         SUBIR("salir a la superficie"),
         ESPERAR("quedarse quieto x segundos");
 

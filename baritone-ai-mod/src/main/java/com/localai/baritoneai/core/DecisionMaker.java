@@ -65,6 +65,12 @@ public class DecisionMaker {
         return situation;
     }
 
+    /** Ordenes de un jugador: ocupan el lugar del plan. */
+    public void command(List<Order> orders) {
+        reset();
+        accept(orders, "me lo pidieron");
+    }
+
     public boolean isThinking() {
         return pending != null;
     }
