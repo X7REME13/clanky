@@ -1,8 +1,6 @@
 # Configuración
 
-Todo está en `clanky_ai_config.json`. El bot lo relee solo en menos de 5 segundos, sin reiniciar. Al arrancar lo reescribe para agregar las opciones que falten. Si el archivo queda mal escrito mientras juega, sigue con la configuración anterior.
-
-> **Cuidado:** si el archivo está mal escrito al *arrancar*, lo reemplaza por los valores por defecto. Conviene editarlo con el bot prendido, o guardar una copia antes.
+Todo está en `clanky_ai_config.json`. El bot lo relee solo en menos de 5 segundos, sin reiniciar. Al arrancar lo reescribe para agregar las opciones que falten. Si el archivo queda mal escrito, no lo toca: sigue con la última copia buena (`clanky_ai_config.json.bak`) hasta que se corrija. Si no hay copia, arranca y se queda quieto.
 
 La columna *Por defecto* es el valor que usa si la opción no está en el archivo.
 
@@ -68,6 +66,7 @@ Están en la carpeta del proyecto. Conviene editarlos con el bot apagado, porque
 | Archivo | Qué guarda | ¿Va al repo? |
 |---|---|---|
 | `clanky_ai_config.json` | Esta configuración | Sí |
+| `clanky_ai_config.json.bak` | Última configuración que se pudo leer. La escribe el bot | No |
 | `clanky_state.json` | Destino pedido, pausa, zonas de muerte, rutas, última cama, tumba y cofres ya abiertos | No |
 | `clanky_story.json` | Recuerdos, lore, biomas conocidos y quiénes le pidieron cosas | No: nombra jugadores |
 | `clanky_decisions.log` | Qué hizo y por qué | Sí, cuando alguien lo sube para revisarlo |
