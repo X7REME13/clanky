@@ -26,6 +26,7 @@ public final class StateFile {
                 Memory.Persistent p = GSON.fromJson(Files.readString(path, StandardCharsets.UTF_8), Memory.Persistent.class);
                 if (p != null) {
                     if (p.dangers == null) p.dangers = new java.util.ArrayList<>();
+                    if (p.chests == null) p.chests = new java.util.ArrayList<>();
                     if (p.routes == null) p.routes = new java.util.LinkedHashMap<>();
                     if (p.checkpointX == null || p.checkpointZ == null) p.checkpointX = p.checkpointZ = null;
                     if (p.targetX == null || p.targetZ == null) p.targetX = p.targetZ = null;

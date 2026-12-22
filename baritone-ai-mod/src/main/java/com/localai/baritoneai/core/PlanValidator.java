@@ -23,11 +23,11 @@ public final class PlanValidator {
 
     private static String nearCamp(Order o, WorldState s, Memory m) {
         boolean digs = switch (o.type()) {
-            case MADERA, PIEDRA, MINAR, REFUGIO -> true;
+            case MADERA, PIEDRA, MINAR, REFUGIO, COFRE -> true;
             default -> false;
         };
         return digs && s.distTo(m.targetX(), m.targetZ()) < Travel.CAMP_NO_BREAK
-                ? "cerca del campamento no se rompe nada" : null;
+                ? "cerca del campamento no se rompe ni se saca nada" : null;
     }
 
     private static String reject(Order o, WorldState s, Memory m, boolean first) {
@@ -57,6 +57,21 @@ public final class PlanValidator {
             }
             case TUMBA -> {
                 if (m.saved.grave == null) return "no hay ninguna tumba registrada";
+            }
+            case ACOMPANAR -> {
+                if (first && !s.players.contains(o.arg())) return "no veo a ese jugador";
+            }
+            case COCINAR -> {
+                if (first && s.rawFood == 0) return "no tengo comida cruda";
+                if (first && !s.canFurnace) return "no tengo horno ni 8 piedras y una mesa para hacerlo";
+                if (first && !s.fuel) return "no tengo nada para quemar";
+            }
+            case BARCO -> {
+                if (first && s.waterAhead == null) return "no hay un gran cuerpo de agua adelante";
+                if (first && !s.canBoat) return "no tengo barco ni madera para hacerlo";
+            }
+            case COFRE -> {
+                if (first && s.chest == null) return "no hay ningun cofre seguro a la vista";
             }
             case MADERA -> {
                 if (first && s.nearLog == null) return "no hay troncos cerca";

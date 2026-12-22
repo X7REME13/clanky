@@ -73,6 +73,7 @@ Etiquetas útiles de `clanky_decisions.log`:
 | `[CONSULTA]` / `[DECISION]` | Por qué las reglas no alcanzaron y qué decidió el modelo |
 | `[REFLEJO]` | Reacción de seguridad (creeper, arqueros, comer, ahogo) |
 | `[TRABA]` / `[VIAJE]` / `[PAUSA]` | Desvíos, rodeos y frenadas del viaje |
+| `[COFRE_TRAMPA]` / `[TUNEL]` | Cofre que evitó / por qué dejó de cavar de noche |
 | `[VIDA_RESUMEN]` | Al morir: duración, metros ganados, ruta y causa |
 | `[ESTADO]` | Foto cada 30 s |
 
@@ -94,6 +95,11 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 | `chatControllers` | Jugadores que le pueden dar órdenes por chat (vacío = nadie) |
 | `customSystemPrompt`, `persona` | Personalidad en el chat |
 | `listenMode` | `all` / `trigger` / `off` (a quién le conversa) |
+| `narrate`, `narrateSeconds` | Cuenta en el chat lo que hace, con esa separación mínima |
+| `commentSeconds` | Cada cuánto comenta algo por su cuenta, en promedio (0 = nunca; solo si hay jugadores conectados) |
+| `openChests` | Abre cofres normales que ve por el camino. Nunca los trampa, ni los que tienen mecanismos al lado, ni los que están a menos de 64 m del campamento |
+| `waitOutRain` | Con lluvia o tormenta se refugia y avanza cavando, en vez de caminar |
+| `tunnelAtNight` | En el refugio, avanza cavando un túnel tapado hacia el destino |
 | `autonomousLife` | `false` lo deja quieto |
 | `temperature`, `maxTokens`, `timeoutSeconds`, `topP`, `topK` | Parámetros del LLM |
 
@@ -105,7 +111,18 @@ La carpeta de datos se puede cambiar con `-Dclanky.dir=/otra/carpeta`.
 
 **En la ventana de Clanky:** `/ai status`, `/ai stop`, `/ai resume`, `/ai goto <x> <z>`.
 
-**Por el chat del server** (solo `chatControllers`): `clanky ve a <x> <z>`, `clanky para`, `clanky segui`, `clanky estado`, `clanky tumba`.
+**Por el chat del server** (solo jugadores de `chatControllers`; `"*"` = cualquiera). Siempre nombrándolo:
+
+| Decir `clanky ...` | Qué hace |
+|---|---|
+| `ve a <x> <z>` · `volve al campamento` | Cambia el destino / vuelve al de la config |
+| `veni` · `seguime` | Va hasta vos / te sigue hasta 15 min (te tiene que ver) |
+| `para` · `segui` · `estado` | Se queda quieto / sigue con lo suyo / cuenta cómo está |
+| `tala` · `pica piedra` · `caza` · `cocina` · `craftea` · `abri el cofre` | Hace esa tarea |
+| `dormi` · `refugiate` · `usa el barco` · `subi` · `tumba` | Hace esa tarea |
+| Cualquier otra cosa, con tus palabras | El modelo la traduce a hasta 3 tareas; si era charla, contesta |
+
+Avisa si no puede y por qué, y también cuando termina. La seguridad (creepers, lava, hambre) siempre va primero.
 
 ## 7. Compilar y desplegar el mod
 

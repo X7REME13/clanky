@@ -8,6 +8,9 @@ import com.localai.baritoneai.core.Animal;
 import com.localai.baritoneai.core.Pos;
 import com.localai.baritoneai.core.Threat;
 import com.localai.baritoneai.core.WorldState;
+import com.localai.baritoneai.game.skills.BoatSkill;
+import com.localai.baritoneai.game.skills.Cooker;
+import com.localai.baritoneai.game.skills.SkillLogic;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.client.network.ClientPlayerEntity;
@@ -25,6 +28,7 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -40,6 +44,13 @@ public class WorldReader {
     private final GameContext ctx;
     private long lastCraftMs;
     private boolean craftable;
+    private int rawFood;
+    private boolean canFurnace;
+    private boolean canBoat;
+    private Pos waterAhead;
+    private final ChestLook chests;
+    private long lastChestMs;
+    private Pos chest;
     private long lastBedMs;
     private long lastResourceMs;
     private Pos bed;
@@ -48,10 +59,13 @@ public class WorldReader {
 
     public WorldReader(GameContext ctx) {
         this.ctx = ctx;
+        this.chests = new ChestLook(ctx);
     }
 
     public void reset() {
         lastBedMs = 0;
+        lastChestMs = 0;
+        chest = null;
         lastResourceMs = 0;
         bed = null;
         nearLog = null;
@@ -74,13 +88,29 @@ public class WorldReader {
         s.shield = p.getOffHandStack().isOf(Items.SHIELD);
         s.armor = p.getArmor();
         s.blocks = PlayerTools.countBlocks(p);
+        s.freeSlots = PlayerTools.freeSlots(p);
         s.logs = SurvivalCrafter.countLogs(p);
         s.bedItem = WorldInteractor.hasBedItem(p);
         if (s.nowMs - lastCraftMs >= 1000L) {
             lastCraftMs = s.nowMs;
             craftable = SurvivalCrafter.hasPendingCraft(p);
+            rawFood = Cooker.countRaw(p, w);
+            canFurnace = rawFood > 0 && Cooker.canGetFurnace(p, w);
+            canBoat = BoatSkill.boatSlot(p) >= 0 || SurvivalCrafter.canCraft(p, "boat");
+            waterAhead = p.hasVehicle() || w.getRegistryKey() != World.OVERWORLD ? null
+                    : WaterScout.find(p, w, ctx.memory.targetX(), ctx.memory.targetZ());
         }
         s.craftable = craftable;
+        s.rawFood = rawFood;
+        s.canFurnace = canFurnace;
+        s.fuel = Cooker.hasFuel(p);
+        s.canBoat = canBoat;
+        s.waterAhead = waterAhead;
+        s.wood = SkillLogic.woodUnits(SurvivalCrafter.countLogs(p), SurvivalCrafter.countPlanks(p));
+        s.riding = p.hasVehicle();
+        s.thunder = w.isThundering();
+        // En el desierto y la nieve no llueve: ahi los mobs se queman igual
+        s.rain = w.isRaining() && w.getBiome(p.getBlockPos()).value().getPrecipitation(p.getBlockPos()) == Biome.Precipitation.RAIN;
         s.timeOfDay = Math.floorMod(w.getTimeOfDay(), 24000L);
         s.canSleep = w.getDimension().bedWorks() && NightRest.canSleepNow(s.timeOfDay, w.isRaining(), w.isThundering());
         s.overworld = w.getRegistryKey() == World.OVERWORLD;
@@ -88,6 +118,8 @@ public class WorldReader {
         s.inLava = p.isInLava();
         s.lowAir = p.isSubmergedInWater() && p.getAir() < p.getMaxAir() * 0.5f;
         s.sleeping = p.isSleeping();
+        s.players = w.getPlayers().stream().filter(o -> o != p)
+                .map(o -> o.getGameProfile().getName().toLowerCase(java.util.Locale.ROOT)).toList();
         readEntities(s, p, w);
         readBlocks(s, p, w);
         return s;
@@ -138,6 +170,11 @@ public class WorldReader {
             BlockPos b = ctx.interactor.findNearestBed(ctx.client, ctx::isDanger);
             bed = b == null ? null : new Pos(b.getX(), b.getY(), b.getZ());
         }
+        if (s.nowMs - lastChestMs >= 1000L) {
+            lastChestMs = s.nowMs;
+            chest = ctx.openChests && s.overworld ? chests.find(p, w) : null;
+        }
+        s.chest = chest != null && ctx.memory.saved.chests.contains(chest) ? null : chest;
         if (s.nowMs - lastResourceMs >= 5000L) {
             lastResourceMs = s.nowMs;
             nearLog = findLog(w, p.getBlockPos());
