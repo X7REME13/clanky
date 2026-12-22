@@ -92,7 +92,7 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 | Campo | Uso |
 |---|---|
 | `targetX`, `targetZ`, `arrivalRadius` | Destino y a cuántos bloques se considera que llegó |
-| `chatControllers` | Jugadores que le pueden dar órdenes por chat (vacío = nadie) |
+| `chatControllers` | Jugadores que le pueden dar órdenes por chat (vacío = nadie; `"*"` = cualquiera, como está ahora) |
 | `customSystemPrompt`, `persona` | Personalidad en el chat |
 | `listenMode` | `all` / `trigger` / `off` (a quién le conversa) |
 | `narrate`, `narrateSeconds` | Cuenta en el chat lo que hace, con esa separación mínima |
