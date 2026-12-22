@@ -1,7 +1,6 @@
 package com.localai.baritoneai;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.entity.Entity;
 import net.minecraft.item.Item;
@@ -9,13 +8,10 @@ import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.Vec3i;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,10 +39,6 @@ public class BaritoneBridge {
     private Method getPathingBehavior;
     private Method isPathing;
     private Method cancelEverything;
-    private Method getBuilderProcess;
-    private Method builderIsActive;
-    private Method builderBuild;
-    private Class<?> schematicClass;
     private Method getCustomGoalProcess;
     private Method setGoalAndPath;
     private Constructor<?> goalNearCtor;
@@ -76,15 +68,6 @@ public class BaritoneBridge {
             isPathing = pathingClass.getMethod("isPathing");
             cancelEverything = pathingClass.getMethod("cancelEverything");
 
-            try {
-                getBuilderProcess = baritoneClass.getMethod("getBuilderProcess");
-                schematicClass = Class.forName("baritone.api.schematic.ISchematic");
-                Class<?> builderClass = Class.forName("baritone.api.process.IBuilderProcess");
-                builderIsActive = builderClass.getMethod("isActive");
-                builderBuild = builderClass.getMethod("build", String.class, schematicClass, Vec3i.class);
-            } catch (Throwable t) {
-                ClankyLog.warn("BARITONE", "BuilderProcess no disponible (no se puede construir la casa)", t);
-            }
 
             try {
                 getCustomGoalProcess = baritoneClass.getMethod("getCustomGoalProcess");
@@ -178,6 +161,36 @@ public class BaritoneBridge {
         } catch (Throwable t) {
             ClankyLog.err("[BaritoneAI] Error iniciando GoalNear: " + t.getMessage());
         }
+        return executeSafe("goto " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
+    }
+
+    private String lastModes = "";
+
+    /** Que puede hacer Baritone con esta habilidad. Solo manda los comandos si algo cambio. */
+    public void setModes(boolean breakBlocks, boolean placeBlocks, boolean sprint) {
+        String modes = breakBlocks + "/" + placeBlocks + "/" + sprint;
+        if (modes.equals(lastModes)) return;
+        try {
+            Object baritone = getPrimary();
+            if (baritone == null) return;
+            Object cmdMgr = getCommandManager.invoke(baritone);
+            if (cmdMgr == null) return;
+            executeCommand.invoke(cmdMgr, "set allowBreak " + breakBlocks);
+            executeCommand.invoke(cmdMgr, "set allowPlace " + placeBlocks);
+            executeCommand.invoke(cmdMgr, "set allowSprint " + sprint);
+            lastModes = modes;
+            ClankyLog.info("BARITONE", "modo romper/poner/correr = " + modes);
+        } catch (Throwable t) {
+            ClankyLog.warnRateLimited("baritone-modes", 60000L, "BARITONE", "No pude cambiar el modo", t);
+        }
+    }
+
+    public boolean gotoXZ(int x, int z) {
+        return executeSafe("goto " + x + " " + z);
+    }
+
+    /** Parado exactamente en ese bloque (los pies). */
+    public boolean gotoExact(BlockPos pos) {
         return executeSafe("goto " + pos.getX() + " " + pos.getY() + " " + pos.getZ());
     }
 
@@ -360,7 +373,7 @@ public class BaritoneBridge {
             executeCommand.invoke(cmdMgr, "set buildIgnoreExisting false");
             executeCommand.invoke(cmdMgr, "set avoidance true");
             executeCommand.invoke(cmdMgr, "set allowSprint true");
-            executeCommand.invoke(cmdMgr, "set allowParkour true");
+            executeCommand.invoke(cmdMgr, "set allowParkour false");
             executeCommand.invoke(cmdMgr, "set freeLook false");
             executeCommand.invoke(cmdMgr, "set remainWithExistingLookDirection false");
             executeCommand.invoke(cmdMgr, "set smoothLook true");
@@ -446,144 +459,5 @@ public class BaritoneBridge {
             ClankyLog.err("[BaritoneAI] Error ejecutando '" + cmd + "': " + t.getMessage());
             return false;
         }
-    }
-
-    public boolean isBuilding() {
-        try {
-            Object baritone = getPrimary();
-            if (baritone == null || getBuilderProcess == null || builderIsActive == null) return false;
-            Object builder = getBuilderProcess.invoke(baritone);
-            if (builder == null) return false;
-            return Boolean.TRUE.equals(builderIsActive.invoke(builder));
-        } catch (Throwable t) {
-            ClankyLog.warnRateLimited("baritone-isBuilding", 60000L, "BARITONE", "isBuilding fallo", t);
-            return false;
-        }
-    }
-
-    @SuppressWarnings("unchecked")
-    public boolean startHouseBuild(BlockPos origin, BlockState fallbackWall, BlockState fallbackBase) {
-        if (origin == null) return false;
-        try {
-            Object baritone = getPrimary();
-            if (baritone == null || getBuilderProcess == null || builderBuild == null || schematicClass == null) {
-                return false;
-            }
-            Object builder = getBuilderProcess.invoke(baritone);
-            if (builder == null) return false;
-
-            BlockState safeWall = (fallbackWall != null) ? fallbackWall : Blocks.OAK_PLANKS.getDefaultState();
-            BlockState safeBase = (fallbackBase != null) ? fallbackBase : Blocks.COBBLESTONE.getDefaultState();
-
-            Object schematicProxy = Proxy.newProxyInstance(
-                    schematicClass.getClassLoader(),
-                    new Class<?>[]{schematicClass},
-                    (proxy, method, args) -> {
-                        String mName = method.getName();
-                        switch (mName) {
-                            case "widthX":
-                                return HouseBuilder.WIDTH;
-                            case "heightY":
-                                return HouseBuilder.HEIGHT;
-                            case "lengthZ":
-                                return HouseBuilder.LENGTH;
-                            case "inSchematic": {
-                                int x = (Integer) args[0];
-                                int y = (Integer) args[1];
-                                int z = (Integer) args[2];
-                                return x >= 0 && x < HouseBuilder.WIDTH
-                                        && y >= 0 && y < HouseBuilder.HEIGHT
-                                        && z >= 0 && z < HouseBuilder.LENGTH;
-                            }
-                            case "size": {
-                                Direction.Axis axis = (Direction.Axis) args[0];
-                                if (axis == Direction.Axis.X) return HouseBuilder.WIDTH;
-                                if (axis == Direction.Axis.Y) return HouseBuilder.HEIGHT;
-                                return HouseBuilder.LENGTH;
-                            }
-                            case "desiredState": {
-                                int x = (Integer) args[0];
-                                int y = (Integer) args[1];
-                                int z = (Integer) args[2];
-                                BlockState current = (BlockState) args[3];
-                                List<BlockState> approxPlaceable = (List<BlockState>) args[4];
-                                return computeHouseDesiredState(x, y, z, current, approxPlaceable, safeWall, safeBase);
-                            }
-                            case "reset":
-                                return null;
-                            case "equals":
-                                return args != null && args.length > 0 && proxy == args[0];
-                            case "hashCode":
-                                return System.identityHashCode(proxy);
-                            case "toString":
-                                return "ClankyHouseSchematic";
-                            default:
-                                return null;
-                        }
-                    }
-            );
-
-            builderBuild.invoke(builder, "clanky_house", schematicProxy, origin);
-            ClankyLog.out("[BaritoneAI] BuilderProcess iniciado para clanky_house en " + origin.toShortString());
-            return true;
-        } catch (Throwable t) {
-            ClankyLog.err("[BaritoneAI] Error iniciando BuilderProcess para casa: " + t.getMessage());
-            return false;
-        }
-    }
-
-    private BlockState computeHouseDesiredState(int x, int y, int z, BlockState current,
-                                                List<BlockState> approxPlaceable,
-                                                BlockState fallbackWall, BlockState fallbackBase) {
-        // Puerta frontal abierta (1x2)
-        if (x == 2 && z == 0 && (y == 0 || y == 1)) {
-            return Blocks.AIR.getDefaultState();
-        }
-        // Interior hueco (preservando muebles/antorchas/camas utiles)
-        if (x >= 1 && x <= 3 && z >= 1 && z <= 3 && y >= 0 && y <= 2) {
-            if (current == null || current.isAir()) {
-                return Blocks.AIR.getDefaultState();
-            }
-            if (isPreserveInteriorBlock(current)) {
-                return current;
-            }
-            return Blocks.AIR.getDefaultState();
-        }
-        // Paredes y techo solidos
-        if (current != null && HouseBuilder.isValidHouseBlock(current)) {
-            return current;
-        }
-        if (approxPlaceable != null && !approxPlaceable.isEmpty()) {
-            boolean preferStone = (y == 0);
-            BlockState picked = pickHouseMaterial(approxPlaceable, preferStone);
-            if (picked != null) return picked;
-            picked = pickHouseMaterial(approxPlaceable, !preferStone);
-            if (picked != null) return picked;
-        }
-        return (y == 0) ? fallbackBase : fallbackWall;
-    }
-
-    private BlockState pickHouseMaterial(List<BlockState> list, boolean preferStone) {
-        for (BlockState st : list) {
-            if (st == null) continue;
-            String p = Registries.BLOCK.getId(st.getBlock()).getPath();
-            if (preferStone) {
-                if (p.equals("cobblestone") || p.equals("cobbled_deepslate") || p.equals("stone_bricks")) {
-                    return st;
-                }
-            } else {
-                if (p.endsWith("_planks")) {
-                    return st;
-                }
-            }
-        }
-        return null;
-    }
-
-    private boolean isPreserveInteriorBlock(BlockState current) {
-        String p = Registries.BLOCK.getId(current.getBlock()).getPath();
-        return p.equals("crafting_table") || p.equals("furnace") || p.equals("chest")
-                || p.equals("barrel") || p.equals("torch") || p.equals("wall_torch")
-                || p.equals("lantern") || p.equals("soul_lantern") || p.endsWith("_bed");
     }
 }

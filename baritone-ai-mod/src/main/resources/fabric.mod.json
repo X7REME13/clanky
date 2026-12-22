@@ -9,7 +9,7 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.localai.baritoneai.BaritoneAiClient"
+      "com.localai.baritoneai.game.ClankyClient"
     ]
   },
   "mixins": [

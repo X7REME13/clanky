@@ -23,6 +23,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.world.World;
 
 import java.util.function.Predicate;
 
@@ -327,114 +328,73 @@ public class SurvivalCrafter {
         }
     }
 
+    /** true si el crafter puede terminar alguna herramienta, escudo, armadura o cama con lo que hay. */
+    public static boolean hasPendingCraft(ClientPlayerEntity player) {
+        if (player == null || player.getWorld() == null) return false;
+        return CraftPlan.next(readInventory(player, player.getWorld()), false) != null;
+    }
+
+    /** Cierra la mesa, devuelve lo que quedo en la grilla y olvida el crafteo en curso. */
+    public void abort(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
+        if (player != null && client.interactionManager != null) {
+            if (player.currentScreenHandler instanceof CraftingScreenHandler) {
+                player.closeHandledScreen();
+            } else if (state == State.WAIT_2X2_OUT) {
+                clearGridSlots(client, player, player.playerScreenHandler, 1, 4);
+            }
+        }
+        reset();
+    }
+
+    private static CraftPlan.Inv readInventory(ClientPlayerEntity player, World world) {
+        boolean table = countItem(player, Items.CRAFTING_TABLE) > 0
+                || findNearbyCraftingTableInRange(world, player, 9.0) != null;
+        return new CraftPlan.Inv(getBestPickaxeTier(player), getBestSwordTier(player), getBestAxeTier(player),
+                countLogs(player), countPlanks(player), countMatching(player, SurvivalCrafter::isStickStack),
+                countStoneToolMaterial(player), countIronIngots(player), countWool(player, mostCommonWool(player)),
+                hasBed(player), countItem(player, Items.SHIELD) > 0,
+                hasAnyArmorInSlot(player, 3), hasAnyArmorInSlot(player, 2),
+                hasAnyArmorInSlot(player, 1), hasAnyArmorInSlot(player, 0),
+                countItem(player, Items.FURNACE) > 0, table, countEmptyMainSlots(player));
+    }
+
     private void tryStartNextCraft(MinecraftClient client, ClientPlayerEntity player, ClientWorld world,
                                    BaritoneBridge baritone, AiConfig config, long now) {
-        int bestPick = getBestPickaxeTier(player);
-        int bestSword = getBestSwordTier(player);
-        int bestAxe = getBestAxeTier(player);
+        CraftPlan.Step step = CraftPlan.next(readInventory(player, world), true);
 
-        int logs = countLogs(player);
-        int planks = countPlanks(player);
-        int sticks = countMatching(player, SurvivalCrafter::isStickStack);
-        int stoneMats = countStoneToolMaterial(player);
-        int ironIngots = countIronIngots(player);
-        int readyHouseBlocks = HouseBuilder.countReadyBuildingBlocks(player);
-
-        boolean needIronPick = bestPick < 2 && ironIngots >= 3;
-        boolean needStonePick = bestPick < 1 && !needIronPick && stoneMats >= 3;
-        boolean needWoodPick = bestPick < 0 && !needStonePick && !needIronPick;
-        boolean needIronSword = bestSword < 2 && ironIngots >= 2 && bestPick >= 2;
-        boolean needStoneSword = bestSword < 1 && !needIronSword && stoneMats >= 2 && bestPick >= 1;
-        boolean needWoodSword = bestSword < 0 && !needStoneSword && !needIronSword && bestPick >= 0;
-        boolean needIronAxe = bestAxe < 2 && ironIngots >= 3 && bestPick >= 2;
-        boolean needStoneAxe = bestAxe < 1 && !needIronAxe && stoneMats >= 3 && bestPick >= 1;
-        boolean needWoodAxe = bestAxe < 0 && !needStoneAxe && !needIronAxe && bestPick >= 0;
-
-        boolean needAnyTool = needIronPick || needStonePick || needWoodPick
-                || needIronSword || needStoneSword || needWoodSword
-                || needIronAxe || needStoneAxe || needWoodAxe;
-
-        boolean needHousePlanks = (config != null && !config.hasHome && config.wantsHouseGoal())
-                && logs > 0
-                && readyHouseBlocks < (HouseBuilder.TOTAL_SOLID_BLOCKS + 8);
-
-        boolean needFurnace = bestPick >= 1 && stoneMats >= 11 && countItem(player, Items.FURNACE) == 0;
-        boolean needShield = ironIngots >= 1 && planks >= 6 && countItem(player, Items.SHIELD) == 0;
-        boolean needIronHelm = ironIngots >= 5 && !hasAnyArmorInSlot(player, 3);
-        boolean needIronChest = ironIngots >= 8 && !hasAnyArmorInSlot(player, 2);
-        boolean needIronLegs = ironIngots >= 7 && !hasAnyArmorInSlot(player, 1);
-        boolean needIronBoots = ironIngots >= 4 && !hasAnyArmorInSlot(player, 0);
-        boolean needBed = planks >= 3 && countWool(player) >= 3 && !hasBed(player);
-        boolean needExtraCraft = needFurnace || needShield || needIronChest || needIronLegs || needIronHelm || needIronBoots || needBed;
-        if (!needAnyTool && !needHousePlanks && !needExtraCraft) return;
-
-        // 1. Logs -> Planks (2x2 directo, en lote controlado)
-        if (logs > 0 && ((needAnyTool && planks < 12) || (!needAnyTool && needHousePlanks))) {
-            int emptySlots = countEmptyMainSlots(player);
-            if (emptySlots > 0 || hasPartialPlanksStack(player)) {
-                int desiredLogs;
-                if (needAnyTool && planks < 12) {
-                    desiredLogs = Math.max(1, Math.min(4, (12 - planks + 3) / 4));
-                } else {
-                    int missingBlocks = Math.max(4, (HouseBuilder.TOTAL_SOLID_BLOCKS + 8) - readyHouseBlocks);
-                    desiredLogs = Math.max(1, Math.min(8, (missingBlocks + 3) / 4));
-                }
-                if (emptySlots == 0) {
-                    desiredLogs = 1;
-                }
-                if (start2x2BatchSingleSlot(client, player, "planks", 9, 44,
-                        SurvivalCrafter::isLogStack, 1, desiredLogs, now)) {
-                    return;
-                }
-            }
+        if (step == null) {
+            return;
         }
 
-        if (!needAnyTool && !needExtraCraft) return;
-
-        // 2. Planks -> Sticks (2x2 directo)
-        if (sticks < 4 && planks >= 2) {
-            if (start2x2Direct(client, player, "stick", 9, 44,
-                    SurvivalCrafter::isPlanksStack, new int[]{1, 3}, null, null, now)) {
+        switch (step.kind()) {
+            case PLANKS -> {
+                start2x2BatchSingleSlot(client, player, "planks", 9, 44,
+                        SurvivalCrafter::isLogStack, 1, step.logs(), now);
                 return;
             }
-        }
-
-        // Verificar si tenemos materiales suficientes para algun craft 3x3
-        String target3x3 = null;
-        if (needIronPick && ironIngots >= 3 && sticks >= 2) target3x3 = "iron_pickaxe";
-        else if (needStonePick && stoneMats >= 3 && sticks >= 2) target3x3 = "stone_pickaxe";
-        else if (needWoodPick && planks >= 3 && sticks >= 2) target3x3 = "wooden_pickaxe";
-        else if (needIronSword && ironIngots >= 2 && sticks >= 1) target3x3 = "iron_sword";
-        else if (needStoneSword && stoneMats >= 2 && sticks >= 1) target3x3 = "stone_sword";
-        else if (needWoodSword && planks >= 2 && sticks >= 1) target3x3 = "wooden_sword";
-        else if (needIronAxe && ironIngots >= 3 && sticks >= 2) target3x3 = "iron_axe";
-        else if (needStoneAxe && stoneMats >= 3 && sticks >= 2) target3x3 = "stone_axe";
-        else if (needWoodAxe && planks >= 3 && sticks >= 2) target3x3 = "wooden_axe";
-
-        if (target3x3 == null && needShield) target3x3 = "shield";
-        if (target3x3 == null && needIronChest) target3x3 = "iron_chestplate";
-        if (target3x3 == null && needIronLegs) target3x3 = "iron_leggings";
-        if (target3x3 == null && needIronHelm) target3x3 = "iron_helmet";
-        if (target3x3 == null && needIronBoots) target3x3 = "iron_boots";
-        if (target3x3 == null && needBed) target3x3 = "bed";
-        if (target3x3 == null && needFurnace) target3x3 = "furnace";
-        if (target3x3 == null) return;
-
-        BlockPos nearbyTable = findReachableCraftingTable(world, player);
-
-        // 3. Craftear mesa 3x3 en 2x2 si no hay una alcanzable ni en inventario
-        if (nearbyTable == null && countItem(player, Items.CRAFTING_TABLE) == 0) {
-            if (planks >= 4) {
+            case STICKS -> {
+                start2x2Direct(client, player, "stick", 9, 44,
+                        SurvivalCrafter::isPlanksStack, new int[]{1, 3}, null, null, now);
+                return;
+            }
+            case TABLE -> {
                 start2x2Direct(client, player, "crafting_table", 9, 44,
                         SurvivalCrafter::isPlanksStack, new int[]{1, 2, 3, 4}, null, null, now);
-            } else {
-                BlockPos slightlyFarTable = findNearbyCraftingTableInRange(world, player, 9.0);
-                if (slightlyFarTable != null) {
-                    baritone.gotoNear(slightlyFarTable, 2);
-                    nextAllowedCraftMs = now + 3500L;
-                }
+                return;
             }
-            return;
+            case TARGET -> { }
+        }
+
+        String target3x3 = step.target();
+        BlockPos nearbyTable = findReachableCraftingTable(world, player);
+        if (nearbyTable == null) {
+            BlockPos slightlyFarTable = findNearbyCraftingTableInRange(world, player, 9.0);
+            if (slightlyFarTable != null) {
+                baritone.gotoNear(slightlyFarTable, 2);
+                nextAllowedCraftMs = now + 3500L;
+                return;
+            }
         }
 
         // 4. Apoyar mesa de crafteo en piso seco (incluyendo sobre pasto/flores reemplazables)
@@ -604,7 +564,7 @@ public class SurvivalCrafter {
             case "iron_boots" ->
                     placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{4, 6, 7, 9});
             case "bed" ->
-                    placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isWoolStack, new int[]{1, 2, 3})
+                    placeItemsIntoGrid(client, player, sh, 10, 45, sameItem(mostCommonWool(player)), new int[]{1, 2, 3})
                             && placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isPlanksStack, new int[]{4, 5, 6});
             default -> false;
         };
@@ -615,16 +575,30 @@ public class SurvivalCrafter {
         return Registries.ITEM.getId(st.getItem()).getPath().endsWith("_wool");
     }
 
-    private int countWool(ClientPlayerEntity p) {
-        int total = 0;
-        for (int i = 0; i < 36; i++) {
-            ItemStack st = p.getInventory().main.get(i);
-            if (isWoolStack(st)) total += st.getCount();
-        }
-        return total;
+    private static Predicate<ItemStack> sameItem(Item item) {
+        return st -> !st.isEmpty() && st.getItem() == item;
     }
 
-    private boolean hasBed(ClientPlayerEntity p) {
+    private static Item mostCommonWool(ClientPlayerEntity p) {
+        Item best = Items.WHITE_WOOL;
+        int bestCount = 0;
+        for (int i = 0; i < 36; i++) {
+            ItemStack st = p.getInventory().main.get(i);
+            if (!isWoolStack(st)) continue;
+            int count = countWool(p, st.getItem());
+            if (count > bestCount) {
+                bestCount = count;
+                best = st.getItem();
+            }
+        }
+        return best;
+    }
+
+    private static int countWool(ClientPlayerEntity p, Item wool) {
+        return countItem(p, wool);
+    }
+
+    private static boolean hasBed(ClientPlayerEntity p) {
         for (int i = 0; i < 36; i++) {
             ItemStack st = p.getInventory().main.get(i);
             if (!st.isEmpty() && Registries.ITEM.getId(st.getItem()).getPath().endsWith("_bed")) return true;
@@ -632,7 +606,7 @@ public class SurvivalCrafter {
         return false;
     }
 
-    private boolean hasAnyArmorInSlot(ClientPlayerEntity p, int armorSlot) {
+    private static boolean hasAnyArmorInSlot(ClientPlayerEntity p, int armorSlot) {
         if (!p.getInventory().armor.get(armorSlot).isEmpty()) return true;
         return false;
     }
@@ -741,7 +715,7 @@ public class SurvivalCrafter {
         }
     }
 
-    private int countMatching(ClientPlayerEntity p, Predicate<ItemStack> matcher) {
+    private static int countMatching(ClientPlayerEntity p, Predicate<ItemStack> matcher) {
         int total = 0;
         for (int i = 0; i < 36; i++) {
             ItemStack st = p.getInventory().main.get(i);
@@ -750,7 +724,7 @@ public class SurvivalCrafter {
         return total;
     }
 
-    private int countItem(ClientPlayerEntity p, Item item) {
+    private static int countItem(ClientPlayerEntity p, Item item) {
         int total = 0;
         for (int i = 0; i < 36; i++) {
             ItemStack st = p.getInventory().main.get(i);
@@ -767,7 +741,7 @@ public class SurvivalCrafter {
         return -1;
     }
 
-    private int countEmptyMainSlots(ClientPlayerEntity p) {
+    private static int countEmptyMainSlots(ClientPlayerEntity p) {
         int empty = 0;
         for (int i = 0; i < 36; i++) {
             if (p.getInventory().main.get(i).isEmpty()) empty++;
@@ -792,11 +766,11 @@ public class SurvivalCrafter {
         player.setSneaking(false);
     }
 
-    private BlockPos findReachableCraftingTable(ClientWorld w, ClientPlayerEntity player) {
+    private BlockPos findReachableCraftingTable(World w, ClientPlayerEntity player) {
         return findNearbyCraftingTableInRange(w, player, 4.2);
     }
 
-    private BlockPos findNearbyCraftingTableInRange(ClientWorld w, ClientPlayerEntity player, double maxReach) {
+    private static BlockPos findNearbyCraftingTableInRange(World w, ClientPlayerEntity player, double maxReach) {
         BlockPos center = player.getBlockPos();
         Vec3d eye = player.getEyePos();
         int r = (int) Math.ceil(maxReach);

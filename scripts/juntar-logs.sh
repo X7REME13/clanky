@@ -22,7 +22,7 @@ Arma /tmp/clanky-logs-FECHA.tar.gz con:
   - minecraft-latest.log y el log anterior (logs del juego con todo lo del mod: [Clanky] ...)
   - el ultimo crash report, si hay
   - las ultimas N lineas (default $LINEAS) de clanky_decisions.log y del log de llama-server
-  - config, memoria, RL y tumbas; version del jar instalado y commit actual
+  - config, estado (y memoria/RL/tumbas de la v1, si quedan); version del jar instalado y commit actual
   - estado de la PC: RAM, swap, VRAM y modelo cargado en llama-server
 La contrasena de .clanky_auth y los argumentos de /login y /register se tapan con ***.
 Variables opcionales: INSTANCE_DIR, LLAMA_LOG, LLM_URL.
@@ -59,7 +59,7 @@ if [[ -n "$CRASH" ]]; then
 fi
 copiar_cola "$PROJECT_DIR/clanky_decisions.log" "clanky_decisions.log"
 copiar_cola "$LLAMA_LOG" "llama-server.log"
-for f in clanky_ai_config.json clanky_memory.json clanky_rl.json clanky_graves.json; do
+for f in clanky_ai_config.json clanky_state.json clanky_memory.json clanky_rl.json clanky_graves.json; do
     [[ -f "$PROJECT_DIR/$f" ]] && cp "$PROJECT_DIR/$f" "$OUT_DIR/" && echo "  + $f"
 done
 
