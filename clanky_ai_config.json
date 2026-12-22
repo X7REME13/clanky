@@ -17,6 +17,7 @@
   "commentSeconds": 240,
   "openChests": true,
   "tunnelAtNight": true,
+  "waitOutRain": true,
   "targetX": 0,
   "targetZ": 3000,
   "arrivalRadius": 24,

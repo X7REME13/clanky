@@ -5,6 +5,7 @@ import com.localai.baritoneai.SurvivalCrafter;
 import com.localai.baritoneai.core.Order;
 import com.localai.baritoneai.core.SkillResult;
 import com.localai.baritoneai.core.WorldState;
+import com.localai.baritoneai.game.BlockBreaker;
 import com.localai.baritoneai.game.GameContext;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -14,10 +15,8 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.PickaxeItem;
-import net.minecraft.network.packet.c2s.play.PlayerActionC2SPacket;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
@@ -33,7 +32,7 @@ import java.util.Set;
 
 /** Cavar 3 bloques, taparse y esperar. Baritone solo camina hasta el lugar y despues sube. */
 public class ShelterSkill extends GameSkill {
-    private enum Phase { SEARCH, GO, CENTER, DIG, SEAL, WAIT, TUNNEL, CRAFT, EXIT }
+    private enum Phase { SEARCH, GO, CENTER, DIG, SEAL, WAIT, TUNNEL, CRAFT, COOK, EXIT }
 
     private static final int RADIUS = 8;
     private static final long DAY_CALM_MS = 45_000L;
@@ -44,16 +43,14 @@ public class ShelterSkill extends GameSkill {
     /** Donde estaban los pies antes de cavar. */
     private BlockPos column;
     private final Set<BlockPos> rejected = new HashSet<>();
-    /** Se pidio de dia: no se espera al amanecer sino a que no haya enemigos. */
+    /** Se pidio de dia y con buen tiempo: solo se espera a que no haya enemigos. */
     private Boolean dayRequest;
     private final SkillLogic.Quiet quiet = new SkillLogic.Quiet();
     private final SkillLogic.ActiveTimer phaseTime = new SkillLogic.ActiveTimer();
     private long calmSinceMs = -1;
 
-    private BlockPos breakPos;
-    private int breakTicks;
-    private int breakNeeded;
-    private int breakFails;
+    private final BlockBreaker breaker;
+    private final Cooker cooker;
     private int sealTicks;
     private int sealAttempts;
     private boolean exitIssued;
@@ -78,9 +75,12 @@ public class ShelterSkill extends GameSkill {
     private boolean tunnelDone;
     private boolean crafted;
     private int craftTicks;
+    private boolean cooked;
 
     public ShelterSkill(GameContext ctx, Order order) {
         super(ctx, order);
+        breaker = new BlockBreaker(ctx.client);
+        cooker = new Cooker(ctx, 300_000L);
     }
 
     @Override
@@ -93,7 +93,7 @@ public class ShelterSkill extends GameSkill {
     @Override
     public void start(WorldState s) {
         ctx.baritone.setModes(false, false, false);
-        if (dayRequest == null) dayRequest = SkillLogic.isSafeDaytime(s.timeOfDay);
+        if (dayRequest == null) dayRequest = safeOutside(s);
         quiet.reset();
         phaseTime.reset();
         calmSinceMs = -1;
@@ -128,6 +128,7 @@ public class ShelterSkill extends GameSkill {
             case WAIT -> waitInside(s);
             case TUNNEL -> tunnel(s, player);
             case CRAFT -> craft(s, player);
+            case COOK -> cook(s, player);
             case EXIT -> tunnel.isEmpty() ? exit(s, player) : exitTunnel(s, player);
         };
     }
@@ -218,76 +219,16 @@ public class ShelterSkill extends GameSkill {
         return SkillResult.RUNNING;
     }
 
-    /**
-     * Rompe con los paquetes directamente: updateBlockBreakingProgress no avanza sin el click apretado y el
-     * mouse capturado, porque el cliente cancela la rotura en cada tick.
-     */
     private boolean breakTick(ClientPlayerEntity player, BlockPos pos) {
-        ClientWorld world = ctx.client.world;
-        BlockState state = world.getBlockState(pos);
-        if (!pos.equals(breakPos)) {
-            abortBreak();
-            selectTool(player, state);
-            breakPos = pos.toImmutable();
-            breakTicks = -3; // que el server se entere del cambio de herramienta
-            return true;
-        }
-        aim(player, Vec3d.ofCenter(pos));
-        breakTicks++;
-        if (breakTicks < 0) return true;
-        if (breakTicks == 0) {
-            float delta = state.calcBlockBreakingDelta(player, world, pos);
-            if (delta <= 0) return false;
-            breakNeeded = delta >= 1 ? 0 : (int) Math.ceil(1.0 / delta);
-            sendBreak(player, PlayerActionC2SPacket.Action.START_DESTROY_BLOCK, pos);
-        } else if (breakNeeded > 0 && breakTicks == breakNeeded + 1) {
-            sendBreak(player, PlayerActionC2SPacket.Action.STOP_DESTROY_BLOCK, pos);
-        } else if (breakTicks > breakNeeded + 30) {
-            breakPos = null;
-            return ++breakFails <= 3;
-        }
-        player.swingHand(Hand.MAIN_HAND);
-        return true;
-    }
-
-    private static void sendBreak(ClientPlayerEntity player, PlayerActionC2SPacket.Action action, BlockPos pos) {
-        player.networkHandler.sendPacket(new PlayerActionC2SPacket(action, pos, Direction.UP));
+        return breaker.tick(player, pos);
     }
 
     private void abortBreak() {
-        ClientPlayerEntity player = ctx.client.player;
-        if (breakPos != null && player != null && ctx.client.world != null
-                && breakTicks >= 0 && !ctx.client.world.getBlockState(breakPos).isAir()) {
-            sendBreak(player, PlayerActionC2SPacket.Action.ABORT_DESTROY_BLOCK, breakPos);
-        }
-        breakPos = null;
+        breaker.abort();
     }
 
-    private void selectTool(ClientPlayerEntity player, BlockState state) {
-        int best = player.getInventory().selectedSlot;
-        float bestScore = score(player.getInventory().main.get(best), state);
-        for (int i = 0; i < 36; i++) {
-            float sc = score(player.getInventory().main.get(i), state);
-            if (sc > bestScore) {
-                bestScore = sc;
-                best = i;
-            }
-        }
-        select(player, best);
-    }
-
-    private static float score(ItemStack st, BlockState state) {
-        float speed = st.getMiningSpeedMultiplier(state);
-        return state.isToolRequired() && st.isSuitableFor(state) ? speed + 1000f : speed;
-    }
-
-    /** Deja ese slot del inventario en la mano. */
     private void select(ClientPlayerEntity player, int slot) {
-        if (slot >= 9) {
-            ctx.client.interactionManager.clickSlot(player.playerScreenHandler.syncId, slot, 7, SlotActionType.SWAP, player);
-            slot = 7;
-        }
-        player.getInventory().selectedSlot = slot;
+        BlockBreaker.select(ctx.client, player, slot);
     }
 
     private boolean isSealed() {
@@ -356,18 +297,21 @@ public class ShelterSkill extends GameSkill {
             if (calmSinceMs < 0 || s.threatWithin(12)) calmSinceMs = s.nowMs;
             leave = s.nowMs - calmSinceMs >= DAY_CALM_MS;
         } else {
-            leave = SkillLogic.isSafeDaytime(s.timeOfDay);
+            leave = safeOutside(s);
         }
         if (leave) {
             enter(Phase.EXIT);
             exitIssued = false;
         } else if (!dayRequest && !tunnelDone && ctx.tunnelAtNight) {
-            if (tunnel.isEmpty()) ctx.say("tunel", "ya que es de noche, avanzo cavando un tunel hacia el campamento");
+            if (tunnel.isEmpty()) ctx.say("tunel", "mientras espero que afuera sea seguro, avanzo cavando un tunel hacia el campamento");
             enter(Phase.TUNNEL);
         } else if (!dayRequest && !crafted && tunnel.size() >= 2 && SurvivalCrafter.hasPendingCraft(ctx.client.player)) {
-            ctx.say("taller", "aprovecho la noche y fabrico algo aca abajo");
+            ctx.say("taller", "aprovecho y fabrico algo aca abajo");
             craftTicks = 0;
             enter(Phase.CRAFT);
+        } else if (!dayRequest && !cooked && tunnel.size() >= 2 && s.rawFood > 0 && s.canFurnace && s.fuel) {
+            ctx.say("cocina", "aprovecho y cocino aca abajo");
+            enter(Phase.COOK);
         }
         return SkillResult.RUNNING;
     }
@@ -400,7 +344,7 @@ public class ShelterSkill extends GameSkill {
     }
 
     private String tunnelLimit(WorldState s) {
-        if (SkillLogic.isSafeDaytime(s.timeOfDay)) return "ya es de dia";
+        if (safeOutside(s)) return "ya se puede salir";
         if (tunnel.size() >= MAX_CELLS) return "ya avance bastante";
         if (s.freeSlots < 4) return "inventario casi lleno";
         if (s.food <= 8) return "tengo que cuidar el hambre";
@@ -515,6 +459,30 @@ public class ShelterSkill extends GameSkill {
         return SkillResult.RUNNING;
     }
 
+    private static boolean safeOutside(WorldState s) {
+        return SkillLogic.isSafeDaytime(s.timeOfDay) && !s.badWeather();
+    }
+
+    /** Si no hay donde apoyar el horno, se hace un nicho en la pared. */
+    private SkillResult cook(WorldState s, ClientPlayerEntity player) {
+        if (cooker.needsSpot(player)) {
+            BlockPos head = player.getBlockPos().up();
+            SkillLogic.Cells cells = cells(player);
+            for (Direction d : Direction.Type.HORIZONTAL) {
+                BlockPos niche = head.offset(d);
+                if (TunnelPlan.oreSafe(cells, niche.getX(), niche.getY(), niche.getZ(), d.getOffsetX(), d.getOffsetZ())
+                        && breakTick(player, niche)) return SkillResult.RUNNING;
+            }
+        }
+        SkillResult r = cooker.tick(s);
+        if (r.running()) return r;
+        cooked = true;
+        ctx.journal.log("COCINA", r.reason());
+        cooker.cancel();
+        enter(Phase.WAIT);
+        return SkillResult.RUNNING;
+    }
+
     private String tunnelSummary() {
         return "avance " + tunnel.size() + "m bajo tierra" + (ores > 0 ? " y pique " + ores + " vetas" : "");
     }
@@ -541,7 +509,7 @@ public class ShelterSkill extends GameSkill {
         ClientWorld world = ctx.client.world;
         if (!exitIssued && player.getBlockY() == column.getY() - 3 && world.getBlockState(cap).isSolidBlock(world, cap)) {
             breakTick(player, cap); // si no se puede, Baritone lo intenta al vencer el plazo
-            if (breakFails <= 3) return SkillResult.RUNNING;
+            if (breaker.fails() <= BlockBreaker.MAX_FAILS) return SkillResult.RUNNING;
         }
         if (!exitIssued || quiet.update(s.nowMs, ctx.baritone.isPathing()) >= 5000L) {
             abortBreak();
@@ -651,11 +619,12 @@ public class ShelterSkill extends GameSkill {
         releaseKeys();
         abortBreak();
         if (phase == Phase.CRAFT) ctx.crafter.abort(ctx.client);
+        if (phase == Phase.COOK) cooker.cancel();
         super.cancel();
     }
 
     @Override
     public long timeoutMs() {
-        return 13L * 60_000L;
+        return 25L * 60_000L; // una noche dura 8 minutos, pero una lluvia puede pasar los 15
     }
 }

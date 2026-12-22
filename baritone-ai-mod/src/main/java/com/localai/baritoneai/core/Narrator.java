@@ -89,7 +89,7 @@ public class Narrator implements AgentListener {
                 case COFRE -> "abri un cofre: " + r.reason();
                 case CRAFTEAR -> pick("listo, me hice herramientas", "ya fabrique lo que me faltaba");
                 case DORMIR -> pick("buen dia, dormi bien", "ya amanecio, a seguir");
-                case MADERA, PIEDRA, MINAR -> "listo, " + r.reason();
+                case MADERA, PIEDRA, MINAR, COCINAR, BARCO -> "listo, " + r.reason();
                 case REFUGIO -> "sali del refugio" + (r.reason().isBlank() ? "" : ": " + r.reason());
                 case TUMBA -> "recupere mis cosas de la tumba";
                 default -> "";
@@ -127,6 +127,8 @@ public class Narrator implements AgentListener {
             case VIAJAR_ROMPIENDO -> "me abro paso rompiendo lo que haga falta";
             case CAZAR -> "voy a cazar" + (o.arg().isEmpty() ? "" : " (" + plain(o.arg()) + ")");
             case COFRE -> "veo un cofre normal, voy a mirar que tiene";
+            case COCINAR -> "me pongo a cocinar";
+            case BARCO -> "hay mucha agua adelante, cruzo en barco";
             case MADERA -> "voy a talar unos arboles";
             case PIEDRA -> "voy a picar piedra";
             case MINAR -> "voy a picar " + plain(o.arg());
@@ -144,6 +146,8 @@ public class Narrator implements AgentListener {
         return switch (t) {
             case CAZAR -> "cazar";
             case COFRE -> "abrir el cofre";
+            case COCINAR -> "cocinar";
+            case BARCO -> "cruzar en barco";
             case MADERA -> "talar";
             case PIEDRA, MINAR -> "picar";
             case DORMIR -> "dormir";

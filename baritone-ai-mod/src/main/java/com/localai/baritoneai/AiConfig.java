@@ -43,6 +43,8 @@ public class AiConfig {
     public boolean openChests = true;
     /** De noche, bajo tierra, avanzar cavando un tunel hacia el destino. */
     public boolean tunnelAtNight = true;
+    /** Con lluvia o tormenta, refugiarse (y avanzar cavando) en vez de caminar. */
+    public boolean waitOutRain = true;
     /** A cuantos bloques del destino se considera que llego. */
     public int arrivalRadius = 24;
     public double temperature = 0.65;

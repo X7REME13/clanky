@@ -93,8 +93,11 @@ public class LlmDecider implements Advisor {
                 .append(", bloques ").append(s.blocks).append(", troncos ").append(s.logs);
         if (s.bedItem) sb.append(", cama en inventario");
         sb.append("\nhora: ").append(LlmText.timeWords(s.timeOfDay));
+        if (s.badWeather()) sb.append(s.thunder ? ", tormenta" : ", llueve");
         if (s.canSleep) sb.append(" (se puede dormir)");
         sb.append("\ncama cercana: ").append(place(s.bed, s));
+        if (s.waterAhead != null) sb.append("; mucha agua adelante").append(s.canBoat ? " (tengo barco)" : "");
+        if (s.rawFood > 0) sb.append("; comida cruda ").append(s.rawFood);
         if (s.chest != null) sb.append("; cofre seguro cerca");
         if (s.nearLog != null) sb.append("; troncos cerca");
         if (s.stoneNear) sb.append("; piedra cerca");

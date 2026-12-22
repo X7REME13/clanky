@@ -98,7 +98,8 @@ Editar `clanky_ai_config.json` (se recarga solo en ≤5 s). Campos principales:
 | `narrate`, `narrateSeconds` | Cuenta en el chat lo que hace, con esa separación mínima |
 | `commentSeconds` | Cada cuánto comenta algo por su cuenta, en promedio (0 = nunca; solo si hay jugadores conectados) |
 | `openChests` | Abre cofres normales que ve por el camino. Nunca los trampa, ni los que tienen mecanismos al lado, ni los que están a menos de 64 m del campamento |
-| `tunnelAtNight` | De noche, bajo tierra, avanza cavando un túnel tapado hacia el destino |
+| `waitOutRain` | Con lluvia o tormenta se refugia y avanza cavando, en vez de caminar |
+| `tunnelAtNight` | En el refugio, avanza cavando un túnel tapado hacia el destino |
 | `autonomousLife` | `false` lo deja quieto |
 | `temperature`, `maxTokens`, `timeoutSeconds`, `topP`, `topK` | Parámetros del LLM |
 

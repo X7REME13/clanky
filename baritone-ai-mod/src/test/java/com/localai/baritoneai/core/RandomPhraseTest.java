@@ -18,13 +18,13 @@ class RandomPhraseTest {
     }
 
     @Test
-    void laChanceEsUnaEnCienMil() {
-        assertEquals(1.0 / 100_000, RandomPhrase.CHANCE, 1e-12);
+    void enPromedioSaleCadaDosHoras() {
+        assertEquals(1.0 / 7200, RandomPhrase.CHANCE, 1e-12);
         assertEquals("SKIBIDI TOILET SIX SEVEN", RandomPhrase.TEXT);
         Random r = new Random(7);
         RandomPhrase p = new RandomPhrase(r::nextDouble);
         int said = 0;
-        for (int i = 0; i < 20 * 5_000_000; i++) if (p.tick()) said++;
-        assertTrue(said > 25 && said < 80, "esperado cerca de 50: " + said);
+        for (int i = 0; i < 20 * 7200 * 200; i++) if (p.tick()) said++;
+        assertTrue(said > 150 && said < 250, "en 400 horas, cerca de 200: " + said);
     }
 }

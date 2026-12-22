@@ -40,4 +40,13 @@ class CraftPlanTest {
         assertNull(CraftPlan.next(stone, false));
         assertEquals("furnace", CraftPlan.next(stone, true).target());
     }
+
+    @Test
+    void barcoYHornoAPedido() {
+        assertEquals(new CraftPlan.Step(CraftPlan.Kind.TARGET, "boat", 0), CraftPlan.boat(inv(0, 0, 5, 0, 0, 0, true)));
+        assertEquals(CraftPlan.Kind.TABLE, CraftPlan.boat(inv(0, 0, 9, 0, 0, 0, false)).kind());
+        assertEquals(new CraftPlan.Step(CraftPlan.Kind.PLANKS, "boat", 2), CraftPlan.boat(inv(0, 3, 0, 0, 0, 0, true)));
+        assertNull(CraftPlan.boat(inv(0, 1, 0, 0, 0, 0, true)));
+        assertNull(CraftPlan.furnace(inv(1, 5, 0, 0, 0, 0, true)), "sin piedra no hay horno");
+    }
 }

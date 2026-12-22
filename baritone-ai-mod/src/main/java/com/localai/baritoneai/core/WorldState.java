@@ -41,12 +41,33 @@ public class WorldState {
     public Pos bed;
     /** Cofre normal a la vista, todavia sin abrir, o null. Nunca uno trampa. */
     public Pos chest;
+    /** Llueve en este lugar: los mobs no se queman con el sol. */
+    public boolean rain;
+    /** Tormenta electrica: aparecen mobs tambien de dia. */
+    public boolean thunder;
+    /** Comida cruda que se puede cocinar. */
+    public int rawFood;
+    /** Tiene (o puede fabricar) horno. */
+    public boolean canFurnace;
+    /** Tiene algo para quemar. */
+    public boolean fuel;
+    /** Primer bloque de un gran cuerpo de agua que corta el camino al destino, o null. */
+    public Pos waterAhead;
+    /** Tiene un barco o madera para fabricarlo. */
+    public boolean canBoat;
+    /** Madera total, en troncos. */
+    public int wood;
+    public boolean riding;
     /** Lugares vacios del inventario. */
     public int freeSlots = 20;
     /** Id del tronco mas cercano o null. */
     public String nearLog;
     /** Hay piedra a la vista cerca de la superficie. */
     public boolean stoneNear;
+
+    public boolean badWeather() {
+        return rain || thunder;
+    }
 
     public double distTo(double tx, double tz) {
         return Math.hypot(tx - x, tz - z);

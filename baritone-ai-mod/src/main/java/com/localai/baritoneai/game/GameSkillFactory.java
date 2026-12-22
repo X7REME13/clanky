@@ -5,7 +5,9 @@ import com.localai.baritoneai.core.Journal;
 import com.localai.baritoneai.core.Order;
 import com.localai.baritoneai.core.Skill;
 import com.localai.baritoneai.core.Travel;
+import com.localai.baritoneai.game.skills.BoatSkill;
 import com.localai.baritoneai.game.skills.ChestSkill;
+import com.localai.baritoneai.game.skills.CookSkill;
 import com.localai.baritoneai.game.skills.CraftSkill;
 import com.localai.baritoneai.game.skills.GatherSkill;
 import com.localai.baritoneai.game.skills.GraveSkill;
@@ -40,6 +42,8 @@ public class GameSkillFactory implements Skill.Factory {
             }
             case CAZAR -> new HuntSkill(ctx, order);
             case MADERA, PIEDRA, MINAR -> new GatherSkill(ctx, order);
+            case COCINAR -> new CookSkill(ctx, order);
+            case BARCO -> new BoatSkill(ctx, order);
             case COFRE -> new ChestSkill(ctx, order);
             case CRAFTEAR -> new CraftSkill(ctx, order);
             case DORMIR -> new SleepSkill(ctx, order);

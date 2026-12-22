@@ -44,19 +44,33 @@ public final class CraftPlan {
                 need(includeFurnace && !i.furnace() && i.pickTier() >= 1 && i.stone() >= 11, "furnace", 0, 0),
         };
         for (Recipe r : wanted) {
-            if (r == null) continue;
-            boolean needSticks = i.sticks() < r.sticks();
-            int planksNeeded = r.planks() + (needSticks ? 2 : 0) + (i.table() ? 0 : 4);
-            if (i.planks() + 4 * i.logs() < planksNeeded) continue;
-            if (i.planks() < planksNeeded) {
-                int logs = Math.min(4, (planksNeeded - i.planks() + 3) / 4);
-                return new Step(Kind.PLANKS, r.name(), logs);
-            }
-            if (needSticks) return new Step(Kind.STICKS, r.name(), 0);
-            if (!i.table()) return new Step(Kind.TABLE, r.name(), 0);
-            return new Step(Kind.TARGET, r.name(), 0);
+            Step step = r == null ? null : step(i, r);
+            if (step != null) return step;
         }
         return null;
+    }
+
+    /** Un barco: 5 tablones de la misma madera (planks y logs tienen que venir contados asi). */
+    public static Step boat(Inv i) {
+        return i.emptySlots() <= 0 ? null : step(i, new Recipe("boat", 5, 0));
+    }
+
+    /** Un horno a pedido, para cocinar. */
+    public static Step furnace(Inv i) {
+        return i.emptySlots() <= 0 || i.stone() < 8 ? null : step(i, new Recipe("furnace", 0, 0));
+    }
+
+    /** Proximo paso para esa receta, o null si no alcanza la madera. */
+    private static Step step(Inv i, Recipe r) {
+        boolean needSticks = i.sticks() < r.sticks();
+        int planksNeeded = r.planks() + (needSticks ? 2 : 0) + (i.table() ? 0 : 4);
+        if (i.planks() + 4 * i.logs() < planksNeeded) return null;
+        if (i.planks() < planksNeeded) {
+            return new Step(Kind.PLANKS, r.name(), Math.min(4, (planksNeeded - i.planks() + 3) / 4));
+        }
+        if (needSticks) return new Step(Kind.STICKS, r.name(), 0);
+        if (!i.table()) return new Step(Kind.TABLE, r.name(), 0);
+        return new Step(Kind.TARGET, r.name(), 0);
     }
 
     private static Recipe need(boolean wanted, String name, int planks, int sticks) {

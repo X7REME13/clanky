@@ -69,6 +69,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     private long nextCommentMs;
 
     private boolean baritoneReady;
+    private boolean leavingVehicle;
     private int deadTicks;
     private String deathText = "";
     private long deathTextMs;
@@ -113,6 +114,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         memory.configTargetX = config.targetX;
         memory.configTargetZ = config.targetZ;
         memory.arrivalRadius = config.arrivalRadius;
+        memory.waitOutRain = config.waitOutRain;
         if (ctx != null) {
             ctx.openChests = config.openChests;
             ctx.tunnelAtNight = config.tunnelAtNight;
@@ -205,6 +207,7 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
             agent.stopAll();
         }
 
+        leaveVehicle(client, p);
         boolean crafting = agent.currentOrder() != null && agent.currentOrder().type() == Order.Type.CRAFTEAR;
         if (now - lastEquipMs >= 4000L && !crafting && !agent.currentReaction().active()) {
             lastEquipMs = now;
@@ -257,6 +260,14 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
     public void onServerEvent(String text) {
         recentEvents.addLast(text);
         while (recentEvents.size() > 5) recentEvents.removeFirst();
+    }
+
+    /** Sentado en algo que no es su barco (o si dejo de remar) no puede caminar: se baja. */
+    private void leaveVehicle(MinecraftClient client, ClientPlayerEntity p) {
+        Order o = agent.currentOrder();
+        boolean leave = p.hasVehicle() && (o == null || o.type() != Order.Type.BARCO);
+        if (leave || leavingVehicle) client.options.sneakKey.setPressed(leave);
+        leavingVehicle = leave;
     }
 
     private void tickDeath(MinecraftClient client, ClientPlayerEntity p, long now) {

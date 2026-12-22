@@ -46,6 +46,45 @@ public class SurvivalCrafter {
     private String pendingCraftName = "";
     private BlockPos tablePos = null;
 
+    /** "boat" o "furnace" mientras una habilidad lo pide; null = lo que falte del equipo. */
+    private String wanted = null;
+
+    public void setWanted(String wanted) {
+        this.wanted = wanted;
+    }
+
+    /** Puede fabricar eso ("boat" o "furnace") con lo que tiene encima y alrededor. */
+    public static boolean canCraft(ClientPlayerEntity player, String target) {
+        return player != null && player.getWorld() != null && stepFor(player, player.getWorld(), target) != null;
+    }
+
+    private static CraftPlan.Step stepFor(ClientPlayerEntity player, World world, String target) {
+        CraftPlan.Inv inv = readInventory(player, world);
+        if (target.equals("furnace")) return CraftPlan.furnace(inv);
+        Item planks = boatPlanks(player);
+        int same = planks == null ? 0 : countItem(player, planks);
+        return CraftPlan.boat(new CraftPlan.Inv(0, 0, 0, inv.logs(), same, 0, 0, 0, 0, true, true, true, true, true, true,
+                true, inv.table(), inv.emptySlots()));
+    }
+
+    /** Los tablones de los que mas tiene, de una madera con la que se hace barco; null si no tiene. */
+    private static Item boatPlanks(ClientPlayerEntity p) {
+        Item best = null;
+        int bestCount = 0;
+        for (int i = 0; i < 36; i++) {
+            ItemStack st = p.getInventory().main.get(i);
+            if (!isPlanksStack(st)) continue;
+            var id = Registries.ITEM.getId(st.getItem());
+            if (!id.getNamespace().equals("minecraft") || id.getPath().startsWith("crimson") || id.getPath().startsWith("warped")) continue;
+            int count = countItem(p, st.getItem());
+            if (count > bestCount) {
+                bestCount = count;
+                best = st.getItem();
+            }
+        }
+        return best;
+    }
+
     public boolean isBusy() {
         return state != State.IDLE;
     }
@@ -344,6 +383,7 @@ public class SurvivalCrafter {
                 clearGridSlots(client, player, player.playerScreenHandler, 1, 4);
             }
         }
+        wanted = null;
         reset();
     }
 
@@ -361,7 +401,8 @@ public class SurvivalCrafter {
 
     private void tryStartNextCraft(MinecraftClient client, ClientPlayerEntity player, ClientWorld world,
                                    BaritoneBridge baritone, AiConfig config, long now) {
-        CraftPlan.Step step = CraftPlan.next(readInventory(player, world), true);
+        CraftPlan.Step step = wanted != null ? stepFor(player, world, wanted)
+                : CraftPlan.next(readInventory(player, world), false);
 
         if (step == null) {
             return;
@@ -552,6 +593,8 @@ public class SurvivalCrafter {
                             && placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isStickStack, new int[]{5, 8});
             case "furnace" ->
                     placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isStoneMaterialStack, new int[]{1, 2, 3, 4, 6, 7, 8, 9});
+            case "boat" -> boatPlanks(player) != null && placeItemsIntoGrid(client, player, sh, 10, 45,
+                    sameItem(boatPlanks(player)), new int[]{1, 3, 4, 5, 6});
             case "shield" ->
                     placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isIronIngotStack, new int[]{2})
                             && placeItemsIntoGrid(client, player, sh, 10, 45, SurvivalCrafter::isPlanksStack, new int[]{1, 3, 4, 5, 6, 8});

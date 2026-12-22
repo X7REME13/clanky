@@ -57,6 +57,8 @@ public class Memory {
     public int configTargetX = 0;
     public int configTargetZ = 3000;
     public int arrivalRadius = 24;
+    /** No viajar con lluvia ni tormenta. */
+    public boolean waitOutRain = true;
 
     public long lifeStartMs = 0L;
     public String route = "";

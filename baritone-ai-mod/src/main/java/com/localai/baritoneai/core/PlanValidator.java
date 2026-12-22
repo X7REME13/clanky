@@ -58,6 +58,15 @@ public final class PlanValidator {
             case TUMBA -> {
                 if (m.saved.grave == null) return "no hay ninguna tumba registrada";
             }
+            case COCINAR -> {
+                if (first && s.rawFood == 0) return "no tengo comida cruda";
+                if (first && !s.canFurnace) return "no tengo horno ni 8 piedras y una mesa para hacerlo";
+                if (first && !s.fuel) return "no tengo nada para quemar";
+            }
+            case BARCO -> {
+                if (first && s.waterAhead == null) return "no hay un gran cuerpo de agua adelante";
+                if (first && !s.canBoat) return "no tengo barco ni madera para hacerlo";
+            }
             case COFRE -> {
                 if (first && s.chest == null) return "no hay ningun cofre seguro a la vista";
             }

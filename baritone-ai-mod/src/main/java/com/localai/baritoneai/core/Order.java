@@ -7,6 +7,8 @@ public record Order(Type type, int x, int z, String arg) {
         VIAJAR_ROMPIENDO("ir a x z pudiendo romper bloques para abrirse paso"),
         CAZAR("cazar un animal cercano para comer (bloque = id del animal, opcional)"),
         COFRE("abrir el cofre seguro cercano y sacar lo que sirva"),
+        COCINAR("cocinar la comida cruda en un horno"),
+        BARCO("cruzar en barco el agua que hay adelante"),
         MADERA("talar troncos"),
         PIEDRA("picar piedra"),
         MINAR("picar el bloque con ese id"),

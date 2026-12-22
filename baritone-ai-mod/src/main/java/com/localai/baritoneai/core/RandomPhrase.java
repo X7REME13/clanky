@@ -2,11 +2,11 @@ package com.localai.baritoneai.core;
 
 import java.util.function.DoubleSupplier;
 
-/** Cada 20 ticks (1 s), 0,001 % de probabilidad de soltar la frase: en promedio, una vez cada 28 horas. */
+/** Cada 20 ticks (1 s) hay una chance en 7200 de soltar la frase: en promedio, una vez cada 2 horas. */
 public class RandomPhrase {
     public static final String TEXT = "SKIBIDI TOILET SIX SEVEN";
     public static final int EVERY_TICKS = 20;
-    public static final double CHANCE = 0.001 / 100.0;
+    public static final double CHANCE = 1.0 / (2 * 60 * 60);
 
     private final DoubleSupplier random;
     private int ticks;

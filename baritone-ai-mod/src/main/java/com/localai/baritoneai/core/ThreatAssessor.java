@@ -22,6 +22,7 @@ public class ThreatAssessor {
     }
 
     public Reaction assess(WorldState s, double goalX, double goalZ) {
+        if (s.riding) return Reaction.NONE; // en el barco lo mas seguro es seguir remando
         if (s.sleeping) return Reaction.NONE;
         if (s.inLava || s.lowAir) {
             return new Reaction(Reaction.Kind.SWIM_UP, null, 0, 0, s.inLava ? "lava" : "sin aire");

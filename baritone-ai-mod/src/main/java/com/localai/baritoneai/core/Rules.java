@@ -14,6 +14,8 @@ public class Rules {
     static final long PREP_MS = 10 * 60_000L;
     static final int FOOD_KIT = 8;
     static final int BLOCK_KIT = 16;
+    /** Menos que esto no paga el tiempo de prender el horno. */
+    static final int COOK_MIN = 3;
     /** Diferencia minima de puntaje para que las reglas elijan solas. */
     static final double TIE = 0.15;
     static final long DUSK = 11_800L;
@@ -45,6 +47,13 @@ public class Rules {
             if (r != null) return r;
         }
 
+        boolean starving = s.food <= 6 && s.foodItems == 0;
+        boolean takeCover = m.waitOutRain && s.badWeather() && !night && dist >= 250 && !starving;
+        if (takeCover && s.thunder) {
+            RuleResult r = weather(s, m);
+            if (r != null) return r;
+        }
+
         if (m.saved.grave != null && !m.graveTried && !night && s.hp >= 16
                 && m.saved.grave.distXZ(s.x, s.z) <= 200 && !s.threatWithin(24)) {
             Memory.Danger d = m.dangerAt(m.saved.grave.x(), m.saved.grave.z());
@@ -60,8 +69,17 @@ public class Rules {
         }
 
         boolean preparing = s.nowMs - m.lifeStartMs < PREP_MS;
-        RuleResult food = food(s, m, preparing);
+        RuleResult food = food(s, m, preparing && !takeCover);
         if (food != null) return food;
+
+        if (s.rawFood >= COOK_MIN && s.canFurnace && !camp && s.food > 6 && !s.threatWithin(16)) {
+            if (s.fuel && !m.blocked(Type.COCINAR, s.nowMs)) {
+                return RuleResult.resolved(Order.of(Type.COCINAR), "la carne cruda llena mucho menos");
+            }
+            if (!s.fuel && s.nearLog != null && !m.blocked(Type.MADERA, s.nowMs)) {
+                return RuleResult.resolved(new Order(Type.MADERA, 0, 0, s.nearLog), "lena para cocinar");
+            }
+        }
 
         if (preparing && !camp) {
             if (s.pickTier < 0 && s.nearLog != null && !m.blocked(Type.MADERA, s.nowMs)) {
@@ -77,7 +95,32 @@ public class Rules {
                 && !s.threatWithin(12) && !m.blocked(Type.MARCAR_CAMA, s.nowMs)) {
             return RuleResult.resolved(Order.of(Type.MARCAR_CAMA), "nuevo punto de reaparicion");
         }
-        return travel(s, m);
+        if (takeCover) {
+            RuleResult r = weather(s, m);
+            if (r != null) return r;
+        }
+        RuleResult boat = boat(s, m);
+        return boat != null ? boat : travel(s, m);
+    }
+
+    /** Con lluvia o tormenta no se camina. null = no hay donde cubrirse: seguir es mejor que quedarse parado. */
+    private RuleResult weather(WorldState s, Memory m) {
+        if (s.canSleep && (s.bed != null || s.bedItem) && !m.blocked(Type.DORMIR, s.nowMs)) {
+            return RuleResult.resolved(Order.of(Type.DORMIR), "hay tormenta y tengo cama");
+        }
+        if (m.blocked(Type.REFUGIO, s.nowMs)) return null;
+        return RuleResult.resolved(Order.of(Type.REFUGIO), s.thunder
+                ? "hay tormenta y aparecen mobs de dia" : "llueve y los mobs no se queman con el sol");
+    }
+
+    /** null = no hay agua grande adelante, o no hay forma de tener un barco. */
+    private RuleResult boat(WorldState s, Memory m) {
+        if (s.waterAhead == null || m.travelStuck != null || s.threatWithin(16) || m.blocked(Type.BARCO, s.nowMs)) return null;
+        if (s.canBoat) return RuleResult.resolved(Order.of(Type.BARCO), "nadando tardo mucho mas");
+        if (s.wood < 6 && s.nearLog != null && !m.blocked(Type.MADERA, s.nowMs)) {
+            return RuleResult.resolved(new Order(Type.MADERA, 0, 0, s.nearLog), "necesito un barco para cruzar el agua");
+        }
+        return null;
     }
 
     static boolean farFromCheckpoint(Pos bed, Memory m) {

@@ -134,4 +134,67 @@ class RulesTest {
         s.chest = new Pos(0, 70, 2955);
         assertTrue(rules.next(s, m).order().isTravel(), "los del campamento son ajenos");
     }
+
+    @Test
+    void conLluviaSeRefugiaEnVezDeViajar() {
+        WorldState s = state();
+        s.rain = true;
+        assertEquals(Order.Type.REFUGIO, rules.next(s, m).order().type());
+        s.nearLog = "oak_log";
+        s.pickTier = -1;
+        assertEquals(Order.Type.MADERA, rules.next(s, m).order().type(), "lo cercano se puede hacer igual");
+        s.pickTier = 1;
+        m.waitOutRain = false;
+        assertTrue(rules.next(s, m).order().isTravel());
+        m.waitOutRain = true;
+        s.z = 2800;
+        assertTrue(rules.next(s, m).order().isTravel(), "ya casi llega");
+        s.z = 0;
+        m.fail(Order.Type.REFUGIO, s.nowMs, "agua");
+        assertTrue(rules.next(s, m).order().isTravel(), "sin donde cubrirse no se queda parado");
+    }
+
+    @Test
+    void conTormentaDuermeOSeRefugiaAntesQueTodo() {
+        WorldState s = state();
+        s.thunder = true;
+        s.canSleep = true;
+        s.pickTier = -1;
+        s.nearLog = "oak_log";
+        assertEquals(Order.Type.REFUGIO, rules.next(s, m).order().type());
+        s.bedItem = true;
+        assertEquals(Order.Type.DORMIR, rules.next(s, m).order().type());
+        s.bedItem = false;
+        s.food = 4;
+        s.foodItems = 0;
+        s.animals = List.of(new Animal("cow", 10));
+        assertEquals(Order.Type.CAZAR, rules.next(s, m).order().type(), "muerto de hambre, primero come");
+    }
+
+    @Test
+    void cocinaLaCarneYBuscaLenaSiLeFalta() {
+        WorldState s = state();
+        s.rawFood = 4;
+        s.canFurnace = true;
+        s.fuel = true;
+        assertEquals(Order.Type.COCINAR, rules.next(s, m).order().type());
+        s.fuel = false;
+        s.nearLog = "oak_log";
+        assertEquals(Order.Type.MADERA, rules.next(s, m).order().type());
+        s.canFurnace = false;
+        assertTrue(rules.next(s, m).order().isTravel());
+    }
+
+    @Test
+    void anteUnLagoUsaBarcoOJuntaMaderaParaHacerlo() {
+        WorldState s = state();
+        s.waterAhead = new Pos(0, 62, 10);
+        s.canBoat = true;
+        assertEquals(Order.Type.BARCO, rules.next(s, m).order().type());
+        s.canBoat = false;
+        s.nearLog = "oak_log";
+        assertEquals(Order.Type.MADERA, rules.next(s, m).order().type());
+        s.nearLog = null;
+        assertTrue(rules.next(s, m).order().isTravel(), "sin madera cruza nadando");
+    }
 }
