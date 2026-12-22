@@ -27,4 +27,5 @@ clanky_story.json.roto
 # Logs y configuracion legacy
 *.log
 baritone_ai_config.json
+clanky_ai_config.json.bak
 hs_err_pid*.log

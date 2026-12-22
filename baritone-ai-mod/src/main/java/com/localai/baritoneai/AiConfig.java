@@ -57,6 +57,8 @@ public class AiConfig {
     /** Imprime en consola el prompt completo y la respuesta cruda del LLM en cada llamada (pesado: ~15 KB por llamada). */
     public boolean logFullPrompts = false;
     public int topK = 0;
+    /** No salio de ningun archivo: sus valores no los eligio nadie. No se guarda. */
+    public transient boolean provisional = false;
 
     public static AiConfig load() {
         return loadFrom(CONFIG_PATH, true);
@@ -78,29 +80,51 @@ public class AiConfig {
             loaded.sanitize();
             return loaded;
         } catch (Exception e) {
-            ClankyLog.err("[BaritoneAI] Hot-reload ignorado por JSON incompleto/invalido: " + e.getMessage());
+            ClankyLog.err("[BaritoneAI] No pude leer " + path + " (JSON incompleto o invalido): " + e.getMessage());
             return null;
         }
     }
 
+    /** Guarda esta config como la ultima buena. */
+    public void keepBackup(Path path) {
+        saveTo(backupOf(path));
+    }
+
+    /** Copia de la ultima config que se pudo leer. */
+    static Path backupOf(Path path) {
+        return path.resolveSibling(path.getFileName() + ".bak");
+    }
+
+    /**
+     * Un archivo que no se puede leer no se toca: se usa la ultima copia buena y, al corregirlo, se recarga solo.
+     * Sin copia, el bot arranca quieto: con los valores por defecto se iria a un destino que nadie eligio.
+     */
     public static AiConfig loadFrom(Path path, boolean saveIfNeeded) {
-        AiConfig cfg = new AiConfig();
-        boolean existed = Files.exists(path);
-        if (existed) {
-            try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
-                AiConfig loaded = GSON.fromJson(reader, AiConfig.class);
-                if (loaded != null) {
-                    cfg = loaded;
-                }
-            } catch (Exception e) {
-                ClankyLog.err("[BaritoneAI] Error leyendo config, usando valores por defecto: " + e.getMessage());
+        if (!Files.exists(path)) {
+            AiConfig fresh = new AiConfig();
+            fresh.sanitize();
+            fresh.saveTo(path);
+            return fresh;
+        }
+        AiConfig cfg = loadQuietOrNull(path);
+        if (cfg != null) {
+            if (saveIfNeeded) {
+                cfg.saveTo(path); // agrega las opciones nuevas
+                cfg.keepBackup(path);
             }
+            return cfg;
         }
-        cfg.sanitize();
-        if (saveIfNeeded || !existed) {
-            cfg.saveTo(path);
+        AiConfig backup = loadQuietOrNull(backupOf(path));
+        if (backup != null) {
+            ClankyLog.err("[BaritoneAI] " + path + " esta mal escrito. No lo toco: uso la ultima copia buena hasta que lo corrijas.");
+            return backup;
         }
-        return cfg;
+        ClankyLog.err("[BaritoneAI] " + path + " esta mal escrito y no hay copia. No lo toco: el bot queda quieto hasta que lo corrijas.");
+        AiConfig still = new AiConfig();
+        still.sanitize();
+        still.autonomousLife = false;
+        still.provisional = true;
+        return still;
     }
 
     public void save() {

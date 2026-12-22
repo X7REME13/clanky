@@ -361,7 +361,8 @@ public class ClankyClient implements ClientModInitializer, ChatHandler.Listener 
         AiConfig fresh = AiConfig.loadQuietOrNull(AiConfig.CONFIG_PATH);
         if (fresh == null) return; // a medio escribir: se prueba de nuevo en 5 s
         configMtime = m;
-        boolean moved = fresh.targetX != config.targetX || fresh.targetZ != config.targetZ;
+        fresh.keepBackup(AiConfig.CONFIG_PATH);
+        boolean moved = !config.provisional && (fresh.targetX != config.targetX || fresh.targetZ != config.targetZ);
         config = fresh;
         applyConfig();
         DecisionLogger.log("CONFIG", "Recargada: destino=" + memory.targetX() + "," + memory.targetZ()
