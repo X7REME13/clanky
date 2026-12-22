@@ -33,6 +33,7 @@ public class Agent {
     private Skill skill;
     private Order order;
     private boolean fromPlan;
+    private boolean planYields;
     /** El viaje al destino se conserva entre interrupciones (noche, comida, camas) para no recalcular la ruta. */
     private Skill mainTravel;
     private Order mainTravelOrder;
@@ -49,7 +50,6 @@ public class Agent {
     private boolean dead = true; // hasta el primer tick vivo
     private double lifeStartDist;
     private double lifeBestDist;
-    private boolean announcedArrival;
 
     public Agent(Body body, Skill.Factory skills, Memory mem, Advisor advisor, Journal journal) {
         this.body = body;
@@ -76,8 +76,8 @@ public class Agent {
 
     /** Devuelve true una sola vez, al llegar al destino. */
     public boolean pollArrival(WorldState s) {
-        if (announcedArrival || s.distTo(mem.targetX(), mem.targetZ()) > mem.arrivalRadius) return false;
-        announcedArrival = true;
+        if (mem.saved.arrived || s.distTo(mem.targetX(), mem.targetZ()) > mem.arrivalRadius) return false;
+        mem.saved.arrived = true;
         return true;
     }
 
@@ -86,6 +86,8 @@ public class Agent {
         mem.saved.targetX = x;
         mem.saved.targetZ = z;
         mem.saved.paused = false;
+        mem.pausedUntilMs = 0L;
+        mem.saved.arrived = false;
         mem.saved.routes.clear(); // las estadisticas eran de otro viaje
         replan("nuevo destino " + x + "," + z);
     }
@@ -100,11 +102,45 @@ public class Agent {
         journal.log("MISION", "me pidieron " + orders);
         stopAll();
         decisions.command(orders);
+        planYields = false;
         return null;
+    }
+
+    /** Como command, pero las reglas (noche, hambre, tormenta) lo cortan si hace falta. */
+    public String adventure(List<Order> orders, WorldState s) {
+        String no = PlanValidator.reject(orders, s, mem, List.of());
+        if (no != null) return no;
+        stopAll();
+        decisions.command(orders);
+        planYields = true;
+        return null;
+    }
+
+    public boolean isRunningPlan() {
+        return decisions.hasPlan() || (order != null && fromPlan);
+    }
+
+    /** Sin nada que hacer: libre, o esperando porque las reglas no tienen nada mejor. */
+    public boolean isIdle() {
+        return !isRunningPlan() && !decisions.isThinking() && !reaction.active()
+                && (order == null || order.type() == Order.Type.ESPERAR);
+    }
+
+    /** Las reglas tienen algo mas importante que la aventura. */
+    private boolean rulesNeedMe(WorldState s) {
+        RuleResult r = rules.next(s, mem);
+        return !r.isResolved() || r.order().type() != Order.Type.ESPERAR;
+    }
+
+    /** Pausa pedida por chat: se vence sola. */
+    public void pauseFor(long nowMs, long ms) {
+        mem.pausedUntilMs = nowMs + ms;
+        replan("pausa pedida por " + ms / 60_000 + " min");
     }
 
     public void setPaused(boolean paused) {
         mem.saved.paused = paused;
+        mem.pausedUntilMs = 0L;
         replan(paused ? "pausa pedida" : "sigo");
     }
 
@@ -112,7 +148,6 @@ public class Agent {
         journal.log("MISION", why);
         mem.route = "";
         mem.travelStuck = null;
-        announcedArrival = false;
         lifeStartDist = -1;
         stopAll();
         decisions.reset();
@@ -221,6 +256,13 @@ public class Agent {
                         : SkillResult.failed("en 3 minutos no me acerque"));
                 return;
             }
+            if (fromPlan && planYields && s.nowMs - lastReviewMs >= 1000L) {
+                lastReviewMs = s.nowMs;
+                if (rulesNeedMe(s)) {
+                    finish(s, SkillResult.failed("primero tengo que cuidarme"));
+                    return;
+                }
+            }
             if (!fromPlan && s.nowMs - lastReviewMs >= 1000L) {
                 lastReviewMs = s.nowMs;
                 RuleResult r = rules.next(s, mem);
@@ -264,6 +306,7 @@ public class Agent {
     }
 
     private void choose(WorldState s) {
+        if (decisions.hasPlan() && planYields && rulesNeedMe(s)) decisions.abandonPlan();
         if (decisions.hasPlan()) {
             begin(decisions.nextStep(), true, decisions.planReason(), s);
             return;
@@ -274,6 +317,7 @@ public class Agent {
                     java.util.List.of(new Option(Order.of(Order.Type.REFUGIO), "esperar a salvo", 0.3),
                             new Option(Order.travel(mem.targetX(), mem.targetZ(), RoutePlanner.LEFT), "irme de aca", 0.4)));
         }
+        if (!r.isResolved()) planYields = false; // lo que decida ahora el modelo es para salir del problema
         Order o = r.isResolved() ? r.order() : decisions.consult(r, s, mem);
         if (o != null) begin(o, false, r.isResolved() ? r.reason() : "todavia no encuentro la salida", s);
     }

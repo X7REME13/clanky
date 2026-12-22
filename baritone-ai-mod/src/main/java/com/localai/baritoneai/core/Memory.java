@@ -39,6 +39,8 @@ public class Memory {
         public Integer targetX;
         public Integer targetZ;
         public boolean paused;
+        /** Ya llego al destino: no vuelve solo, queda a disposicion o de aventura. */
+        public boolean arrived;
         public List<Danger> dangers = new ArrayList<>();
         public Map<String, RouteStats> routes = new java.util.LinkedHashMap<>();
         public Integer checkpointX;
@@ -59,6 +61,10 @@ public class Memory {
     public int arrivalRadius = 24;
     /** No viajar con lluvia ni tormenta. */
     public boolean waitOutRain = true;
+    /** Modo aventura activo: lo maneja Adventure. */
+    public boolean adventure = false;
+    /** Pausa pedida por chat: se vence sola. */
+    public long pausedUntilMs = 0L;
 
     public long lifeStartMs = 0L;
     public String route = "";

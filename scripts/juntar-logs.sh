@@ -59,7 +59,7 @@ if [[ -n "$CRASH" ]]; then
 fi
 copiar_cola "$PROJECT_DIR/clanky_decisions.log" "clanky_decisions.log"
 copiar_cola "$LLAMA_LOG" "llama-server.log"
-for f in clanky_ai_config.json clanky_state.json clanky_memory.json clanky_rl.json clanky_graves.json; do
+for f in clanky_ai_config.json clanky_state.json clanky_story.json clanky_memory.json clanky_rl.json clanky_graves.json; do
     [[ -f "$PROJECT_DIR/$f" ]] && cp "$PROJECT_DIR/$f" "$OUT_DIR/" && echo "  + $f"
 done
 

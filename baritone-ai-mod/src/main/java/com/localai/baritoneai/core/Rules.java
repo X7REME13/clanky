@@ -27,7 +27,7 @@ public class Rules {
     }
 
     public RuleResult next(WorldState s, Memory m) {
-        if (m.saved.paused) return RuleResult.resolved(Order.waitSeconds(5), "me pidieron que pare");
+        if (m.saved.paused || s.nowMs < m.pausedUntilMs) return RuleResult.resolved(Order.waitSeconds(5), "me pidieron que pare");
         long tod = Math.floorMod(s.timeOfDay, 24_000L);
         double dist = s.distTo(m.targetX(), m.targetZ());
 
@@ -35,10 +35,11 @@ public class Rules {
             return RuleResult.unresolved("OTRA_DIMENSION", "no estoy en el mundo normal y el destino queda alla",
                     List.of(new Option(Order.waitSeconds(30), "esperar", 0.1)));
         }
-        if (dist <= m.arrivalRadius) return arrived(s, m);
-
         boolean night = isNight(tod);
         boolean dusk = tod >= DUSK && tod < SHELTER_FROM;
+        boolean badMoment = night || dusk || (m.waitOutRain && s.badWeather());
+        if (dist <= m.arrivalRadius && (!m.adventure || badMoment)) return arrived(s, m);
+
         // A la vista del campamento conviene llegar, no cavar un refugio en terreno ajeno
         boolean camp = dist < Travel.CAMP_NO_BREAK;
         boolean almostThere = camp || (dist < 250 && dusk);
@@ -98,6 +99,9 @@ public class Rules {
         if (takeCover) {
             RuleResult r = weather(s, m);
             if (r != null) return r;
+        }
+        if (m.saved.arrived && !(badMoment && dist < 250)) {
+            return RuleResult.resolved(Order.waitSeconds(3), m.adventure ? "busco que hacer" : "espero que me pidan algo");
         }
         RuleResult boat = boat(s, m);
         return boat != null ? boat : travel(s, m);

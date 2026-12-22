@@ -188,7 +188,7 @@ class LlmTransportTest {
     @Test
     void chatAnswersKeepsSixLinesAndStaysSilentOnErrors() throws Exception {
         ChatResponder chat = new ChatResponder(transport, () -> cfg);
-        ChatResponder.Facts facts = new ChatResponder.Facts(1, 64, 2, 100, 20, "viajando", "", 13_000);
+        ChatResponder.Facts facts = new ChatResponder.Facts(1, 64, 2, 100, 20, "viajando", "", 13_000, "LORE: naci en un volcan");
         content = "{\"chat\":\"/#.  buenas\\nche\"}";
         for (int i = 0; i < 5; i++) assertEquals("buenas che", get(chat.reply("Ana", "hola " + i, facts)));
         String user = userOf(requests.get(4));
